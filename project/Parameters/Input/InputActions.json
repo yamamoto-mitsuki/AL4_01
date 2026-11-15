@@ -1,0 +1,26 @@
+{
+    "version": 1,
+    "actions": [
+        {
+            "name": "Move",
+            "label": "移動",
+            "group": "動き",
+            "context": "Gameplay",
+            "tooltip": "キャラを歩かせる（W・スティックの上＝画面の奥）",
+            "type": "Vector2",
+            "clampLength": true,
+            "bindings": [
+                "Key.W:+Y",
+                "Key.Up:+Y",
+                "Key.S:-Y",
+                "Key.Down:-Y",
+                "Key.A:-X",
+                "Key.Left:-X",
+                "Key.D",
+                "Key.Right",
+                "Pad.LeftStickX",
+                "Pad.LeftStickY:+Y"
+            ]
+        }
+    ]
+}

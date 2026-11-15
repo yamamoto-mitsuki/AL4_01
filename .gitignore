@@ -375,3 +375,5 @@ FodyWeavers.xsd
 
 # 遊んだ記録（GameProgress）
 /project/saves/
+# プレイヤーが変えたキーの割り当て（GameInput の保存先。人ごとに違う）
+/project/UserData/

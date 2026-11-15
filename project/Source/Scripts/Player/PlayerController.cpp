@@ -8,6 +8,7 @@
 #include <HTTEngine/Curve/Curve.h>
 #include <HTTEngine/Curve/CurveManager.h>
 #include <HTTEngine/Diagnostics/LogManager.h>
+#include <HTTEngine/Input/Action/GameInput.h>
 #include <HTTEngine/Input/InputManager.h>
 #include <HTTEngine/Math/Easing.h>
 #include <HTTEngine/Systems/Animation/AnimationSystem.h>
@@ -200,7 +201,7 @@ void PlayerController::OnHitTaken(const HitInfo& hit) {
 //=============================================================================
 // ===== 入力をカメラから見た向きに直す =====
 Vector3 PlayerController::CalcMoveDirection() const { 
-	const Vector2 input = InputManager::GetMoveAxis();
+	const Vector2 input = GameInput::GetVector2("Move");
 	// --- 早期リターン ---
 	if (Length(input) < kMoveInputDeadzone) {
 		return {0.0f, 0.0f, 0.0f}; // 入力なし
