@@ -1,3 +1,4 @@
+#include <HTTEngine/Components/Animation/AnimatorComponent.h>
 #include <HTTEngine/Systems/Animation/AnimationSystem.h>
 
 #include "GroundAttackPart.h"

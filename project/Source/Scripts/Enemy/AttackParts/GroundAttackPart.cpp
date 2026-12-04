@@ -2,7 +2,6 @@
 
 #include <HTTEngine/Components/Physics/CharacterControllerComponent.h>
 #include <HTTEngine/Math/MathUtility.h>
-#include <HTTEngine/Systems/Animation/AnimationSystem.h>
 
 namespace {
 constexpr float kMinDirectionLengthSq = 0.0001f; // これより短い向き（ほぼ真上・真下に居る）は、向きが決まらないとみなす
@@ -40,7 +39,7 @@ void GroundAttackPart::TurnToward(const AttackPartContext& context, const Vector
 
 
 //=============================================================================
-// 動き・アニメ
+// 動き
 //=============================================================================
 // ===== 横の速さを書く =====
 void GroundAttackPart::SetHorizontalVelocity(const AttackPartContext& context, const Vector3& velocity) {
@@ -48,15 +47,4 @@ void GroundAttackPart::SetHorizontalVelocity(const AttackPartContext& context, c
 		controller->velocity.x = velocity.x;
 		controller->velocity.z = velocity.z;
 	}
-}
-
-// ===== アニメを seconds 秒で流しきる =====
-// 前の段階・前の攻撃と同じ名前のアニメが流れていると、Play は速さしか変えない（最初に戻らない）。段階の頭から流したいので Restart も呼ぶ
-void GroundAttackPart::PlayFitted(const AttackPartContext& context, std::string_view clip, float seconds) {
-	if (clip.empty()) {
-		return; // アニメを付けない段階
-	}
-	const Handle<Entity> self = context.self.handle;
-	AnimationSystem::Play(self, clip, false, AnimationSystem::CalcSpeedToFit(self, clip, seconds));
-	AnimationSystem::Restart(self);
 }

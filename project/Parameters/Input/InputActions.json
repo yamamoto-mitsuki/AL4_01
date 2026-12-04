@@ -1,0 +1,79 @@
+{
+    "version": 1,
+    "actions": [
+        {
+            "name": "Move",
+            "label": "移動",
+            "group": "動き",
+            "context": "Gameplay",
+            "tooltip": "プレイヤーを歩かせる（W・スティックの上＝画面の奥）",
+            "type": "Vector2",
+            "clampLength": true,
+            "bindings": [
+                "Key.W:+Y",
+                "Key.Up:+Y",
+                "Key.S:-Y",
+                "Key.Down:-Y",
+                "Key.A:-X",
+                "Key.Left:-X",
+                "Key.D",
+                "Key.Right",
+                "Pad.LeftStickX",
+                "Pad.LeftStickY:+Y"
+            ]
+        },
+        {
+            "name": "Dodge",
+            "label": "回避",
+            "group": "動き",
+            "context": "Gameplay",
+            "tooltip": "回避ジャンプ（押した瞬間）",
+            "bindings": [
+                "Key.Space",
+                "Pad.RightShoulder"
+            ]
+        },
+        {
+            "name": "Fire",
+            "label": "撃つ",
+            "group": "射撃",
+            "context": "Gameplay",
+            "tooltip": "照準へ弾を撃つ（押している間）。ジャスト反撃も同じボタン",
+            "bindings": [
+                "Mouse.Left",
+                "Pad.RightTrigger"
+            ]
+        },
+        {
+            "name": "AimMouse",
+            "label": "照準（マウス）",
+            "group": "射撃",
+            "context": "Gameplay",
+            "tooltip": "照準をマウスの動きで動かす（速さは設定の感度）",
+            "type": "Vector2",
+            "accepts": [
+                "MouseMove"
+            ],
+            "bindings": [
+                "Mouse.MoveX",
+                "Mouse.MoveY:-Y"
+            ]
+        },
+        {
+            "name": "AimStick",
+            "label": "照準（スティック）",
+            "group": "射撃",
+            "context": "Gameplay",
+            "tooltip": "照準をスティックで動かす（速さは設定の感度）",
+            "type": "Vector2",
+            "clampLength": true,
+            "accepts": [
+                "PadAxis"
+            ],
+            "bindings": [
+                "Pad.RightStickX",
+                "Pad.RightStickY:+Y"
+            ]
+        }
+    ]
+}

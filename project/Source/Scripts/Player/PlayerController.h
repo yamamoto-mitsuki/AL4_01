@@ -35,6 +35,7 @@ public:
 	bool IsDodging() const { return state_ == PlayerState::Dodge; } // 回避中か
 	bool IsInvincible() const;                                      // 無敵中か
 	bool CanDodge() const;                                          // 回避を始められるか
+	bool CanShoot() const { return state_ == PlayerState::Move; }   // 弾を撃てるか
 
 private:
 	// ===== 状態ごとの処理 =====

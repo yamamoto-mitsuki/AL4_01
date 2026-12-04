@@ -367,6 +367,12 @@ FodyWeavers.xsd
 /build-*.log
 /project/imgui.ini
 
+# エディタだけの人ごとの設定（Keymap・Scene ビューのカメラ・前回開いたシーン）。git に入れると、人ごとに違う値でぶつかる
+/project/Parameters/Editor/
+
+# 遊ぶ人のデータ（キーコンフィグで変えた割り当てなど。人ごと。エンジンの UserDataPath.h）
+/project/UserData/
+
 # ビルドの出力・中間ファイル（OutputDirs.props）
 /generated/
 

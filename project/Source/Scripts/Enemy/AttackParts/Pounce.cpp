@@ -1,4 +1,5 @@
 #include <format>
+#include <string>
 
 #include <HTTEngine/Components/Combat/HitboxComponent.h>
 #include <HTTEngine/Components/Physics/CharacterControllerComponent.h>
@@ -14,33 +15,31 @@
 
 
 /// <summary>
-/// とびかかる
+/// 飛びかかり（Runs In は Whole Attack に置く）
+/// <para>着地点の当たりを攻撃の始めに作り、終わりに消す。Leap Step のステップの間、相手の所へ弧を描いて跳ぶ</para>
+/// <para>着地点の当たりは、跳んだ後のステップの種類（Stage）に合わせる：跳んでいる間は予告、Active で当たる、Recovery で閉じる</para>
+/// <para>かがむ・向く・アニメは、ほかの部品（FaceTarget・PlayAnimation）をステップに置く</para>
 /// </summary>
 class Pounce : public GroundAttackPart {
 public:
 	void OnBegin(const AttackPartContext& context) override;
-	void OnStage(const AttackPartContext& context) override;
+	void OnStep(const AttackPartContext& context) override;
 	void OnUpdate(const AttackPartContext& context) override;
 	void OnEnd(const AttackPartContext& context, AttackPartEnd reason) override;
 	void Fields(ComponentUI& ui) override;
 
 private:
-	void StartLeap(const AttackPartContext& context);      // 跳ぶ
-	void UpdateLeap(const AttackPartContext& context);     // 空中
-	void RestoreGravity(const AttackPartContext& context); // 切った重力を戻す
-	Vector3 CalcLeapPosition(float elapsed) const;         // 跳んでからelapsed秒の位置
-	float CalcCrouchSeconds(const AttackPartContext& context) const; // かがむ秒
+	bool IsLeapStep(const AttackPartContext& context) const; // 今が跳ぶステップか
+	void StartLeap(const AttackPartContext& context);        // 跳ぶ
+	void UpdateLeap(const AttackPartContext& context);       // 空中
+	void RestoreGravity(const AttackPartContext& context);   // 切った重力を戻す
+	Vector3 CalcLeapPosition(float elapsed) const;           // 跳んでからelapsed秒の位置
 
 	// ===== 攻撃表に出す値 =====
-	float leapSeconds_ = 0.8f;       // 空中にいる秒数
-	float leapHeight_ = 3.0f;        // 跳ぶ一番高い所
-	float maxLeapDistance_ = 14.0f;  // 届く距離
-	float turnSmoothTime_ = 0.15f;   // かがむ間に相手の方へ向く速さ
-	uint32_t impactPrefab_ = 0;      // 着地点に置く当たり（Hitbox の Circle・Damage Source・Hitbox Telegraph を付けた Prefab）
-	AnimationClipName crouchClip_;   // かがむアニメーション
-	AnimationClipName leapClip_;     // 空中のアニメーション
-	AnimationClipName activeClip_;   // 着地のアニメーション
-	AnimationClipName recoveryClip_; // 戻りのアニメーション
+	std::string leapStep_ = "Leap"; // 跳ぶステップの名前（このステップの Seconds が空中にいる秒になる）
+	float leapHeight_ = 3.0f;       // 跳ぶ一番高い所
+	float maxLeapDistance_ = 14.0f; // 届く距離
+	uint32_t impactPrefab_ = 0;     // 着地点に置く当たり（Hitbox の Circle・Damage Source・Hitbox Telegraph を付けた Prefab）
 
 	// ===== 実行中だけの値 =====
 	GameObject impact_;                      // 着地点の当たり（OnBegin で Prefab から作り、OnEnd で消す）
@@ -49,10 +48,10 @@ private:
 	bool savedUseGravity_ = true;            // 切る前の Use Gravity
 	Vector3 leapStart_ = {0.0f, 0.0f, 0.0f}; // 跳んだ所（ワールド）
 	Vector3 leapEnd_ = {0.0f, 0.0f, 0.0f};   // 着地点（ワールド。高さは跳んだ床と同じ）
-	float leapDuration_ = 0.0f;              // 実際の空中の秒（跳んだフレームから、予備動作の終わりまで）
+	float leapDuration_ = 0.0f;              // 空中の秒（跳ぶステップの Seconds）
 	float leapElapsed_ = 0.0f;               // 跳んでからの秒
 };
-ATTACK_PART(Pounce, "飛びかかり");
+ATTACK_PART(Pounce, "飛びかかり（Whole Attack に置く）。Leap Step のステップの間、相手の所へ跳ぶ。着地点の当たりを作って消す");
 
 namespace {
 constexpr float kMinLeapDistance = 0.01f; // これより近ければ、その場で跳ぶ（向きは今のまま）
@@ -60,13 +59,14 @@ constexpr float kMinLeapDistance = 0.01f; // これより近ければ、その�
 
 
 //=============================================================================
-// 始め・段階・毎フレーム・終わり
+// 始め・ステップ・毎フレーム・終わり
 //=============================================================================
-// ===== 始め =====
-void Pounce::OnBegin(const AttackPartContext& context) { 
+// ===== 始め（攻撃の始め）=====
+void Pounce::OnBegin(const AttackPartContext& context) {
 	hasLeapt_ = false;
 	isGravityOff_ = false;
 	impact_ = {};
+	SetHorizontalVelocity(context, {0.0f, 0.0f, 0.0f}); // 跳ぶまではその場
 	if (impactPrefab_ == 0) {
 		LogManager::Warning("Pounce：Impact Prefab が選ばれていません（当たりなしで、跳ぶだけ）");
 		return;
@@ -74,56 +74,35 @@ void Pounce::OnBegin(const AttackPartContext& context) {
 	impact_ = GameObject::Instantiate(impactPrefab_, GetWorldPosition(context.self.transform));
 }
 
-// ===== 段階に入った =====
-void Pounce::OnStage(const AttackPartContext& context) {
-	switch (context.stage) { 
-	case AttackStage::Windup:
-		SetHorizontalVelocity(context, {0.0f, 0.0f, 0.0f});
-		PlayFitted(context, crouchClip_.View(), CalcCrouchSeconds(context));
-		break;
-	case AttackStage::Active:
-		RestoreGravity(context);
-		if (impact_) {
-			SyncHitbox(impact_, context); // 当たる（新しい攻撃の回。攻撃の秒が過ぎたら、Hitbox の方でも閉じる）
-		}
-		PlayFitted(context, activeClip_.View(), context.stageDuration);
-		break;
-	case AttackStage::Recovery:
-		if (impact_) {
-			SyncHitbox(impact_, context); // 閉じる
-		}
-		SetHorizontalVelocity(context, {0.0f, 0.0f, 0.0f});
-		PlayFitted(context, recoveryClip_.View(), context.stageDuration);
-		break;
-	case AttackStage::None:
-		break;
+// ===== ステップに入った =====
+void Pounce::OnStep(const AttackPartContext& context) {
+	if (IsLeapStep(context)) {
+		StartLeap(context);
+		return;
+	}
+	RestoreGravity(context); // 着地した
+	// --- 着地点の当たり：跳んだ後だけ、ステップの種類に合わせる（跳ぶ前の Windup で、ボスの足元に予告を出さない）---
+	if (hasLeapt_ && impact_) {
+		SyncHitbox(impact_, context); // Active → 当たる（新しい攻撃の回）、Recovery・None → 閉じる
 	}
 }
 
 // ===== 毎フレーム =====
 void Pounce::OnUpdate(const AttackPartContext& context) {
-	if (context.stage != AttackStage::Windup) {
-		SetHorizontalVelocity(context, {0.0f, 0.0f, 0.0f}); // 着地の後は動かない
+	if (IsLeapStep(context)) {
+		UpdateLeap(context);
 		return;
 	}
-	// --- かがむ：相手の方へ向き続けて、かがむ秒が過ぎたら跳ぶ ---
-	if (!hasLeapt_) {
-		if (context.stageTime < CalcCrouchSeconds(context)) {
-			Vector3 direction = {0.0f, 0.0f, 0.0f};
-			float distance = 0.0f;
-			if (CalcToTarget(context, direction, distance)) {
-				TurnToward(context, direction, turnSmoothTime_);
-			}
-			return;
-		}
-		StartLeap(context);
+	if (hasLeapt_) {
+		SetHorizontalVelocity(context, {0.0f, 0.0f, 0.0f}); // 着地の後は動かない
 	}
-	// --- 空中 ---
-	UpdateLeap(context);
 }
 
-// ===== 終わり（途中で止められたときも呼ばれる）=====
-void Pounce::OnEnd(const AttackPartContext& context, AttackPartEnd /*reason*/) {
+// ===== 終わり（攻撃の終わり。途中で止められたときも呼ばれる）=====
+void Pounce::OnEnd(const AttackPartContext& context, AttackPartEnd reason) {
+	if (!hasLeapt_ && reason == AttackPartEnd::Finished) {
+		LogManager::Warning(std::format("Pounce：\"{}\" という名前のステップがありません（跳ばずに終わりました）", leapStep_));
+	}
 	RestoreGravity(context); // 空中で怯んだら、ここから重力で落ちる
 	SetHorizontalVelocity(context, {0.0f, 0.0f, 0.0f});
 	if (impact_) {
@@ -137,6 +116,9 @@ void Pounce::OnEnd(const AttackPartContext& context, AttackPartEnd /*reason*/) {
 //=============================================================================
 // 跳ぶ・空中
 //=============================================================================
+// ===== 今が跳ぶステップか =====
+bool Pounce::IsLeapStep(const AttackPartContext& context) const { return context.stepName == leapStep_; }
+
 // ===== 跳ぶ =====
 void Pounce::StartLeap(const AttackPartContext& context) {
 	hasLeapt_ = true;
@@ -149,8 +131,8 @@ void Pounce::StartLeap(const AttackPartContext& context) {
 	distance = (std::min)(distance, maxLeapDistance_);
 	leapEnd_ = leapStart_ + direction * distance;
 
-	// --- 空中の秒 ---
-	leapDuration_ = (std::max)(context.stageDuration - context.stageTime + context.deltaTime, context.deltaTime);
+	// --- 空中の秒：跳ぶステップの長さ（ステップに入った次のフレームから、時間が来るフレームまで）---
+	leapDuration_ = context.stepDuration;
 	leapElapsed_ = 0.0f;
 
 	// --- 着地点の向きへぴったり向く（空中では回らない）---
@@ -173,8 +155,6 @@ void Pounce::StartLeap(const AttackPartContext& context) {
 		controller->useGravity = false;
 		isGravityOff_ = true;
 	}
-
-	PlayFitted(context, leapClip_.View(), leapDuration_);
 }
 
 // ===== 空中 =====
@@ -207,20 +187,13 @@ void Pounce::RestoreGravity(const AttackPartContext& context) {
 	isGravityOff_ = false;
 }
 
-// ===== かがむ秒 =====
-float Pounce::CalcCrouchSeconds(const AttackPartContext& context) const { return (std::max)(context.stageDuration - leapSeconds_, 0.0f); }
 
 //=============================================================================
 // 攻撃表に出す値
 //=============================================================================
 void Pounce::Fields(ComponentUI& ui) {
-	ui.Field("Leap Seconds###leapSeconds", leapSeconds_, AtLeast(0.0f).Tip("空中にいる秒数"));
+	ui.Field("Leap Step###leapStep", leapStep_, Tip("跳ぶステップの名前（このステップの Seconds が空中にいる秒になる）"));
 	ui.Field("Leap Height###leapHeight", leapHeight_, AtLeast(0.0f).Tip("跳ぶ一番高い所"));
 	ui.Field("Max Leap Distance###maxLeapDistance", maxLeapDistance_, AtLeast(0.0f).Tip("届く距離"));
-	ui.Field("Turn Smooth Time###turnSmoothTime", turnSmoothTime_, AtLeast(0.0f).Tip("かがむ間に相手の方へ向く速さ"));
 	ui.AssetField("Impact Prefab###impactPrefab", impactPrefab_, AssetType::Prefab, Tip("着地点に置く当たり（Hitbox の Circle・Damage Source・Hitbox Telegraph を付けた Prefab）"));
-	ui.ClipField("Crouch Clip###crouchClip", crouchClip_, Tip("かがむアニメーション"));
-	ui.ClipField("Leap Clip###leapClip", leapClip_, Tip("空中のアニメーション"));
-	ui.ClipField("Active Clip###activeClip", activeClip_, Tip("着地のアニメーション"));
-	ui.ClipField("Recovery Clip###recoveryClip", recoveryClip_, Tip("戻りのアニメーション"));
 }

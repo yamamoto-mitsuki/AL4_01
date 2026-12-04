@@ -8,13 +8,13 @@
 #include <HTTEngine/Curve/Curve.h>
 #include <HTTEngine/Curve/CurveManager.h>
 #include <HTTEngine/Diagnostics/LogManager.h>
-#include <HTTEngine/Input/InputManager.h>
 #include <HTTEngine/Math/Easing.h>
 #include <HTTEngine/Systems/Animation/AnimationSystem.h>
 #include <HTTEngine/Systems/Combat/HitSystem.h>
 #include <HTTEngine/Systems/Physics/PhysicsSystem.h>
 
 #include "JustCounter.h"
+#include "Source/Scripts/Settings/InputActionNames.h"
 
 SCRIPT(PlayerController, "Player");
 
@@ -88,7 +88,7 @@ void PlayerController::UpdateMove(CharacterControllerComponent& controller, cons
 	DampHorizontalVelocity(controller, moveDirection * moveSpeed_, deltaTime);
 
 	// --- 回避 ---
-	const bool isPressed = InputManager::IsKeyTriggered(DIK_SPACE) || InputManager::IsButtonTriggered(GamepadButton::A);
+	const bool isPressed = GameInput::IsTriggered(InputActionNames::kDodge); // 押した瞬間（Space・RB。割り当ては Parameters/Input/InputActions.json）
 	if (isPressed && CanDodge()) {
 		StartDodge(controller, moveDirection, deltaTime);
 	}
@@ -200,7 +200,7 @@ void PlayerController::OnHitTaken(const HitInfo& hit) {
 //=============================================================================
 // ===== 入力をカメラから見た向きに直す =====
 Vector3 PlayerController::CalcMoveDirection() const { 
-	const Vector2 input = InputManager::GetMoveAxis();
+	const Vector2 input = GameInput::GetVector2(InputActionNames::kMove); // WASD・矢印キー・左スティック（割り当ては Parameters/Input/InputActions.json）
 	// --- 早期リターン ---
 	if (Length(input) < kMoveInputDeadzone) {
 		return {0.0f, 0.0f, 0.0f}; // 入力なし
