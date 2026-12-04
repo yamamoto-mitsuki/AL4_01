@@ -1,0 +1,45 @@
+{
+	"settings": {
+		"length": 10.0
+	},
+	"tracks": [
+		{
+			"type": "TimelineValueTrack",
+			"settings": {
+				"name": "Main Camera.translation",
+				"target": "/Main Camera",
+				"isMuted": false,
+				"component": "Transform",
+				"property": "translation"
+			},
+			"clips": [
+				{
+					"start": 0.0,
+					"duration": 1.0,
+					"curves": {
+						"x": {
+							"keys": [
+								{
+									"time": 0.0,
+									"value": 0.0,
+									"interp": "Bezier",
+									"handleMode": "Aligned",
+									"inHandle": [-0.0, -0.0],
+									"outHandle": [0.101890564, 0.0]
+								},
+								{
+									"time": 42506.313,
+									"value": 0.0016275421,
+									"interp": "Bezier",
+									"handleMode": "Aligned",
+									"inHandle": [-0.03396352, -0.0003490653],
+									"outHandle": [0.29036474, 0.0029842681]
+								}
+							]
+						}
+					}
+				}
+			]
+		}
+	]
+}

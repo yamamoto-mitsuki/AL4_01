@@ -1,0 +1,11 @@
+{
+    "Enabled": 1,
+    "Intensity": 0.8999999761581421,
+    "Knee": 0.25,
+    "Mode": 0,
+    "Threshold": 0.75,
+    "Weight1": 1.0,
+    "Weight2": 1.0,
+    "Weight3": 1.0,
+    "Weight4": 1.0
+}

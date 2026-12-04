@@ -1,0 +1,44 @@
+#include "AimReticle.h"
+
+#include <HTTEngine/Graphics/Renderer/GameScreen.h>
+#include <HTTEngine/Input/InputManager.h>
+
+#include "Source/Scripts/Player/PlayerAim.h"
+
+SCRIPT(AimReticle, "UI");
+
+
+//=============================================================================
+// 有効・無効
+//=============================================================================
+// ===== 有効になった =====
+void AimReticle::OnEnable() { InputManager::SetCursorVisible(false); }
+
+// ===== 無効になった・消える =====
+void AimReticle::OnDisable() { InputManager::SetCursorVisible(true); }
+
+
+//=============================================================================
+// 更新
+//=============================================================================
+// ===== 毎フレーム =====
+void AimReticle::LateUpdate() {
+	// --- 早期リターン ---
+	if (!player_) {
+		return; // Player を入れ忘れている
+	}
+	const PlayerAim* aim = player_.GetComponent<PlayerAim>();
+	if (aim == nullptr) {
+		return;
+	}
+
+	// --- 画面の位置（真ん中 0・端 ±1）を、UI のピクセル（真ん中が 0、上が＋）に直して置く ---
+	const Vector2 pixel = GameScreen::NdcToPixel(aim->GetScreenPosition());
+	transform.translation.x = pixel.x;
+	transform.translation.y = pixel.y;
+}
+
+//=============================================================================
+// Inspector に出す・保存する値
+//=============================================================================
+void AimReticle::Fields(ComponentUI& ui) { ui.Field("Player###player", player_, Tip("照準を持つプレイヤー")); }

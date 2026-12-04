@@ -1,22 +1,25 @@
 {
 	"settings": {
-		"maxRepeat": 2,
-		"sampleAnimation": "resources/Model/Boss/Boss.gltf"
+		"maxRepeat": 2
 	},
 	"phases": [
 		{
 			"name": "Phase 1",
 			"minIdleSeconds": 0.8,
-			"idlePart": "Chase",
-			"idlePartFields": {
-				"moveSpeed": 5.0,
-				"stopDistance": 5.0,
-				"resumeMargin": 0.5,
-				"turnSmoothTime": 0.3,
-				"idleClip": "Idle",
-				"walkClip": "Walk",
-				"walkAnimSpeed": 1.0
-			}
+			"idleParts": [
+				{
+					"name": "Chase",
+					"fields": {
+						"moveSpeed": 5.0,
+						"stopDistance": 5.0,
+						"resumeMargin": 0.5,
+						"turnSmoothTime": 0.3,
+						"idleClip": "Idle",
+						"walkClip": "Walk",
+						"walkAnimSpeed": 1.0
+					}
+				}
+			]
 		}
 	],
 	"attacks": [
@@ -26,22 +29,128 @@
 			"minDistance": 6.0,
 			"maxDistance": 0.0,
 			"cooldown": 3.0,
-			"windupSeconds": 1.2,
-			"activeSeconds": 0.1,
-			"recoverySeconds": 1.0,
 			"phase0": true,
-			"part": "Pounce",
-			"partFields": {
-				"leapSeconds": 0.8,
-				"leapHeight": 3.0,
-				"maxLeapDistance": 14.0,
-				"turnSmoothTime": 0.15,
-				"impactPrefab": "resources/prefabs/PounceImpact.prefab",
-				"crouchClip": "Pounce_Windup",
-				"leapClip": "Pounce_Leap",
-				"activeClip": "Pounce_Active",
-				"recoveryClip": "Pounce_Recovery"
-			}
+			"parts": [
+				{
+					"name": "Pounce",
+					"step": "",
+					"fields": {
+						"leapStep": "Leap",
+						"leapHeight": 3.0,
+						"maxLeapDistance": 14.0,
+						"impactPrefab": "resources/prefabs/PounceImpact.prefab"
+					}
+				},
+				{
+					"name": "FaceTarget",
+					"step": "Crouch",
+					"fields": {
+						"turnSmoothTime": 0.15
+					}
+				},
+				{
+					"name": "PlayAnimation",
+					"step": "Crouch",
+					"fields": {
+						"Clip": "Pounce_Windup",
+						"Loop": false,
+						"Fit To Step": true,
+						"Speed": 1.0,
+						"Override Blend Time": false,
+						"Blend Time": 0.1
+					}
+				},
+				{
+					"name": "PlayAnimation",
+					"step": "Leap",
+					"fields": {
+						"Clip": "Pounce_Leap",
+						"Loop": false,
+						"Fit To Step": true,
+						"Speed": 1.0,
+						"Override Blend Time": false,
+						"Blend Time": 0.1
+					}
+				},
+				{
+					"name": "PlayAnimation",
+					"step": "Land",
+					"fields": {
+						"Clip": "Pounce_Active",
+						"Loop": false,
+						"Fit To Step": true,
+						"Speed": 1.0,
+						"Override Blend Time": false,
+						"Blend Time": 0.1
+					}
+				},
+				{
+					"name": "PlayAnimation",
+					"step": "Recovery",
+					"fields": {
+						"Clip": "Pounce_Recovery",
+						"Loop": false,
+						"Fit To Step": true,
+						"Speed": 1.0,
+						"Override Blend Time": false,
+						"Blend Time": 0.1
+					}
+				}
+			],
+			"steps": [
+				{
+					"name": "Crouch",
+					"stage": "Windup",
+					"seconds": 0.4,
+					"next": {
+						"jump": "Next",
+						"step": ""
+					},
+					"fail": {
+						"jump": "End",
+						"step": ""
+					}
+				},
+				{
+					"name": "Leap",
+					"stage": "Windup",
+					"seconds": 0.8,
+					"next": {
+						"jump": "Next",
+						"step": ""
+					},
+					"fail": {
+						"jump": "End",
+						"step": ""
+					}
+				},
+				{
+					"name": "Land",
+					"stage": "Active",
+					"seconds": 0.1,
+					"next": {
+						"jump": "Next",
+						"step": ""
+					},
+					"fail": {
+						"jump": "End",
+						"step": ""
+					}
+				},
+				{
+					"name": "Recovery",
+					"stage": "Recovery",
+					"seconds": 1.0,
+					"next": {
+						"jump": "Next",
+						"step": ""
+					},
+					"fail": {
+						"jump": "End",
+						"step": ""
+					}
+				}
+			]
 		},
 		{
 			"name": "Tail Sweep",
@@ -49,19 +158,202 @@
 			"minDistance": 0.0,
 			"maxDistance": 7.0,
 			"cooldown": 2.0,
-			"windupSeconds": 0.9,
-			"activeSeconds": 0.3,
-			"recoverySeconds": 0.8,
 			"phase0": true,
-			"part": "StationaryAttack",
-			"partFields": {
-				"windupClip": "TailSweep_Windup",
-				"activeClip": "TailSweep_Active",
-				"recoveryClip": "TailSweep_Recovery",
-				"hitbox": "Tail Sweep Hitbox",
-				"faceTargetInWindup": false,
-				"turnSmoothTime": 0.2
-			}
+			"parts": [
+				{
+					"name": "PlayAnimation",
+					"step": "Windup",
+					"fields": {
+						"Clip": "TailSweep_Windup",
+						"Loop": false,
+						"Fit To Step": true,
+						"Speed": 1.0,
+						"Override Blend Time": false,
+						"Blend Time": 0.1
+					}
+				},
+				{
+					"name": "HitboxWindow",
+					"step": "Windup",
+					"fields": {
+						"Child": "Tail Sweep Hitbox",
+						"Window": "Warning"
+					}
+				},
+				{
+					"name": "PlayAnimation",
+					"step": "Active",
+					"fields": {
+						"Clip": "TailSweep_Active",
+						"Loop": false,
+						"Fit To Step": true,
+						"Speed": 1.0,
+						"Override Blend Time": false,
+						"Blend Time": 0.1
+					}
+				},
+				{
+					"name": "HitboxWindow",
+					"step": "Active",
+					"fields": {
+						"Child": "Tail Sweep Hitbox",
+						"Window": "Active"
+					}
+				},
+				{
+					"name": "PlayAnimation",
+					"step": "Recovery",
+					"fields": {
+						"Clip": "TailSweep_Recovery",
+						"Loop": false,
+						"Fit To Step": true,
+						"Speed": 1.0,
+						"Override Blend Time": false,
+						"Blend Time": 0.1
+					}
+				}
+			],
+			"steps": [
+				{
+					"name": "Windup",
+					"stage": "Windup",
+					"seconds": 0.9,
+					"next": {
+						"jump": "Next",
+						"step": ""
+					},
+					"fail": {
+						"jump": "End",
+						"step": ""
+					}
+				},
+				{
+					"name": "Active",
+					"stage": "Active",
+					"seconds": 0.3,
+					"next": {
+						"jump": "Next",
+						"step": ""
+					},
+					"fail": {
+						"jump": "End",
+						"step": ""
+					}
+				},
+				{
+					"name": "Recovery",
+					"stage": "Recovery",
+					"seconds": 0.8,
+					"next": {
+						"jump": "Next",
+						"step": ""
+					},
+					"fail": {
+						"jump": "End",
+						"step": ""
+					}
+				}
+			]
+		},
+		{
+			"name": "Attack 3",
+			"weight": 1.0,
+			"minDistance": 0.0,
+			"maxDistance": 0.0,
+			"cooldown": 0.0,
+			"phase0": true,
+			"parts": [],
+			"steps": [
+				{
+					"name": "Windup",
+					"stage": "Windup",
+					"seconds": 0.5,
+					"next": {
+						"jump": "Next",
+						"step": ""
+					},
+					"fail": {
+						"jump": "End",
+						"step": ""
+					}
+				},
+				{
+					"name": "Active",
+					"stage": "Active",
+					"seconds": 0.5,
+					"next": {
+						"jump": "Next",
+						"step": ""
+					},
+					"fail": {
+						"jump": "End",
+						"step": ""
+					}
+				},
+				{
+					"name": "Recovery",
+					"stage": "Recovery",
+					"seconds": 1.0,
+					"next": {
+						"jump": "Next",
+						"step": ""
+					},
+					"fail": {
+						"jump": "End",
+						"step": ""
+					}
+				}
+			]
+		},
+		{
+			"name": "Attack 4",
+			"weight": 1.0,
+			"minDistance": 0.0,
+			"maxDistance": 0.0,
+			"cooldown": 0.0,
+			"phase0": true,
+			"parts": [],
+			"steps": [
+				{
+					"name": "Windup",
+					"stage": "Windup",
+					"seconds": 0.5,
+					"next": {
+						"jump": "Next",
+						"step": ""
+					},
+					"fail": {
+						"jump": "End",
+						"step": ""
+					}
+				},
+				{
+					"name": "Active",
+					"stage": "Active",
+					"seconds": 0.5,
+					"next": {
+						"jump": "Next",
+						"step": ""
+					},
+					"fail": {
+						"jump": "End",
+						"step": ""
+					}
+				},
+				{
+					"name": "Recovery",
+					"stage": "Recovery",
+					"seconds": 1.0,
+					"next": {
+						"jump": "Next",
+						"step": ""
+					},
+					"fail": {
+						"jump": "End",
+						"step": ""
+					}
+				}
+			]
 		}
 	]
 }

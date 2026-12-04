@@ -17,6 +17,12 @@
 					"nearZ": 0.1,
 					"farZ": 1000.0,
 					"priority": 0,
+					"backgroundType": "Skybox",
+					"backgroundColor": [0.192, 0.302, 0.475],
+					"gradientSkyColor": [0.36, 0.58, 0.86],
+					"gradientHorizonColor": [0.86, 0.9, 0.95],
+					"gradientGroundColor": [0.42, 0.4, 0.38],
+					"gradientHorizonWidth": 0.15,
 					"blendStyle": "Cut",
 					"blendTime": 1.0,
 					"blendEase": "InOutCubic",
@@ -25,16 +31,15 @@
 				"Camera Follow": {
 					"enabled": true,
 					"target": 18404052429168653556,
-					"plane": "XY",
-					"mode": "LookAhead",
-					"lookAheadTime": [0.4, 0.0],
-					"lookAheadMax": [3.0, 2.0],
-					"lookAheadSmoothTime": 0.3,
-					"offset": [0.0, 8.5],
+					"plane": "XZ",
+					"mode": "Center",
+					"offset": [0.0, 0.0],
+					"zoneSpace": "World",
 					"deadZone": [0.5, 1.5],
+					"softZone": [6.0, 4.0],
 					"groundSnapY": true,
 					"smoothTime": 0.15,
-					"maxLag": [6.0, 4.0],
+					"showGizmo": true,
 					"useBounds": false,
 					"boundsMin": [-10.0, -10.0],
 					"boundsMax": [100.0, 30.0]
@@ -81,6 +86,9 @@
 					"translation": [0.0, -0.5, 0.0],
 					"rotation": [0.0, 0.0, 0.0],
 					"scale": [100.0, 1.0, 100.0]
+				},
+				"BulletBlocker": {
+					"enabled": true
 				},
 				"Collider": {
 					"enabled": true,
@@ -196,6 +204,11 @@
 					"uvRotation": [0.0, 0.0, 0.0],
 					"uvScale": [1.0, 1.0, 1.0]
 				},
+				"PlayerAim": {
+					"Enabled": true,
+					"aimPoint": 1407573029808879809,
+					"maxAimHeight": 1.0
+				},
 				"PlayerController": {
 					"Enabled": true,
 					"Move Speed": 6.0,
@@ -208,6 +221,21 @@
 					"Dodge Invincible Time": 0.35,
 					"Hit Stun Time": 0.4,
 					"Hit Knockback Distance": 1.0
+				},
+				"PlayerShooter": {
+					"Enabled": true,
+					"bulletPrefab": "resources/prefabs/PlayerBullet.prefab",
+					"fireInterval": 0.15,
+					"muzzleOffset": [0.3, 0.8, 0.4],
+					"bulletSpeed": 24.0,
+					"maxFlightTime": 1.2,
+					"minSpreadAngle": 40.0,
+					"maxSpreadAngle": 150.0,
+					"spreadJitter": 8.0,
+					"bulgeRate": 0.6,
+					"minBulge": 3.0,
+					"maxBulge": 10.0,
+					"bulletLifeTime": 3.0
 				}
 			}
 		},
@@ -222,6 +250,10 @@
 					"translation": [6.0, 3.0, 0.0],
 					"rotation": [0.0, -90.0, 0.0],
 					"scale": [1.0, 1.0, 1.0]
+				},
+				"AimTarget": {
+					"enabled": true,
+					"pointOffset": [0.0, 2.5, 0.0]
 				},
 				"Animator": {
 					"enabled": true,
@@ -305,7 +337,7 @@
 			"layer": 2,
 			"components": {
 				"Transform": {
-					"translation": [0.0, 0.0, 0.0],
+					"translation": [5.371703e-12, 0.0, -0.021442413],
 					"rotation": [0.0, 0.0, 0.0],
 					"scale": [1.0, 1.0, 1.0]
 				},
@@ -313,7 +345,7 @@
 					"enabled": true,
 					"shape": "Sphere",
 					"center": [0.0, 3.0, 2.16],
-					"radius": 1.0,
+					"radius": 1.91,
 					"damageMultiplier": 1.0
 				}
 			}
@@ -326,15 +358,15 @@
 			"layer": 2,
 			"components": {
 				"Transform": {
-					"translation": [0.0, 0.0, 0.0],
+					"translation": [2.0975222e-11, -1.7755426, 0.74573326],
 					"rotation": [0.0, 0.0, 0.0],
 					"scale": [1.0, 1.0, 1.0]
 				},
 				"Hurtbox": {
 					"enabled": true,
 					"shape": "Sphere",
-					"center": [0.0, 2.5, -0.91],
-					"radius": 1.79,
+					"center": [0.0, 3.86, -0.91],
+					"radius": 2.78,
 					"damageMultiplier": 1.0
 				}
 			}
@@ -347,7 +379,7 @@
 			"layer": 2,
 			"components": {
 				"Transform": {
-					"translation": [0.0, 0.0, 0.0],
+					"translation": [-0.05726367, 0.08307171, -0.16177273],
 					"rotation": [0.0, 0.0, 0.0],
 					"scale": [1.0, 1.0, 1.0]
 				},
@@ -355,7 +387,7 @@
 					"enabled": true,
 					"shape": "Sphere",
 					"center": [0.0, 2.95, -2.77],
-					"radius": 1.36,
+					"radius": 2.32,
 					"damageMultiplier": 1.0
 				}
 			}
@@ -388,7 +420,7 @@
 					"shapeInnerRadius": 0.0,
 					"shapeHeight": 3.0,
 					"targets": -6,
-					"instigator": 0,
+					"instigator": 11760217611290104191,
 					"phase": "Off",
 					"warningSeconds": 0.0,
 					"activateAfterWarning": false,
@@ -417,6 +449,9 @@
 					"translation": [0.0, 1.5, 0.0],
 					"rotation": [0.0, 0.0, 0.0],
 					"scale": [32.0, 3.0, 32.0]
+				},
+				"BulletBlocker": {
+					"enabled": true
 				},
 				"Collider": {
 					"enabled": true,
@@ -454,6 +489,9 @@
 					"translation": [0.0, 0.0, 0.0],
 					"rotation": [0.0, 0.0, 0.0],
 					"scale": [1.0, 1.0, 1.0]
+				},
+				"BulletBlocker": {
+					"enabled": true
 				},
 				"Collider": {
 					"enabled": true,
@@ -499,6 +537,9 @@
 					"rotation": [0.0, 0.0, 0.0],
 					"scale": [1.0, 1.0, 1.0]
 				},
+				"BulletBlocker": {
+					"enabled": true
+				},
 				"Collider": {
 					"enabled": true,
 					"isTrigger": false,
@@ -519,6 +560,9 @@
 					"translation": [0.0, 5.0, -16.5],
 					"rotation": [0.0, 0.0, 0.0],
 					"scale": [1.0, 1.0, 1.0]
+				},
+				"BulletBlocker": {
+					"enabled": true
 				},
 				"Collider": {
 					"enabled": true,
@@ -541,6 +585,9 @@
 					"rotation": [0.0, 0.0, 0.0],
 					"scale": [1.0, 1.0, 1.0]
 				},
+				"BulletBlocker": {
+					"enabled": true
+				},
 				"Collider": {
 					"enabled": true,
 					"isTrigger": false,
@@ -561,6 +608,9 @@
 					"translation": [-16.5, 5.0, 9.5],
 					"rotation": [0.0, 0.0, 0.0],
 					"scale": [1.0, 1.0, 1.0]
+				},
+				"BulletBlocker": {
+					"enabled": true
 				},
 				"Collider": {
 					"enabled": true,
@@ -583,6 +633,9 @@
 					"rotation": [0.0, 0.0, 0.0],
 					"scale": [1.0, 1.0, 1.0]
 				},
+				"BulletBlocker": {
+					"enabled": true
+				},
 				"Collider": {
 					"enabled": true,
 					"isTrigger": false,
@@ -590,6 +643,64 @@
 					"center": [0.0, 0.0, 0.0],
 					"physicMaterial": "",
 					"size": [1.0, 4.0, 13.0]
+				}
+			}
+		},
+		{
+			"id": 1407573029808879809,
+			"name": "Aim Point",
+			"parent": 0,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [0.0, 0.0, 0.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
+				}
+			}
+		},
+		{
+			"id": 9223004147959760380,
+			"name": "Aim Reticle",
+			"parent": 0,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [0.0, 0.0, 0.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
+				},
+				"AimReticle": {
+					"Enabled": true,
+					"player": 18404052429168653556
+				},
+				"Vector Shape": {
+					"enabled": true,
+					"shape": "Ring",
+					"size": [48.0, 48.0],
+					"anchor": "Center",
+					"pivot": [0.5, 0.5],
+					"order": 100,
+					"blend": "Normal",
+					"cornerRadius": [16.0, 16.0, 16.0, 16.0],
+					"ringThickness": 4.0,
+					"skewAngle": 20.0,
+					"style": "Fill",
+					"color": [1.0, 1.0, 1.0, 1.0],
+					"strokeWidth": 4.0,
+					"strokeAlign": "Inside",
+					"strokeColor": [0.0, 0.0, 0.0, 1.0],
+					"strokeUsesGradient": false,
+					"gradient": "None",
+					"gradientColor": [0.3, 0.6, 1.0, 1.0],
+					"gradientRange": [0.0, 1.0],
+					"gradientAngle": 0.0,
+					"gauge": "None",
+					"gaugeAmount": 1.0,
+					"gaugeDirection": "LeftToRight",
+					"gaugeStartAngle": 0.0,
+					"gaugeSweep": 360.0,
+					"gaugeClockwise": true
 				}
 			}
 		}

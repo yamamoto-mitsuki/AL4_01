@@ -1,8 +1,5 @@
 #pragma once
-#include <string_view>
-
 #include <HTTEngine/AI/AttackPart.h>
-#include <HTTEngine/Components/Animation/AnimatorComponent.h>
 
 
 /// <summary>
@@ -21,7 +18,4 @@ protected:
 
 	// 横の速さ（X・Z）を書く。縦（Y）は Character Controller の重力のまま
 	static void SetHorizontalVelocity(const AttackPartContext& context, const Vector3& velocity);
-
-	// アニメを最初から、ちょうど seconds 秒で流しきる（ループしない）。名前が空なら何もしない
-	static void PlayFitted(const AttackPartContext& context, std::string_view clip, float seconds);
 };
