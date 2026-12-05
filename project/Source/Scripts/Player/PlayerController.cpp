@@ -8,6 +8,7 @@
 #include <HTTEngine/Curve/Curve.h>
 #include <HTTEngine/Curve/CurveManager.h>
 #include <HTTEngine/Diagnostics/LogManager.h>
+#include <HTTEngine/Graphics/Animation/AnimationPlayer.h>
 #include <HTTEngine/Math/Easing.h>
 #include <HTTEngine/Systems/Animation/AnimationSystem.h>
 #include <HTTEngine/Systems/Combat/HitSystem.h>
@@ -25,6 +26,7 @@ constexpr std::string_view kClipRun = "Run";             // 走り
 constexpr std::string_view kClipHit = "Hit";             // のけぞり
 constexpr std::string_view kClipDown = "Down";           // 倒れる
 constexpr std::string_view kClipDodgeJump = "DodgeJump"; // 回避
+constexpr std::string_view kClipCounter = "Counter";     // ジャスト反撃（構え → 放つ）
 
 // ===== 入力 =====
 constexpr float kMoveInputDeadzone = 0.1f; // これより小さい入力は「止まっている」扱い（スティックを離したときの小さな揺れ）
@@ -65,6 +67,9 @@ void PlayerController::Update() {
 		break;
 	case PlayerState::Dodge:
 		UpdateDodge(*controller, dt);
+		break;
+	case PlayerState::Counter:
+		UpdateCounter(*controller, dt);
 		break;
 	case PlayerState::Hit:
 		UpdateHit(*controller, dt);
@@ -115,13 +120,14 @@ void PlayerController::StartDodge(CharacterControllerComponent& controller, cons
 	AnimationSystem::Play(gameObject.handle, kClipDodgeJump, false, animSpeed);
 	AnimationSystem::Restart(gameObject.handle);
 
-	// --- ジャスト回避 ---
+	// --- ジャスト回避：JustCounter が反撃を始めたら、体も反撃に切り替える ---
 	JustCandidate just;
 	if (HitSystem::TryConsumeJust(gameObject.handle, just)) {
-		if (JustCounter* counter = GetComponent<JustCounter>()) {
-			counter->Begin(just);
-		} else {
+		JustCounter* counter = GetComponent<JustCounter>();
+		if (counter == nullptr) {
 			LogManager::Warning("ジャスト回避したが、JustCounter が付いていない（プレイヤーの Entity に足してください）");
+		} else if (counter->Begin(just)) {
+			StartCounter(upSpeed / gravity); // 頂点に着くまでの秒（v = gt）
 		}
 	}
 }
@@ -130,18 +136,71 @@ void PlayerController::StartDodge(CharacterControllerComponent& controller, cons
 void PlayerController::UpdateDodge(CharacterControllerComponent& controller, float deltaTime) {
 	// --- 着地 ---
 	if (controller.IsGrounded()) {
-		state_ = PlayerState::Move;
-		dodgeCooldownTimer_ = dodgeCooldown_; // クールダウン発生
+		Land();
 		return;
 	}
 
 	// --- 横の速さ --
-	if (dodgeElapsedTime_ < dodgeAirTime_) {
-		const Vector3 horizontal = dodgeDirection_ * GetCalcDodgeHorizontalSpeed(dodgeElapsedTime_, deltaTime);
-		controller.velocity.x = horizontal.x;
-		controller.velocity.z = horizontal.z;
+	ApplyDodgeHorizontal(controller, deltaTime);
+}
+
+// ===== ジャスト反撃（Start）=====
+void PlayerController::StartCounter(float riseTime) {
+	state_ = PlayerState::Counter;
+	counterPhase_ = CounterPhase::Rising;
+
+	// --- アニメーション：頂点に着いたときに「放つ」秒へ届く速さで流す ---
+	const float animSpeed = (riseTime > 0.0f) ? counterReleaseTime_ / riseTime : 1.0f;
+	AnimationSystem::Play(gameObject.handle, kClipCounter, false, animSpeed);
+	AnimationSystem::Restart(gameObject.handle);
+}
+
+// ===== ジャスト反撃（Update）=====
+void PlayerController::UpdateCounter(CharacterControllerComponent& controller, float deltaTime) {
+	switch (counterPhase_) {
+	case CounterPhase::Rising:
+		// --- 回避ジャンプと同じに上がり、上へ進まなくなったら（頂点・天井・段に乗った）止まる ---
+		ApplyDodgeHorizontal(controller, deltaTime);
+		if (controller.velocity.y <= 0.0f || controller.IsGrounded()) {
+			StartCounterHold(controller);
+		}
+		break;
+	case CounterPhase::Holding:
+		// --- 撃つまで止まる（JustCounter が ReleaseCounterHold を呼ぶ）---
+		controller.velocity = {0.0f, 0.0f, 0.0f};
+		dodgeElapsedTime_ += deltaTime;
+		break;
+	case CounterPhase::Falling:
+		// --- 真下へ落ちる ---
+		if (controller.IsGrounded()) {
+			Land();
+			return;
+		}
+		dodgeElapsedTime_ += deltaTime;
+		break;
 	}
-	dodgeElapsedTime_ += deltaTime;
+}
+
+// ===== ジャスト反撃：頂点で止まる =====
+void PlayerController::StartCounterHold(CharacterControllerComponent& controller) {
+	counterPhase_ = CounterPhase::Holding;
+
+	// --- 重力を切って止まる（落ちるときに戻す）---
+	savedUseGravity_ = controller.useGravity;
+	controller.useGravity = false;
+	controller.velocity = {0.0f, 0.0f, 0.0f};
+
+	// --- アニメーション：「放つ」秒の構えで止める（頂点に着くのが少しずれても、同じ構えになる）---
+	if (AnimationPlayer* player = AnimationSystem::GetPlayer(gameObject.handle)) {
+		player->SetTime(counterReleaseTime_);
+		player->SetPaused(true);
+	}
+}
+
+// ===== 着地 =====
+void PlayerController::Land() {
+	state_ = PlayerState::Move;
+	dodgeCooldownTimer_ = dodgeCooldown_; // クールダウン発生
 }
 
 // ===== のけぞり（Start）=====
@@ -227,6 +286,8 @@ void PlayerController::UpdateFacing(const Vector3& moveDirection, float deltaTim
 		target = moveDirection;
 	} else if (state_ == PlayerState::Dodge) {
 		target = dodgeDirection_;
+	} else if (state_ == PlayerState::Counter) {
+		target = CalcCounterFacing(); // 相手の方へ（Turn Smooth Time でなめらかに）
 	}
 	// --- 今の角度から一番近い回り方で ---
 	if (Length(target) > 0.0f) {
@@ -284,6 +345,28 @@ float PlayerController::GetCalcDodgeHorizontalSpeed(float elapsed, float deltaTi
 	return dodgeDistance_ * (to - from) / deltaTime;
 }
 
+// ===== 回避ジャンプの横の速さを書いて、跳んでからの秒を進める =====
+void PlayerController::ApplyDodgeHorizontal(CharacterControllerComponent& controller, float deltaTime) {
+	if (dodgeElapsedTime_ < dodgeAirTime_) {
+		const Vector3 horizontal = dodgeDirection_ * GetCalcDodgeHorizontalSpeed(dodgeElapsedTime_, deltaTime);
+		controller.velocity.x = horizontal.x;
+		controller.velocity.z = horizontal.z;
+	}
+	dodgeElapsedTime_ += deltaTime;
+}
+
+// ===== 反撃の間に向く向き =====
+Vector3 PlayerController::CalcCounterFacing() const {
+	const JustCounter* counter = GetComponent<JustCounter>();
+	Vector3 point = {0.0f, 0.0f, 0.0f};
+	if (counter == nullptr || !counter->TryGetTargetPoint(point)) {
+		return GetFacingDirection(); // 相手が分からない：今の向きのまま
+	}
+	const Vector3 toTarget = point - GetWorldPosition(transform);
+	const Vector3 flat = {toTarget.x, 0.0f, toTarget.z};
+	return (LengthSq(flat) > 0.0001f) ? Normalize(flat) : GetFacingDirection(); // 真上・真下にいるときは向きが決まらない
+}
+
 // ===== 回避の横の進み方のカーブ =====
 const Curve& PlayerController::GetDodgeMoveCurve() const {
 	if (const Curve* curve = CurveManager::Get(dodgeMoveCurve_)) {
@@ -316,7 +399,43 @@ void PlayerController::DampHorizontalVelocity(CharacterControllerComponent& cont
 // ほかの Script から読む
 //=============================================================================
 // ===== 攻撃が当たらない =====
-bool PlayerController::IsInvincible() const { return state_ == PlayerState::Dodge && dodgeElapsedTime_ < dodgeInvincibleTime_; }
+bool PlayerController::IsInvincible() const {
+	const bool isDodgeInvincible = dodgeElapsedTime_ < dodgeInvincibleTime_; // 跳んでから Dodge Invincible Time の間
+	switch (state_) {
+	case PlayerState::Dodge:
+		return isDodgeInvincible;
+	case PlayerState::Counter:
+		return counterPhase_ != CounterPhase::Falling || isDodgeInvincible; // 上がる・止まる間はずっと。落ちる間は回避と同じ
+	case PlayerState::Move:
+	case PlayerState::Hit:
+	case PlayerState::Down:
+		break;
+	}
+	return false;
+}
+
+// ===== ジャスト反撃で、頂点で止まって待っている =====
+bool PlayerController::IsCounterHolding() const { return state_ == PlayerState::Counter && counterPhase_ == CounterPhase::Holding; }
+
+// ===== ジャスト反撃：撃ち終わったので落ちる =====
+void PlayerController::ReleaseCounterHold() {
+	// --- 早期リターン ---
+	if (!IsCounterHolding()) {
+		return; // 止まっていない
+	}
+	counterPhase_ = CounterPhase::Falling;
+
+	// --- 重力を戻す ---
+	if (CharacterControllerComponent* controller = GetComponent<CharacterControllerComponent>()) {
+		controller->useGravity = savedUseGravity_;
+	}
+
+	// --- アニメーション：構えの続き（放つ）を普通の速さで流す ---
+	if (AnimationPlayer* player = AnimationSystem::GetPlayer(gameObject.handle)) {
+		player->SetSpeed(1.0f);
+		player->SetPaused(false);
+	}
+}
 
 // ===== 向いている向き =====
 Vector3 PlayerController::GetFacingDirection() const { return MathUtility::YawToDirection(facingYaw_); }
@@ -345,6 +464,8 @@ void PlayerController::Fields(ComponentUI& ui) {
 	ui.Field("Dodge Cooldown", dodgeCooldown_, AtLeast(0.0f).Tip("回避のクールタイム"));
 	ui.AssetField("Dodge Move Curve", dodgeMoveCurve_, AssetType::Curve, Tip("回避の進み方の.curveの番号"));
 	ui.Field("Dodge Invincible Time", dodgeInvincibleTime_, AtLeast(0.0f).Tip("回避の無敵時間"));
+	// --- State: Counter ---
+	ui.Field("Counter Release Time", counterReleaseTime_, AtLeast(0.0f).Tip("Counter のアニメの「放つ」秒（アニメの中の秒。頂点でここに着くように流し、ここで止めて待つ）"));
 	// --- State: Hit ---
 	ui.Field("Hit Stun Time", hitStunTime_, AtLeast(0.0f).Tip("スタンの時間"));
 	ui.Field("Hit Knockback Distance", hitKnockbackDistance_, AtLeast(0.0f).Tip("ノックバックの距離"));

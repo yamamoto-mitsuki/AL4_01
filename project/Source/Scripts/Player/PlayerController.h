@@ -3,7 +3,7 @@
 #include <HTTEngine/ECS/Script.h>
 
 //=============================================================================
-// プレイヤーの操作（歩く・振り向く・回避・被弾・倒れる・アニメーションの切り替え）
+// プレイヤーの操作（歩く・振り向く・回避・ジャスト反撃の体・被弾・倒れる・アニメーションの切り替え）
 //=============================================================================
 
 // 前方宣言
@@ -11,10 +11,18 @@ class Curve;
 
 // ===== プレイヤーの状態 =====
 enum class PlayerState {
-	Move,  // 移動
-	Dodge, // 回避
-	Hit,   // ダメージを受けた
-	Down,  // 倒れた
+	Move,    // 移動
+	Dodge,   // 回避
+	Counter, // ジャスト反撃（跳ぶ → 頂点で止まる → 撃った後に落ちる）
+	Hit,     // ダメージを受けた
+	Down,    // 倒れた
+};
+
+// ===== ジャスト反撃の体の段階 =====
+enum class CounterPhase {
+	Rising,  // 頂点へ上がっている
+	Holding, // 頂点で止まって、撃つのを待っている
+	Falling, // 撃った後、落ちている
 };
 
 
@@ -36,6 +44,10 @@ public:
 	bool IsInvincible() const;                                      // 無敵中か
 	bool CanDodge() const;                                          // 回避を始められるか
 	bool CanShoot() const { return state_ == PlayerState::Move; }   // 弾を撃てるか
+	bool IsCounterHolding() const;                                  // ジャスト反撃で、頂点で止まって待っているか
+
+	// ===== JustCounter から呼ぶ =====
+	void ReleaseCounterHold(); // 撃ち終わった：止まるのをやめて落ちる（構えのアニメの続きを流す）
 
 private:
 	// ===== 状態ごとの処理 =====
@@ -45,6 +57,10 @@ private:
 	void UpdateDodge(CharacterControllerComponent& controller, float deltaTime);
 	void UpdateHit(CharacterControllerComponent& controller, float deltaTime);
 	void StartDodge(CharacterControllerComponent& controller, const Vector3& moveDirection, float deltaTime);
+	void StartCounter(float riseTime);                                             // ジャスト回避した：反撃の体を始める（riseTime は頂点に着くまでの秒）
+	void UpdateCounter(CharacterControllerComponent& controller, float deltaTime); // ジャスト反撃の体
+	void StartCounterHold(CharacterControllerComponent& controller);               // 頂点に着いた：止まる・構えで止める
+	void Land();                                                                   // 着地した（回避・反撃の後）
 
 	// ===== 毎フレーム =====
 	void UpdateFacing(const Vector3& moveDirection, float deltaTime); // 向き
@@ -55,9 +71,11 @@ private:
 	// ===== 道具 =====
 	static float GetCalcGravity(const CharacterControllerComponent& controller); // 重力の強さ
 	float GetCalcDodgeHorizontalSpeed(float elapsed, float deltaTime) const;     // 回避で、elapsed 秒から deltaTime 秒の間に横へ進む速さ
+	void ApplyDodgeHorizontal(CharacterControllerComponent& controller, float deltaTime); // 回避ジャンプの横の速さを書いて、跳んでからの秒を進める（回避・反撃の上がる間）
 	const Curve& GetDodgeMoveCurve() const;                                      // 回避ジャンプの横の進み方のカーブ
 	float GetCalcKnockbackSpeed(float elapsed, float deltaTime) const;           // のけぞりで、elapsed 秒から deltaTime 秒の間に押される速さ
 	void DampHorizontalVelocity(CharacterControllerComponent& controller, const Vector3& target, float deltaTime) const; // 横の速さを target へなめらかに近づける
+	Vector3 CalcCounterFacing() const;                                           // 反撃の間に向く向き（相手の方。分からなければ今の向き）
 
 	// ===== Inspectorで変える値 =====
 	// --- State: Move ---
@@ -70,6 +88,8 @@ private:
 	float dodgeCooldown_ = 1.0f;        // 回避のクールタイム
 	uint32_t dodgeMoveCurve_ = 0;       // 回避の進み方の.curveの番号
 	float dodgeInvincibleTime_ = 0.35f; // 回避の無敵時間
+	// --- State: Counter ---
+	float counterReleaseTime_ = 0.25f;  // Counter のアニメの「放つ」秒（アニメの中の秒。頂点でここに着くように流し、ここで止めて待つ）
 	// --- State: Hit ---
 	float hitStunTime_ = 0.4f;          // スタンの時間
 	float hitKnockbackDistance_ = 1.0f; // ノックバックの距離
@@ -77,9 +97,11 @@ private:
 	// ===== 実行中のみ使用 =====
 	float facingYaw_ = 0.0f;                      // 向きの角度（度。0のとき ＋Z, 90で ＋X）
 	Vector3 dodgeDirection_ = {0.0f, 0.0f, 0.0f}; // 回避の向き
-	float dodgeElapsedTime_ = 0.0f;               // 回避を始めてからの時間
+	float dodgeElapsedTime_ = 0.0f;               // 回避を始めてからの時間（反撃の間も数える）
 	float dodgeAirTime_ = 0.0f;                   // 平らな地面で着地するまでの時間
 	float dodgeCooldownTimer_ = 0.0f;             // 次の回避ジャンプができるまでの残りの時間
+	CounterPhase counterPhase_ = CounterPhase::Rising; // ジャスト反撃の体の段階（state_ が Counter の間だけ使う）
+	bool savedUseGravity_ = true;                 // 頂点で止まる前の Character Controller の Use Gravity（落ちるときに戻す）
 	float hitElapsedTime_ = 0.0f;                 // のけぞりを始めてからの時間
 	Vector3 knockbackDirection_ = {0.0f, 0.0f, -1.0f}; // のけぞりのときの押される向き
 	PlayerState state_ = PlayerState::Move;       // 状態

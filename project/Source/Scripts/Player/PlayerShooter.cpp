@@ -57,7 +57,7 @@ void PlayerShooter::Update() {
 	if (aim == nullptr) {
 		return; // PlayerAim を付け忘れている
 	}
-	Fire(aim->GetAimPointObject());
+	Fire(bulletPrefab_, aim->GetAimPointObject());
 	fireTimer_ = fireInterval_; // 押した瞬間に1発、その後は間隔ごと
 }
 
@@ -66,10 +66,10 @@ void PlayerShooter::Update() {
 // 撃つ
 //=============================================================================
 // ===== 1発撃つ =====
-void PlayerShooter::Fire(GameObject target, float damageScale) {
+void PlayerShooter::Fire(uint32_t prefab, GameObject target, float damageScale) {
 	// --- 早期リターン ---
-	if (bulletPrefab_ == 0) {
-		LogManager::Warning("PlayerShooter：Bullet Prefab が選ばれていません");
+	if (prefab == 0) {
+		LogManager::Warning("PlayerShooter：撃つ弾の Prefab が選ばれていません");
 		return;
 	}
 	if (!target) {
@@ -78,7 +78,7 @@ void PlayerShooter::Fire(GameObject target, float damageScale) {
 
 	// --- 弾を作る ---
 	const Vector3 muzzle = GetMuzzlePosition();
-	const GameObject bullet = GameObject::Instantiate(bulletPrefab_, muzzle);
+	const GameObject bullet = GameObject::Instantiate(prefab, muzzle);
 	if (!bullet) {
 		return; // Prefabが読めない
 	}

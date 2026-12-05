@@ -2,6 +2,7 @@
 
 #include <string_view>
 
+#include <HTTEngine/Combat/DamageTypes.h>
 #include <HTTEngine/Components/Rendering3D/ModelRendererComponent.h>
 #include <HTTEngine/Systems/Animation/AnimationSystem.h>
 #include <HTTEngine/Systems/Gameplay/AttackTableSystem.h>
@@ -94,4 +95,26 @@ void BossCat::OnStateChanged(AttackTableState state, float duration) {
 	case AttackTableState::Attacking:
 		break;
 	}
+}
+
+
+//=============================================================================
+// 攻撃を受けたとき
+//=============================================================================
+// ===== Stagger Damage Type の攻撃なら、どの判定でも怯む（ジャスト反撃の弾）=====
+void BossCat::OnHitTaken(const HitInfo& hit) {
+	// --- 早期リターン ---
+	if (staggerDamageType_ == DamageTypes::kDefault || hit.damageType != staggerDamageType_) {
+		return; // 怯む種類を選んでいない・ほかの種類の攻撃
+	}
+	AttackTableSystem::Stagger(gameObject.handle, staggerSeconds_); // 怯んでいる途中なら、残りの長い方になる（何発当たっても伸びすぎない）
+}
+
+
+//=============================================================================
+// Inspector に出す・保存する値
+//=============================================================================
+void BossCat::Fields(ComponentUI& ui) {
+	ui.NameField("Stagger Damage Type###staggerDamageType", staggerDamageType_, DamageTypes::GetNameList(), Tip("この種類の攻撃を受けたら、どの判定でも怯む（Default なら怯まない）"));
+	ui.Field("Stagger Seconds###staggerSeconds", staggerSeconds_, AtLeast(0.0f).Tip("怯む秒"));
 }

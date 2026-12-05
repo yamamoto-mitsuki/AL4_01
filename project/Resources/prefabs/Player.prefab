@@ -62,7 +62,8 @@
 					"damageMultiplier": 1.0
 				},
 				"JustCounter": {
-					"Enabled": true
+					"Enabled": true,
+					"counterBulletPrefab": "resources/prefabs/CounterBullet.prefab"
 				},
 				"Model Renderer": {
 					"enabled": true,
@@ -104,6 +105,7 @@
 					"Dodge Cooldown": 1.0,
 					"Dodge Move Curve": "resources/curve/playerJump.curve",
 					"Dodge Invincible Time": 0.35,
+					"Counter Release Time": 0.25,
 					"Hit Stun Time": 0.4,
 					"Hit Knockback Distance": 1.0
 				},

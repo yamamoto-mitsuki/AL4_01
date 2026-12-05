@@ -23,8 +23,8 @@
 					"gradientHorizonColor": [0.86, 0.9, 0.95],
 					"gradientGroundColor": [0.42, 0.4, 0.38],
 					"gradientHorizonWidth": 0.15,
-					"blendStyle": "Cut",
-					"blendTime": 1.0,
+					"blendStyle": "Ease",
+					"blendTime": 0.4,
 					"blendEase": "InOutCubic",
 					"timeMode": "Game"
 				},
@@ -131,6 +131,10 @@
 				},
 				"PlayerAim": {
 					"aimPoint": 1407573029808879809
+				},
+				"JustCounter": {
+					"counterCamera": 5100000000000000002,
+					"counterPoint": 5100000000000000001
 				}
 			}
 		},
@@ -166,7 +170,9 @@
 					"healthRatio": 1.0
 				},
 				"BossCat": {
-					"Enabled": true
+					"Enabled": true,
+					"staggerDamageType": 1,
+					"staggerSeconds": 1.5
 				},
 				"Character Controller": {
 					"enabled": true,
@@ -596,6 +602,224 @@
 					"gaugeStartAngle": 0.0,
 					"gaugeSweep": 360.0,
 					"gaugeClockwise": true
+				}
+			}
+		},
+		{
+			"id": 5100000000000000001,
+			"name": "Counter Point",
+			"parent": 0,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [0.0, 0.0, 0.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
+				}
+			}
+		},
+		{
+			"id": 5100000000000000002,
+			"name": "Counter Camera",
+			"parent": 0,
+			"active": false,
+			"components": {
+				"Transform": {
+					"translation": [0.0, 0.0, 0.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
+				},
+				"Camera": {
+					"fovY": 50.0,
+					"nearZ": 0.1,
+					"farZ": 1000.0,
+					"priority": 10,
+					"backgroundType": "Skybox",
+					"backgroundColor": [0.192, 0.302, 0.475],
+					"gradientSkyColor": [0.36, 0.58, 0.86],
+					"gradientHorizonColor": [0.86, 0.9, 0.95],
+					"gradientGroundColor": [0.42, 0.4, 0.38],
+					"gradientHorizonWidth": 0.15,
+					"blendStyle": "Ease",
+					"blendTime": 0.35,
+					"blendEase": "OutCubic",
+					"timeMode": "Real"
+				},
+				"Camera Orbit": {
+					"enabled": true,
+					"target": 18404052429168653556,
+					"pivotOffset": [0.0, 1.2, 0.0],
+					"distance": 5.0,
+					"pitch": 12.0,
+					"heading": "LookAt",
+					"yaw": -25.0,
+					"headingSmoothTime": 0.0,
+					"smoothTime": 0.0,
+					"showGizmo": true
+				},
+				"Camera Look At": {
+					"enabled": true,
+					"target": 5100000000000000001,
+					"offset": [0.0, 0.0, 0.0],
+					"screenPosition": [0.333, 0.1],
+					"smoothTime": 0.05
+				},
+				"Camera Volume": {
+					"enabled": true,
+					"weight": 1.0,
+					"focus": "Global",
+					"focusDistance": 10.0,
+					"saturationOverride": true,
+					"saturation": 0.0
+				}
+			}
+		},
+		{
+			"id": 5100000000000000003,
+			"name": "Just Counter View",
+			"parent": 0,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [0.0, 0.0, 0.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
+				},
+				"JustCounterView": {
+					"Enabled": true,
+					"player": 18404052429168653556,
+					"ringStartSize": 360.0,
+					"ringTargetSize": 120.0,
+					"resultSeconds": 0.8
+				},
+				"UI World Follow": {
+					"enabled": true,
+					"target": 5100000000000000001,
+					"worldOffset": [0.0, 0.0, 0.0],
+					"offscreen": "ClampToEdge",
+					"edgeMargin": 120.0
+				}
+			}
+		},
+		{
+			"id": 5100000000000000004,
+			"name": "Ring",
+			"parent": 5100000000000000003,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [0.0, 0.0, 0.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
+				},
+				"Vector Shape": {
+					"enabled": false,
+					"shape": "Ring",
+					"size": [360.0, 360.0],
+					"anchor": "Center",
+					"pivot": [0.5, 0.5],
+					"order": 210,
+					"blend": "Normal",
+					"ringThickness": 6.0,
+					"style": "Fill",
+					"color": [1.0, 1.0, 1.0, 1.0]
+				}
+			}
+		},
+		{
+			"id": 5100000000000000005,
+			"name": "Ring Target",
+			"parent": 5100000000000000003,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [0.0, 0.0, 0.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
+				},
+				"Vector Shape": {
+					"enabled": false,
+					"shape": "Ring",
+					"size": [120.0, 120.0],
+					"anchor": "Center",
+					"pivot": [0.5, 0.5],
+					"order": 200,
+					"blend": "Normal",
+					"ringThickness": 3.0,
+					"style": "Fill",
+					"color": [1.0, 0.85, 0.2, 0.8]
+				}
+			}
+		},
+		{
+			"id": 5100000000000000006,
+			"name": "Just Text",
+			"parent": 5100000000000000003,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [0.0, 220.0, 0.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
+				},
+				"Text": {
+					"enabled": false,
+					"text": "JUST DODGE!",
+					"fontSize": 48.0,
+					"color": [1.0, 0.85, 0.2, 1.0],
+					"anchor": "Center",
+					"pivot": [0.5, 0.5],
+					"order": 220,
+					"outlineWidth": 4.0,
+					"outlineColor": [0.0, 0.0, 0.0, 1.0]
+				}
+			}
+		},
+		{
+			"id": 5100000000000000007,
+			"name": "Push Text",
+			"parent": 5100000000000000003,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [0.0, -220.0, 0.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
+				},
+				"Text": {
+					"enabled": false,
+					"text": "PUSH!",
+					"fontSize": 40.0,
+					"color": [1.0, 1.0, 1.0, 1.0],
+					"anchor": "Center",
+					"pivot": [0.5, 0.5],
+					"order": 220,
+					"outlineWidth": 4.0,
+					"outlineColor": [0.0, 0.0, 0.0, 1.0]
+				}
+			}
+		},
+		{
+			"id": 5100000000000000008,
+			"name": "Result Text",
+			"parent": 5100000000000000003,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [0.0, 120.0, 0.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
+				},
+				"Text": {
+					"enabled": false,
+					"text": "JUST!!",
+					"fontSize": 64.0,
+					"color": [1.0, 0.85, 0.2, 1.0],
+					"anchor": "Center",
+					"pivot": [0.5, 0.5],
+					"order": 220,
+					"outlineWidth": 5.0,
+					"outlineColor": [0.0, 0.0, 0.0, 1.0]
 				}
 			}
 		}

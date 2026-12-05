@@ -18,8 +18,8 @@ public:
 	void Fields(ComponentUI& ui) override;
 
 	// ===== 他のScriptから呼ぶ =====
-	// 弾を1発撃つ
-	void Fire(GameObject target, float damageScale = 1.0f);
+	// prefab の弾を1発、target へ撃つ（普通の弾は Bullet Prefab。ジャスト反撃は JustCounter が専用の弾を渡す）
+	void Fire(uint32_t prefab, GameObject target, float damageScale = 1.0f);
 
 	// ===== ゲッター =====
 	Vector3 GetMuzzlePosition() const;
