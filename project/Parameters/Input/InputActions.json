@@ -74,6 +74,65 @@
                 "Pad.RightStickX",
                 "Pad.RightStickY:+Y"
             ]
+        },
+        {
+            "name": "UIUp",
+            "label": "上の項目へ",
+            "group": "メニュー",
+            "context": "UI",
+            "tooltip": "メニューで上の項目を選ぶ（押した瞬間。スティックは倒した瞬間）",
+            "accepts": [
+                "Key",
+                "PadButton",
+                "PadAxis"
+            ],
+            "bindings": [
+                "Key.Up",
+                "Key.W",
+                "Pad.DpadUp",
+                "Pad.LeftStickY:+Y"
+            ]
+        },
+        {
+            "name": "UIDown",
+            "label": "下の項目へ",
+            "group": "メニュー",
+            "context": "UI",
+            "tooltip": "メニューで下の項目を選ぶ（押した瞬間。スティックは倒した瞬間）",
+            "accepts": [
+                "Key",
+                "PadButton",
+                "PadAxis"
+            ],
+            "bindings": [
+                "Key.Down",
+                "Key.S",
+                "Pad.DpadDown",
+                "Pad.LeftStickY:-Y"
+            ]
+        },
+        {
+            "name": "UISubmit",
+            "label": "決める",
+            "group": "メニュー",
+            "context": "UI",
+            "tooltip": "メニューで選んでいる項目を決める",
+            "bindings": [
+                "Key.Enter",
+                "Key.Space",
+                "Pad.A"
+            ]
+        },
+        {
+            "name": "UICancel",
+            "label": "戻る",
+            "group": "メニュー",
+            "context": "UI",
+            "tooltip": "メニューで1つ前の画面へ戻る",
+            "bindings": [
+                "Key.Escape",
+                "Pad.B"
+            ]
         }
     ]
 }

@@ -10,7 +10,7 @@ int WINAPI WinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ LPSTR, _In_ int) {
 #ifdef USE_IMGUI
 	config.isImGui = true;
 #endif
-	Engine::Initialize(config, "GameScene");
+	Engine::Initialize(config, "Title");
 	PlayerSettings::Initialize(); // 遊ぶ人の設定を Settings のウィンドウに登録する
 
 	while (Engine::ProcessMessage()) {

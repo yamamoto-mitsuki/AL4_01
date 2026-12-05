@@ -37,6 +37,8 @@
     <ClCompile Include="Source\Scripts\Player\AimReticle.cpp" />
     <ClCompile Include="Source\Scripts\Combat\Effect\ImpactEffect.cpp" />
     <ClCompile Include="Source\Scripts\Settings\PlayerSettings.cpp" />
+    <ClCompile Include="Source\Scripts\UI\MenuBase.cpp" />
+    <ClCompile Include="Source\Scripts\UI\TitleMenu.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Source\Scripts\Player\PlayerController.h">
@@ -58,6 +60,8 @@
     <ClInclude Include="Source\Scripts\Combat\Effect\ImpactEffect.h" />
     <ClInclude Include="Source\Scripts\Settings\InputActionNames.h" />
     <ClInclude Include="Source\Scripts\Settings\PlayerSettings.h" />
+    <ClInclude Include="Source\Scripts\UI\MenuBase.h" />
+    <ClInclude Include="Source\Scripts\UI\TitleMenu.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include=".gitignore" />

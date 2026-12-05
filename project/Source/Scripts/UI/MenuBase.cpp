@@ -1,0 +1,125 @@
+#include "MenuBase.h"
+
+#include <algorithm>
+#include <iterator>
+
+#include <HTTEngine/ECS/EntityManager.h>
+#include <HTTEngine/Scene/SceneTransition.h>
+#include <HTTEngine/Systems/UI/UIStateSystem.h>
+
+#include "Source/Scripts/Settings/InputActionNames.h"
+
+
+//=============================================================================
+// 初期化・更新
+//=============================================================================
+// ===== 始め =====
+void MenuBase::Start() {
+	isReady_ = false; // 最初の Update では入力を受けない
+	isDecided_ = false;
+	lastHovered_ = -1;
+	OnStart();
+}
+
+// ===== 毎フレーム =====
+void MenuBase::Update() {
+	const std::vector<Handle<Entity>> items = CollectItems();
+	if (items.empty()) {
+		return;
+	}
+	selected_ = std::clamp(selected_, 0, static_cast<int>(std::ssize(items)) - 1); // 項目が減ったとき
+
+	// --- 入力を受けるか（最初の1フレーム・決めた後・幕の間は受けない）---
+	const bool canInput = isReady_ && !isDecided_ && !SceneTransition::IsBusy();
+	isReady_ = true;
+	if (canInput && !HandleMouse(items)) {
+		HandleKeys(items);
+	}
+
+	// --- 見た目：選んでいる項目にだけ Selected の印（UI State が Selected の Timeline を再生する）---
+	for (int i = 0; i < static_cast<int>(std::ssize(items)); ++i) {
+		UIStateSystem::SetSelected(items[i], i == selected_);
+	}
+}
+
+// ===== Inspector =====
+void MenuBase::Fields(ComponentUI& ui) {
+	ui.Label("子の Items の子が項目（有効な物だけ。上から順）。項目には UI State と Vector Shape（マウスの当たり）を付ける");
+	ui.Label("選んだ見た目は、項目の UI State の Selected と Hover に同じ Timeline を入れて作る");
+}
+
+
+//=============================================================================
+// 入力
+//=============================================================================
+// ===== マウス =====
+bool MenuBase::HandleMouse(const std::vector<Handle<Entity>>& items) {
+	int hovered = -1;
+	for (int i = 0; i < static_cast<int>(std::ssize(items)); ++i) {
+		// --- クリックした項目を決める（クリックは UI State が、上で押して上で離したのを見ている）---
+		if (UIStateSystem::IsClicked(items[i])) {
+			selected_ = i;
+			TryDecide(items, i);
+			return true;
+		}
+		const UIElementState state = UIStateSystem::GetState(items[i]);
+		if (state == UIElementState::Hover || state == UIElementState::Pressed) {
+			hovered = i;
+		}
+	}
+	// --- 乗った項目を選ぶ（乗る項目が変わったときだけ。止まったマウスが、キーで選んだ所を取り戻さないように）---
+	if (hovered >= 0 && hovered != lastHovered_) {
+		selected_ = hovered;
+	}
+	lastHovered_ = hovered;
+	return false;
+}
+
+// ===== キー・パッド =====
+void MenuBase::HandleKeys(const std::vector<Handle<Entity>>& items) {
+	const int count = static_cast<int>(std::ssize(items));
+	// --- 選ぶ：端から反対の端へ回る（% は負の数だと負になるので、count を足してから割る）---
+	if (GameInput::IsTriggered(InputActionNames::kUIUp)) {
+		selected_ = (selected_ - 1 + count) % count;
+	}
+	if (GameInput::IsTriggered(InputActionNames::kUIDown)) {
+		selected_ = (selected_ + 1) % count;
+	}
+	// --- 決める・戻る ---
+	if (GameInput::IsTriggered(InputActionNames::kUISubmit)) {
+		TryDecide(items, selected_);
+	} else if (GameInput::IsTriggered(InputActionNames::kUICancel)) {
+		OnCancel();
+	}
+}
+
+
+//=============================================================================
+// 決める・項目
+//=============================================================================
+// ===== 決める =====
+void MenuBase::TryDecide(const std::vector<Handle<Entity>>& items, int index) {
+	const Entity* item = EntityManager::Get(items[index]);
+	if (item != nullptr && Decide(item->name)) {
+		isDecided_ = true;
+	}
+}
+
+// ===== 選ぶ項目を決める =====
+void MenuBase::Select(int index) { selected_ = (std::max)(index, 0); }
+
+// ===== 項目の並び =====
+std::vector<Handle<Entity>> MenuBase::CollectItems() const {
+	std::vector<Handle<Entity>> children;
+	std::vector<Handle<Entity>> items;
+	if (const GameObject list = gameObject.FindChild("Items")) {
+		EntityManager::GetChildren(list.handle, children);
+	}
+	// 有効な子だけ（SetActive(false) にした項目は選べない。余裕ができたら足す Settings など）
+	for (const Handle<Entity> child : children) {
+		if (EntityManager::IsActiveInHierarchy(child)) {
+			items.push_back(child);
+		}
+	}
+	return items;
+}

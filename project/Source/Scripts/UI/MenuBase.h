@@ -1,0 +1,52 @@
+#pragma once
+#include <string>
+#include <vector>
+
+#include <HTTEngine/ECS/Script.h>
+
+//=============================================================================
+// メニュー（項目を選んで決める画面）の共通部分
+//=============================================================================
+
+/// <summary>
+/// メニューの共通部分。これだけでは付けられない（SCRIPT で登録しない。タイトル・リザルト・ポーズが派生する）
+/// <para>項目は、子の Items の子（有効な物だけ。Hierarchy の上から順）。何をするかは派生クラスの Decide が、項目の Entity の名前で決める</para>
+/// <para>項目には UI State と Vector Shape（マウスの当たりの形）を付ける。選んだ見た目は UI State の Selected・Hover の Timeline で作る</para>
+/// <para>キー・パッド：UIUp・UIDown で選ぶ / UISubmit で決める / UICancel で戻る。マウス：乗せると選ぶ・クリックで決める</para>
+/// </summary>
+class MenuBase : public Script {
+public:
+	void Start() final;  // 入力を受ける準備（派生では書かない。最初に何かするなら OnStart）
+	void Update() final; // 入力 → 選ぶ・決める・戻る（派生では書かない。何をするかは下の virtual で）
+	void Fields(ComponentUI& ui) override;
+
+protected:
+	// ===== 派生クラスで書く =====
+	// 最初の Update の前に1回（Start の代わり。最初に選ぶ項目を Select で決めるなど）
+	virtual void OnStart() {}
+	// 決めた。itemName は項目の Entity の名前。true を返すと、もう入力を受けない（幕が閉じる間に二度押ししないように）
+	virtual bool Decide(const std::string& itemName) = 0;
+	// 戻る（UICancel）。何もしない画面は書かない
+	virtual void OnCancel() {}
+
+	// ===== 派生クラスから使う =====
+	// 選ぶ項目を決める（多すぎる番号は、次の Update で項目の数に収める）
+	void Select(int index);
+	int GetSelected() const { return selected_; }
+
+private:
+	// 項目の並び（子の Items の、有効な子。Hierarchy の上から順）
+	std::vector<Handle<Entity>> CollectItems() const;
+	// マウス：乗った項目を選ぶ・クリックした項目を決める（決めたら true）
+	bool HandleMouse(const std::vector<Handle<Entity>>& items);
+	// キー・パッド：選ぶ・決める・戻る
+	void HandleKeys(const std::vector<Handle<Entity>>& items);
+	// index の項目を決める
+	void TryDecide(const std::vector<Handle<Entity>>& items, int index);
+
+	// ===== 実行中だけの値 =====
+	int selected_ = 0;      // 選んでいる項目（上から 0, 1, …）
+	int lastHovered_ = -1;  // 前のフレームにマウスが乗っていた項目（-1：どれにも乗っていない）
+	bool isReady_ = false;  // 入力を受けてよい（最初の1フレームは受けない。前の画面の決定ボタンで、そのまま決めないように）
+	bool isDecided_ = false; // もう決めた（もう入力を受けない）
+};

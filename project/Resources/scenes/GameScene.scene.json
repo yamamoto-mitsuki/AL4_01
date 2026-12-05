@@ -122,120 +122,15 @@
 			"parent": 0,
 			"active": true,
 			"layer": 1,
+			"prefab": "resources/prefabs/Player.prefab",
 			"components": {
 				"Transform": {
 					"translation": [-30.0, 0.0, 0.0],
 					"rotation": [0.0, 90.0, 0.0],
 					"scale": [1.0, 1.0, 1.0]
 				},
-				"Animator": {
-					"enabled": true,
-					"animation": "resources/Model/Player/Player.gltf",
-					"clip": "Idle",
-					"speed": 1.0,
-					"loop": true,
-					"playOnStart": true,
-					"previewTime": 0.0
-				},
-				"Character Controller": {
-					"enabled": true,
-					"slopeLimit": 45.0,
-					"stepOffset": 0.3,
-					"useGravity": true,
-					"gravityScale": 3.0,
-					"pushRigidbodies": true,
-					"pushMass": 80.0,
-					"freezePositionX": false,
-					"freezePositionY": false,
-					"freezePositionZ": false,
-					"velocity": [0.0, 0.0, 0.0]
-				},
-				"Collider": {
-					"enabled": true,
-					"isTrigger": false,
-					"shape": "Sphere",
-					"center": [0.0, 0.45, 0.0],
-					"physicMaterial": "",
-					"radius": 0.45
-				},
-				"Health": {
-					"maxHealth": 5.0,
-					"health": 5.0,
-					"invincible": false,
-					"invincibleAfterHit": 1.0,
-					"immuneTypes": 0
-				},
-				"HitBlink": {
-					"Enabled": true,
-					"blinkInterval": 0.1
-				},
-				"Hurtbox": {
-					"enabled": true,
-					"shape": "Sphere",
-					"center": [0.0, 0.5, 0.0],
-					"radius": 0.4,
-					"damageMultiplier": 1.0
-				},
-				"JustCounter": {
-					"Enabled": true
-				},
-				"Model Renderer": {
-					"enabled": true,
-					"model": "resources/Model/Player/Player.gltf",
-					"texture": "",
-					"shadingType": "PBR",
-					"blendMode": "Normal",
-					"rasterizerType": "SolidBack",
-					"depthMode": "TestWrite",
-					"billboard": "None",
-					"receivesDecals": false,
-					"color": [0.5984556, 0.512962, 0.512962, 1.0],
-					"intensity": 1.0,
-					"overrideMaterial": false,
-					"ambient": [0.0, 0.0, 0.0],
-					"baseColor": [1.0, 1.0, 1.0, 1.0],
-					"specular": [1.0, 1.0, 1.0],
-					"emissive": [0.0, 0.0, 0.0],
-					"shininess": 0.0,
-					"metallic": 0.0,
-					"roughness": 0.0,
-					"alphaCutoff": 0.0,
-					"uvTranslation": [0.0, 0.0, 0.0],
-					"uvRotation": [0.0, 0.0, 0.0],
-					"uvScale": [1.0, 1.0, 1.0]
-				},
 				"PlayerAim": {
-					"Enabled": true,
-					"aimPoint": 1407573029808879809,
-					"maxAimHeight": 1.0
-				},
-				"PlayerController": {
-					"Enabled": true,
-					"Move Speed": 6.0,
-					"Move Smooth Time": 0.08,
-					"Turn Smooth Time": 0.06,
-					"Dodge Distance": 6.0,
-					"Dodge Height": 3.0,
-					"Dodge Cooldown": 1.0,
-					"Dodge Move Curve": "resources/curve/playerJump.curve",
-					"Dodge Invincible Time": 0.35,
-					"Hit Stun Time": 0.4,
-					"Hit Knockback Distance": 1.0
-				},
-				"PlayerShooter": {
-					"Enabled": true,
-					"bulletPrefab": "resources/prefabs/PlayerBullet.prefab",
-					"fireInterval": 0.15,
-					"muzzleOffset": [0.3, 0.8, 0.4],
-					"bulletSpeed": 24.0,
-					"maxFlightTime": 1.2,
-					"minSpreadAngle": 40.0,
-					"maxSpreadAngle": 150.0,
-					"spreadJitter": 8.0,
-					"bulgeRate": 0.6,
-					"minBulge": 3.0,
-					"maxBulge": 10.0,
-					"bulletLifeTime": 3.0
+					"aimPoint": 1407573029808879809
 				}
 			}
 		},

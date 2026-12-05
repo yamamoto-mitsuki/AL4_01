@@ -13,4 +13,10 @@ inline constexpr std::string_view kDodge = "Dodge";       // 回避ジャンプ�
 inline constexpr std::string_view kFire = "Fire";         // 撃つ・ジャスト反撃（Button。左クリック・RT）
 inline constexpr std::string_view kAimMouse = "AimMouse"; // 照準をマウスで動かす（Vector2。そのフレームにマウスが動いた数。右と上が＋）
 inline constexpr std::string_view kAimStick = "AimStick"; // 照準を右スティックで動かす（Vector2。倒した量。長さ 1 まで）
+
+// --- メニュー（タイトル・リザルト・ポーズ。MenuBase が読む）---
+inline constexpr std::string_view kUIUp = "UIUp";         // 上の項目へ（Button。↑・W・十字の上・左スティックの上）
+inline constexpr std::string_view kUIDown = "UIDown";     // 下の項目へ（Button。↓・S・十字の下・左スティックの下）
+inline constexpr std::string_view kUISubmit = "UISubmit"; // 決める（Button。Enter・Space・A）
+inline constexpr std::string_view kUICancel = "UICancel"; // 戻る（Button。Esc・B）
 } // namespace InputActionNames

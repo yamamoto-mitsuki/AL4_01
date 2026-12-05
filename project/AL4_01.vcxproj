@@ -33,6 +33,8 @@
     <ClCompile Include="Source\Scripts\Player\PlayerController.cpp" />
     <ClCompile Include="Source\Scripts\Player\PlayerShooter.cpp" />
     <ClCompile Include="Source\Scripts\Settings\PlayerSettings.cpp" />
+    <ClCompile Include="Source\Scripts\UI\MenuBase.cpp" />
+    <ClCompile Include="Source\Scripts\UI\TitleMenu.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Source\Scripts\Combat\AimTarget.h" />
@@ -50,6 +52,8 @@
     <ClInclude Include="Source\Scripts\Player\PlayerShooter.h" />
     <ClInclude Include="Source\Scripts\Settings\InputActionNames.h" />
     <ClInclude Include="Source\Scripts\Settings\PlayerSettings.h" />
+    <ClInclude Include="Source\Scripts\UI\MenuBase.h" />
+    <ClInclude Include="Source\Scripts\UI\TitleMenu.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include=".gitignore" />
