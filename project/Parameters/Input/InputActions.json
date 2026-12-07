@@ -30,7 +30,7 @@
             "tooltip": "回避ジャンプ（押した瞬間）",
             "bindings": [
                 "Key.Space",
-                "Pad.RightShoulder"
+                "Pad.A"
             ]
         },
         {
@@ -73,6 +73,17 @@
             "bindings": [
                 "Pad.RightStickX",
                 "Pad.RightStickY:+Y"
+            ]
+        },
+        {
+            "name": "Pause",
+            "label": "ポーズ",
+            "group": "ゲーム",
+            "context": "Gameplay",
+            "tooltip": "ポーズ画面を開く（もう一度押すと閉じる）",
+            "bindings": [
+                "Key.Escape",
+                "Pad.Start"
             ]
         },
         {

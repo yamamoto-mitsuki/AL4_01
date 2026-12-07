@@ -1,9 +1,13 @@
 #include "MenuBase.h"
 
 #include <algorithm>
+#include <format>
 #include <iterator>
 
+#include <HTTEngine/Diagnostics/LogManager.h>
 #include <HTTEngine/ECS/EntityManager.h>
+#include <HTTEngine/Input/InputManager.h>
+#include <HTTEngine/Scene/SceneManager.h>
 #include <HTTEngine/Scene/SceneTransition.h>
 #include <HTTEngine/Systems/UI/UIStateSystem.h>
 
@@ -13,6 +17,16 @@
 //=============================================================================
 // 初期化・更新
 //=============================================================================
+// ===== 有効になった：カーソルを出す =====
+// 照準（AimReticle・PlayerAim）が隠して閉じ込めていても、ポーズ中は照準の Script が動かないので、ここで出す
+// 前の頼みを覚えておき、OnDisable で戻す（メニューを閉じたら、照準の頼みのままに戻る）
+void MenuBase::OnEnable() {
+	savedCursorVisible_ = InputManager::IsCursorVisible();
+	savedCursorConfined_ = InputManager::IsCursorConfined();
+	InputManager::SetCursorVisible(true);
+	InputManager::SetCursorConfined(false);
+}
+
 // ===== 始め =====
 void MenuBase::Start() {
 	isReady_ = false; // 最初の Update では入力を受けない
@@ -40,6 +54,12 @@ void MenuBase::Update() {
 	for (int i = 0; i < static_cast<int>(std::ssize(items)); ++i) {
 		UIStateSystem::SetSelected(items[i], i == selected_);
 	}
+}
+
+// ===== 無効になった・消える：カーソルを元の頼みに戻す =====
+void MenuBase::OnDisable() {
+	InputManager::SetCursorVisible(savedCursorVisible_);
+	InputManager::SetCursorConfined(savedCursorConfined_);
 }
 
 // ===== Inspector =====
@@ -88,10 +108,13 @@ void MenuBase::HandleKeys(const std::vector<Handle<Entity>>& items) {
 	// --- 決める・戻る ---
 	if (GameInput::IsTriggered(InputActionNames::kUISubmit)) {
 		TryDecide(items, selected_);
-	} else if (GameInput::IsTriggered(InputActionNames::kUICancel)) {
-		OnCancel();
+	} else if (IsCancelTriggered() && OnCancel()) {
+		isDecided_ = true; // 閉じた（もう入力を受けない）
 	}
 }
+
+// ===== 戻るを押したか =====
+bool MenuBase::IsCancelTriggered() const { return GameInput::IsTriggered(InputActionNames::kUICancel); }
 
 
 //=============================================================================
@@ -123,3 +146,19 @@ std::vector<Handle<Entity>> MenuBase::CollectItems() const {
 	}
 	return items;
 }
+
+
+//=============================================================================
+// シーンを替える（派生クラスから使う）
+//=============================================================================
+// ===== 別のシーンへ =====
+bool MenuBase::OpenScene(const std::string& sceneName) {
+	if (!SceneManager::HasScene(sceneName)) {
+		LogManager::Warning(std::format("メニュー：シーンがありません: {}", sceneName));
+		return false; // まだ作っていない（チュートリアルなど）。メニューはそのまま使える
+	}
+	return SceneTransition::LoadScene(sceneName);
+}
+
+// ===== 今のシーンをやり直す =====
+bool MenuBase::RestartScene() { return SceneTransition::ReloadScene(); }

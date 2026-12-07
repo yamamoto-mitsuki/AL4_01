@@ -19,8 +19,7 @@ protected:
 	bool Decide(const std::string& itemName) override;
 
 private:
-	static bool OpenScene(const std::string& sceneName); // 幕を閉じてシーンを替える（替えられたら true）
-	static bool QuitGame();                              // ゲームを終わる（エディタでは終わらないので false）
+	static bool QuitGame(); // ゲームを終わる（エディタでは終わらないので false）
 
 	// ===== Inspector で変える値 =====
 	std::string tutorialScene_ = "Tutorial"; // Tutorial の項目で開くシーンの名前

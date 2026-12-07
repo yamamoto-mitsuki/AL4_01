@@ -822,6 +822,34 @@
 					"outlineColor": [0.0, 0.0, 0.0, 1.0]
 				}
 			}
+		},
+		{
+			"id": 5300000000000000001,
+			"name": "Battle",
+			"parent": 0,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [0.0, 0.0, 0.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
+				},
+				"BattleDirector": {
+					"Enabled": true,
+					"player": 18404052429168653556,
+					"boss": 11760217611290104191,
+					"slowTimeScale": 0.3,
+					"slowSeconds": 1.0,
+					"clearDelay": 3.0,
+					"gameOverDelay": 2.5,
+					"clearScreen": "Clear",
+					"gameOverScreen": "GameOver"
+				},
+				"PauseInput": {
+					"Enabled": true,
+					"pauseScreen": "Pause"
+				}
+			}
 		}
 	]
 }

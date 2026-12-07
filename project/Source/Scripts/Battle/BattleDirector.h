@@ -1,0 +1,63 @@
+#pragma once
+#include <string>
+
+#include <HTTEngine/ECS/Script.h>
+
+//=============================================================================
+// ボス戦の流れ（勝ち負けを決める → 終わりの演出 → 画面を出す）
+//=============================================================================
+
+// ===== 戦いの結果 =====
+enum class BattleResult {
+	None,     // まだ戦っている
+	Clear,    // ボスを倒した
+	GameOver, // プレイヤーが倒れた
+};
+
+// ===== 戦いの段階 =====
+enum class BattlePhase {
+	Fighting,  // 戦っている（勝ち負けを見る）
+	Finishing, // 勝ち負けが決まった（スロー → 倒れるアニメを見せている）
+	Result,    // 結果の画面を出した
+};
+
+/// <summary>
+/// ボス戦の流れ。シーンに1つ置く（Player と Boss を Inspector で指す）
+/// <para>Player と Boss の Health を見て、先に倒れた方で勝ち負けを1回だけ決める（同じフレームならボスを倒した方＝勝ち）</para>
+/// <para>決まったら：ポーズとプレイヤーの操作を止める → スロー → 普通の速さに戻して倒れるアニメを見せる → 結果の画面（UI Screen）を出す</para>
+/// <para>体の動き（倒れるアニメ）は PlayerController・BossCat、画面の中の選ぶ・決めるは InGameMenu。ここは「いつ・どれを出すか」だけ</para>
+/// <para>戦いの記録（タイム・ジャストの回数など）を足すときも、ここに置く</para>
+/// </summary>
+class BattleDirector : public Script {
+public:
+	void Update() override;
+	void OnDisable() override; // スローの途中で消えたら、速さを戻す
+	void Fields(ComponentUI& ui) override;
+
+	BattleResult GetResult() const { return result_; }
+	BattlePhase GetPhase() const { return phase_; }
+
+private:
+	BattleResult JudgeResult() const;           // 今のフレームの勝ち負け（まだなら None）
+	void Finish(BattleResult result);           // 勝ち負けが決まった
+	void UpdateFinishing(float seconds);        // スロー → 待つ → 画面を出す
+	void EndSlow();                             // スローを戻す（スローの間だけ）
+	const std::string& GetResultScreen() const; // 結果ごとの画面の名前
+
+	// ===== Inspector で変える値 =====
+	GameObject player_;                       // プレイヤー（Health を見る。倒れたらゲームオーバー）
+	GameObject boss_;                         // ボス（Health を見る。倒れたらクリア）
+	float slowTimeScale_ = 0.3f;              // 決まった瞬間のスローの速さ（1 で普通）
+	float slowSeconds_ = 1.0f;                // スローにしておく秒（止めない時間）
+	float clearDelay_ = 3.0f;                 // ボスを倒してから、クリアの画面を出すまでの秒（止めない時間。スローの秒も入る）
+	float gameOverDelay_ = 2.5f;              // プレイヤーが倒れてから、ゲームオーバーの画面を出すまでの秒（止めない時間。スローの秒も入る）
+	std::string clearScreen_ = "Clear";       // クリアの画面の名前（resources/ui/〇〇.uiscreen の 〇〇）
+	std::string gameOverScreen_ = "GameOver"; // ゲームオーバーの画面の名前
+
+	// ===== 実行中だけの値 =====
+	BattlePhase phase_ = BattlePhase::Fighting; // 今の段階
+	BattleResult result_ = BattleResult::None;  // 決まった結果
+	float finishElapsed_ = 0.0f;                // 決まってからの秒（止めない時間）
+	bool isSlowing_ = false;                    // スローにしている（戻すのはこの Script）
+	float savedTimeScale_ = 1.0f;               // スローにする前のゲームの速さ（戻すときに使う）
+};

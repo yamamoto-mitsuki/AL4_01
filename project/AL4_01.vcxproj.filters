@@ -40,6 +40,9 @@
     <ClCompile Include="Source\Scripts\UI\MenuBase.cpp" />
     <ClCompile Include="Source\Scripts\UI\JustCounterView.cpp" />
     <ClCompile Include="Source\Scripts\UI\TitleMenu.cpp" />
+    <ClCompile Include="Source\Scripts\UI\InGameMenu.cpp" />
+    <ClCompile Include="Source\Scripts\UI\PauseInput.cpp" />
+    <ClCompile Include="Source\Scripts\Battle\BattleDirector.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Source\Scripts\Player\PlayerController.h">
@@ -64,6 +67,9 @@
     <ClInclude Include="Source\Scripts\UI\MenuBase.h" />
     <ClInclude Include="Source\Scripts\UI\JustCounterView.h" />
     <ClInclude Include="Source\Scripts\UI\TitleMenu.h" />
+    <ClInclude Include="Source\Scripts\UI\InGameMenu.h" />
+    <ClInclude Include="Source\Scripts\UI\PauseInput.h" />
+    <ClInclude Include="Source\Scripts\Battle\BattleDirector.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include=".gitignore" />

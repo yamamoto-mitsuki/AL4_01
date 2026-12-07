@@ -1,9 +1,11 @@
 #include "AimReticle.h"
 
+#include <HTTEngine/Components/UI/VectorShapeComponent.h>
 #include <HTTEngine/Graphics/Renderer/GameScreen.h>
 #include <HTTEngine/Input/InputManager.h>
 
 #include "Source/Scripts/Player/PlayerAim.h"
+#include "Source/Scripts/Player/PlayerController.h"
 
 SCRIPT(AimReticle, "UI");
 
@@ -30,6 +32,13 @@ void AimReticle::LateUpdate() {
 	const PlayerAim* aim = player_.GetComponent<PlayerAim>();
 	if (aim == nullptr) {
 		return;
+	}
+
+	// --- 出すか（反撃の間・倒れた後・操作を止めた後は消す。決めるのは PlayerController）---
+	const PlayerController* controller = player_.GetComponent<PlayerController>();
+	const bool isVisible = (controller == nullptr) || controller->CanAim(); // PlayerController が無ければ、いつも出す
+	if (VectorShapeComponent* shape = GetComponent<VectorShapeComponent>()) {
+		shape->enabled = isVisible;
 	}
 
 	// --- 画面の位置（真ん中 0・端 ±1）を、UI のピクセル（真ん中が 0、上が＋）に直して置く ---

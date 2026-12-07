@@ -1,0 +1,206 @@
+{
+	"version": 5,
+	"entities": [
+		{
+			"id": 5210000000000000001,
+			"name": "Clear",
+			"parent": 0,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [0.0, 0.0, 0.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
+				},
+				"UI Screen": {
+					"pauseGame": true,
+					"showTimeline": "",
+					"showMotion": "Slide",
+					"showSide": "Bottom",
+					"showDistance": 60.0,
+					"showWithFade": true,
+					"showDuration": 0.3,
+					"showEase": "OutCubic",
+					"showStagger": 0.05,
+					"hideTimeline": "",
+					"hideMotion": "Fade",
+					"hideDuration": 0.15,
+					"hideEase": "Linear",
+					"hideStagger": 0.0
+				},
+				"InGameMenu": {
+					"Enabled": true,
+					"titleScene": "Title",
+					"closeOnCancel": false
+				}
+			}
+		},
+		{
+			"id": 5210000000000000002,
+			"name": "Dim",
+			"parent": 5210000000000000001,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [0.0, 0.0, 0.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
+				},
+				"Vector Shape": {
+					"enabled": true,
+					"shape": "Rectangle",
+					"size": [4000.0, 4000.0],
+					"order": 500,
+					"color": [0.0, 0.0, 0.0, 0.6]
+				},
+				"UI Screen Element": {
+					"overrideShow": true,
+					"showMotion": "Fade",
+					"showDuration": 0.2,
+					"showEase": "Linear",
+					"overrideHide": false,
+					"delay": 0.0
+				}
+			}
+		},
+		{
+			"id": 5210000000000000003,
+			"name": "Heading",
+			"parent": 5210000000000000001,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [0.0, 200.0, 0.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
+				},
+				"Text": {
+					"enabled": true,
+					"text": "CLEAR",
+					"fontSize": 72.0,
+					"color": [1.0, 0.85, 0.2, 1.0],
+					"order": 520,
+					"outlineWidth": 4.0,
+					"outlineColor": [0.0, 0.0, 0.0, 1.0]
+				}
+			}
+		},
+		{
+			"id": 5210000000000000004,
+			"name": "Items",
+			"parent": 5210000000000000001,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [0.0, 0.0, 0.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
+				}
+			}
+		},
+		{
+			"id": 5210000000000000007,
+			"name": "Retry",
+			"parent": 5210000000000000004,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [0.0, 0.0, 0.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
+				},
+				"Vector Shape": {
+					"enabled": true,
+					"shape": "RoundedRectangle",
+					"size": [320.0, 64.0],
+					"order": 510,
+					"color": [1.0, 1.0, 1.0, 0.15]
+				},
+				"UI State": {
+					"interactable": true,
+					"useMouse": true,
+					"startVisible": true,
+					"timeMode": "Real",
+					"normal": "resources/timelines/MenuItemNormal.timeline",
+					"hover": "resources/timelines/MenuItemSelected.timeline",
+					"pressed": "",
+					"selected": "resources/timelines/MenuItemSelected.timeline",
+					"disabled": "",
+					"clickAction": "None"
+				}
+			}
+		},
+		{
+			"id": 5210000000000000008,
+			"name": "Label",
+			"parent": 5210000000000000007,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [0.0, 0.0, 0.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
+				},
+				"Text": {
+					"enabled": true,
+					"text": "Retry",
+					"fontSize": 36.0,
+					"color": [1.0, 1.0, 1.0, 1.0],
+					"order": 520
+				}
+			}
+		},
+		{
+			"id": 5210000000000000009,
+			"name": "Title",
+			"parent": 5210000000000000004,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [0.0, -80.0, 0.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
+				},
+				"Vector Shape": {
+					"enabled": true,
+					"shape": "RoundedRectangle",
+					"size": [320.0, 64.0],
+					"order": 510,
+					"color": [1.0, 1.0, 1.0, 0.15]
+				},
+				"UI State": {
+					"interactable": true,
+					"useMouse": true,
+					"startVisible": true,
+					"timeMode": "Real",
+					"normal": "resources/timelines/MenuItemNormal.timeline",
+					"hover": "resources/timelines/MenuItemSelected.timeline",
+					"pressed": "",
+					"selected": "resources/timelines/MenuItemSelected.timeline",
+					"disabled": "",
+					"clickAction": "None"
+				}
+			}
+		},
+		{
+			"id": 5210000000000000010,
+			"name": "Label",
+			"parent": 5210000000000000009,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [0.0, 0.0, 0.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
+				},
+				"Text": {
+					"enabled": true,
+					"text": "Title",
+					"fontSize": 36.0,
+					"color": [1.0, 1.0, 1.0, 1.0],
+					"order": 520
+				}
+			}
+		}
+	]
+}

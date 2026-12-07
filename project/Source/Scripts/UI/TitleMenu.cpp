@@ -5,8 +5,6 @@
 
 #include <HTTEngine/Diagnostics/LogManager.h>
 #include <HTTEngine/Engine.h>
-#include <HTTEngine/Scene/SceneManager.h>
-#include <HTTEngine/Scene/SceneTransition.h>
 
 SCRIPT(TitleMenu, "UI");
 
@@ -33,15 +31,6 @@ bool TitleMenu::Decide(const std::string& itemName) {
 	}
 	LogManager::Warning(std::format("TitleMenu：知らない項目の名前です（Tutorial・GameStart・Quit のどれかにする）: {}", itemName));
 	return false;
-}
-
-// ===== シーンを替える =====
-bool TitleMenu::OpenScene(const std::string& sceneName) {
-	if (!SceneManager::HasScene(sceneName)) {
-		LogManager::Warning(std::format("TitleMenu：シーンがありません: {}", sceneName));
-		return false; // まだ作っていない（チュートリアルなど）。メニューはそのまま使える
-	}
-	return SceneTransition::LoadScene(sceneName);
 }
 
 // ===== ゲームを終わる =====

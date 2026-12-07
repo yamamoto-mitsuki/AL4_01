@@ -93,7 +93,7 @@ void PlayerController::UpdateMove(CharacterControllerComponent& controller, cons
 	DampHorizontalVelocity(controller, moveDirection * moveSpeed_, deltaTime);
 
 	// --- 回避 ---
-	const bool isPressed = GameInput::IsTriggered(InputActionNames::kDodge); // 押した瞬間（Space・RB。割り当ては Parameters/Input/InputActions.json）
+	const bool isPressed = GameInput::IsTriggered(InputActionNames::kDodge); // 押した瞬間（Space・A。割り当ては Parameters/Input/InputActions.json）
 	if (isPressed && CanDodge()) {
 		StartDodge(controller, moveDirection, deltaTime);
 	}
@@ -259,6 +259,9 @@ void PlayerController::OnHitTaken(const HitInfo& hit) {
 //=============================================================================
 // ===== 入力をカメラから見た向きに直す =====
 Vector3 PlayerController::CalcMoveDirection() const { 
+	if (!isControlEnabled_) {
+		return {0.0f, 0.0f, 0.0f}; // 操作を止めている（勝ち負けが決まった後）。歩く入力は無いものとして、その場で止まる
+	}
 	const Vector2 input = GameInput::GetVector2(InputActionNames::kMove); // WASD・矢印キー・左スティック（割り当ては Parameters/Input/InputActions.json）
 	// --- 早期リターン ---
 	if (Length(input) < kMoveInputDeadzone) {
@@ -443,8 +446,13 @@ Vector3 PlayerController::GetFacingDirection() const { return MathUtility::YawTo
 // ===== 今、回避ジャンプを始められる =====
 bool PlayerController::CanDodge() const {
 	const CharacterControllerComponent* controller = GetComponent<CharacterControllerComponent>();
-	return state_ == PlayerState::Move && controller != nullptr && controller->IsGrounded() && dodgeCooldownTimer_ <= 0.0f;
+	return state_ == PlayerState::Move && isControlEnabled_ && controller != nullptr && controller->IsGrounded() && dodgeCooldownTimer_ <= 0.0f;
 }
+
+// ===== 照準を出すか =====
+// 回避・のけぞりの間は出したまま（一瞬ずつ消えると、かえって見づらい）
+// 反撃の間は輪が照準の代わり、倒れた後・操作を止めた後は狙うことが無いので出さない
+bool PlayerController::CanAim() const { return isControlEnabled_ && state_ != PlayerState::Counter && state_ != PlayerState::Down; }
 
 // ===== 回避の待ち時間の残りの割合 =====
 float PlayerController::GetDodgeCooldownRatio() const { return (dodgeCooldown_ > 0.0f) ? dodgeCooldownTimer_ / dodgeCooldown_ : 0.0f; }

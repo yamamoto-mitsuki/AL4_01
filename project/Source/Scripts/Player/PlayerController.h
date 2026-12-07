@@ -43,8 +43,13 @@ public:
 	bool IsDodging() const { return state_ == PlayerState::Dodge; } // 回避中か
 	bool IsInvincible() const;                                      // 無敵中か
 	bool CanDodge() const;                                          // 回避を始められるか
-	bool CanShoot() const { return state_ == PlayerState::Move; }   // 弾を撃てるか
+	bool CanShoot() const { return state_ == PlayerState::Move && isControlEnabled_; } // 弾を撃てるか（操作を止めている間は撃てない）
+	bool CanAim() const;                                            // 照準を出すか（反撃の間・倒れた後・操作を止めている間は出さない）
 	bool IsCounterHolding() const;                                  // ジャスト反撃で、頂点で止まって待っているか
+	bool IsControlEnabled() const { return isControlEnabled_; }     // 操作を受けているか
+
+	// ===== BattleDirector から呼ぶ =====
+	void SetControlEnabled(bool isEnabled) { isControlEnabled_ = isEnabled; } // 操作（歩く・回避・撃つ・照準）を受けるか。勝ち負けが決まったら false
 
 	// ===== JustCounter から呼ぶ =====
 	void ReleaseCounterHold(); // 撃ち終わった：止まるのをやめて落ちる（構えのアニメの続きを流す）
@@ -105,4 +110,5 @@ private:
 	float hitElapsedTime_ = 0.0f;                 // のけぞりを始めてからの時間
 	Vector3 knockbackDirection_ = {0.0f, 0.0f, -1.0f}; // のけぞりのときの押される向き
 	PlayerState state_ = PlayerState::Move;       // 状態
+	bool isControlEnabled_ = true;                // 操作を受けるか（false の間は、入力を無いものとして扱う。体の動き・アニメはそのまま）
 };
