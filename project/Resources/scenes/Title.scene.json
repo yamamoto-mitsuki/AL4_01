@@ -8,8 +8,8 @@
 			"active": true,
 			"components": {
 				"Transform": {
-					"translation": [-7.0, 6.5, 2.5],
-					"rotation": [15.0, 100.0, 0.0],
+					"translation": [-7.0, 5.0, 2.5],
+					"rotation": [15.0, 90.0, 0.0],
 					"scale": [1.0, 1.0, 1.0]
 				},
 				"Camera": {
@@ -69,7 +69,7 @@
 				"Transform": {
 					"translation": [0.0, -0.5, 0.0],
 					"rotation": [0.0, 0.0, 0.0],
-					"scale": [100.0, 1.0, 100.0]
+					"scale": [34.0, 1.0, 34.0]
 				},
 				"BulletBlocker": {
 					"enabled": true
@@ -81,22 +81,28 @@
 					"center": [0.0, 0.0, 0.0],
 					"physicMaterial": "",
 					"size": [1.0, 1.0, 1.0]
+				}
+			}
+		},
+		{
+			"id": 5400000000000000002,
+			"name": "Stage Model",
+			"parent": 0,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [0.0, 0.0, 0.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
 				},
-				"Primitive Renderer": {
+				"Model Renderer": {
 					"enabled": true,
-					"shape": "Box",
-					"color": [0.3011583, 0.3011583, 0.3011583, 1.0],
-					"intensity": 1.0,
-					"surface": "Opaque",
-					"texture": "HTTEngine/Resources/Textures/uvChecker.png",
-					"uvScale": [1.0, 1.0],
+					"model": "resources/Model/Stage/Stage.gltf",
+					"texture": "",
 					"shadingType": "PBR",
-					"specular": [0.0, 0.0, 0.0],
-					"shininess": 32.0,
-					"metallic": 0.0,
-					"roughness": 0.5,
-					"emissive": [0.0, 0.0, 0.0],
-					"receivesDecals": true
+					"receivesDecals": true,
+					"color": [1.0, 1.0, 1.0, 1.0],
+					"intensity": 1.0
 				}
 			}
 		},
@@ -108,7 +114,7 @@
 			"layer": 2,
 			"components": {
 				"Transform": {
-					"translation": [6.0, 3.0, 0.0],
+					"translation": [6.0, 0.0, 0.0],
 					"rotation": [0.0, -90.0, 0.0],
 					"scale": [1.0, 1.0, 1.0]
 				},
@@ -119,20 +125,21 @@
 				"Animator": {
 					"enabled": true,
 					"animation": "resources/Model/Boss/Boss.gltf",
-					"clip": "Idle",
+					"clip": "Sleep",
 					"speed": 1.0,
 					"loop": true,
 					"playOnStart": true,
 					"previewTime": 0.0
 				},
 				"Attack Table": {
-					"enabled": true,
+					"enabled": false,
 					"table": "resources/attackTable/Boss.attacktable",
 					"target": 0,
 					"healthRatio": 1.0
 				},
 				"BossCat": {
-					"Enabled": true
+					"Enabled": true,
+					"startFace": "Sleep"
 				},
 				"Character Controller": {
 					"enabled": true,
@@ -301,213 +308,6 @@
 			}
 		},
 		{
-			"id": 7310582946617203841,
-			"name": "Boss Plateau",
-			"parent": 0,
-			"active": true,
-			"components": {
-				"Transform": {
-					"translation": [0.0, 1.5, 0.0],
-					"rotation": [0.0, 0.0, 0.0],
-					"scale": [32.0, 3.0, 32.0]
-				},
-				"BulletBlocker": {
-					"enabled": true
-				},
-				"Collider": {
-					"enabled": true,
-					"isTrigger": false,
-					"shape": "Box",
-					"center": [0.0, 0.0, 0.0],
-					"physicMaterial": "",
-					"size": [1.0, 1.0, 1.0]
-				},
-				"Primitive Renderer": {
-					"enabled": true,
-					"shape": "Box",
-					"color": [0.42, 0.38, 0.33, 1.0],
-					"intensity": 1.0,
-					"surface": "Opaque",
-					"texture": "HTTEngine/Resources/Textures/uvChecker.png",
-					"uvScale": [1.0, 1.0],
-					"shadingType": "PBR",
-					"specular": [0.0, 0.0, 0.0],
-					"shininess": 32.0,
-					"metallic": 0.0,
-					"roughness": 0.5,
-					"emissive": [0.0, 0.0, 0.0],
-					"receivesDecals": true
-				}
-			}
-		},
-		{
-			"id": 7310582946617203842,
-			"name": "Boss Slope",
-			"parent": 0,
-			"active": true,
-			"components": {
-				"Transform": {
-					"translation": [0.0, 0.0, 0.0],
-					"rotation": [0.0, 0.0, 0.0],
-					"scale": [1.0, 1.0, 1.0]
-				},
-				"BulletBlocker": {
-					"enabled": true
-				},
-				"Collider": {
-					"enabled": true,
-					"isTrigger": false,
-					"shape": "Polygon",
-					"center": [0.0, 0.0, 0.0],
-					"physicMaterial": ""
-				},
-				"Polygon Renderer": {
-					"enabled": true,
-					"sideShade": 0.7,
-					"worldSpaceUV": true,
-					"color": [0.42, 0.38, 0.33, 1.0],
-					"intensity": 1.0,
-					"surface": "Opaque",
-					"texture": "",
-					"uvScale": [2.0, 2.0],
-					"shadingType": "HalfLambert",
-					"specular": [0.0, 0.0, 0.0],
-					"shininess": 32.0,
-					"metallic": 0.0,
-					"roughness": 0.5,
-					"emissive": [0.0, 0.0, 0.0],
-					"receivesDecals": true
-				},
-				"Polygon Shape": {
-					"depth": 6.0,
-					"pointCount": 3,
-					"point0": [-26.0, 0.0],
-					"point1": [-16.0, 0.0],
-					"point2": [-16.0, 3.0]
-				}
-			}
-		},
-		{
-			"id": 7310582946617203843,
-			"name": "Boss Wall N",
-			"parent": 0,
-			"active": true,
-			"components": {
-				"Transform": {
-					"translation": [0.0, 5.0, 16.5],
-					"rotation": [0.0, 0.0, 0.0],
-					"scale": [1.0, 1.0, 1.0]
-				},
-				"BulletBlocker": {
-					"enabled": true
-				},
-				"Collider": {
-					"enabled": true,
-					"isTrigger": false,
-					"shape": "Box",
-					"center": [0.0, 0.0, 0.0],
-					"physicMaterial": "",
-					"size": [34.0, 4.0, 1.0]
-				}
-			}
-		},
-		{
-			"id": 7310582946617203844,
-			"name": "Boss Wall S",
-			"parent": 0,
-			"active": true,
-			"components": {
-				"Transform": {
-					"translation": [0.0, 5.0, -16.5],
-					"rotation": [0.0, 0.0, 0.0],
-					"scale": [1.0, 1.0, 1.0]
-				},
-				"BulletBlocker": {
-					"enabled": true
-				},
-				"Collider": {
-					"enabled": true,
-					"isTrigger": false,
-					"shape": "Box",
-					"center": [0.0, 0.0, 0.0],
-					"physicMaterial": "",
-					"size": [34.0, 4.0, 1.0]
-				}
-			}
-		},
-		{
-			"id": 7310582946617203845,
-			"name": "Boss Wall E",
-			"parent": 0,
-			"active": true,
-			"components": {
-				"Transform": {
-					"translation": [16.5, 5.0, 0.0],
-					"rotation": [0.0, 0.0, 0.0],
-					"scale": [1.0, 1.0, 1.0]
-				},
-				"BulletBlocker": {
-					"enabled": true
-				},
-				"Collider": {
-					"enabled": true,
-					"isTrigger": false,
-					"shape": "Box",
-					"center": [0.0, 0.0, 0.0],
-					"physicMaterial": "",
-					"size": [1.0, 4.0, 32.0]
-				}
-			}
-		},
-		{
-			"id": 7310582946617203846,
-			"name": "Boss Wall W (+Z)",
-			"parent": 0,
-			"active": true,
-			"components": {
-				"Transform": {
-					"translation": [-16.5, 5.0, 9.5],
-					"rotation": [0.0, 0.0, 0.0],
-					"scale": [1.0, 1.0, 1.0]
-				},
-				"BulletBlocker": {
-					"enabled": true
-				},
-				"Collider": {
-					"enabled": true,
-					"isTrigger": false,
-					"shape": "Box",
-					"center": [0.0, 0.0, 0.0],
-					"physicMaterial": "",
-					"size": [1.0, 4.0, 13.0]
-				}
-			}
-		},
-		{
-			"id": 7310582946617203847,
-			"name": "Boss Wall W (-Z)",
-			"parent": 0,
-			"active": true,
-			"components": {
-				"Transform": {
-					"translation": [-16.5, 5.0, -9.5],
-					"rotation": [0.0, 0.0, 0.0],
-					"scale": [1.0, 1.0, 1.0]
-				},
-				"BulletBlocker": {
-					"enabled": true
-				},
-				"Collider": {
-					"enabled": true,
-					"isTrigger": false,
-					"shape": "Box",
-					"center": [0.0, 0.0, 0.0],
-					"physicMaterial": "",
-					"size": [1.0, 4.0, 13.0]
-				}
-			}
-		},
-		{
 			"id": 5120000000000000001,
 			"name": "TitleUI",
 			"parent": 0,
@@ -538,10 +338,23 @@
 				},
 				"Text": {
 					"enabled": true,
-					"text": "TITLE",
-					"fontSize": 72.0,
-					"color": [1.0, 1.0, 1.0, 1.0],
-					"order": 1
+					"text": "にゃんだー\nウィッチ",
+					"font": "resources/fonts/DelaGothicOne-Regular.ttf",
+					"fontSize": 96.0,
+					"color": [1.0, 0.86, 0.36, 1.0],
+					"lineSpacing": 0.95,
+					"order": 1,
+					"outlineWidth": 10.0,
+					"outlineColor": [0.26, 0.11, 0.3, 1.0],
+					"shadow": true,
+					"shadowOffset": [6.0, -7.0],
+					"shadowColor": [0.0, 0.0, 0.0, 0.55],
+					"shine": true,
+					"shineInterval": 3.0,
+					"motion": "Wave",
+					"motionAmount": 4.0,
+					"motionSpeed": 0.6,
+					"motionSpread": 0.08
 				}
 			}
 		},
@@ -552,7 +365,7 @@
 			"active": true,
 			"components": {
 				"Transform": {
-					"translation": [0.0, 0.0, 0.0],
+					"translation": [0.0, -40.0, 0.0],
 					"rotation": [0.0, 0.0, 0.0],
 					"scale": [1.0, 1.0, 1.0]
 				}
@@ -604,7 +417,8 @@
 				"Text": {
 					"enabled": true,
 					"text": "Tutorial",
-					"fontSize": 36.0,
+					"font": "resources/fonts/DelaGothicOne-Regular.ttf",
+					"fontSize": 34.0,
 					"color": [1.0, 1.0, 1.0, 1.0],
 					"order": 1
 				}
@@ -656,7 +470,8 @@
 				"Text": {
 					"enabled": true,
 					"text": "Game Start",
-					"fontSize": 36.0,
+					"font": "resources/fonts/DelaGothicOne-Regular.ttf",
+					"fontSize": 34.0,
 					"color": [1.0, 1.0, 1.0, 1.0],
 					"order": 1
 				}
@@ -708,7 +523,8 @@
 				"Text": {
 					"enabled": true,
 					"text": "Quit",
-					"fontSize": 36.0,
+					"font": "resources/fonts/DelaGothicOne-Regular.ttf",
+					"fontSize": 34.0,
 					"color": [1.0, 1.0, 1.0, 1.0],
 					"order": 1
 				}

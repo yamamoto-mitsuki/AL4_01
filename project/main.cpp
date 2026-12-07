@@ -4,7 +4,7 @@
 
 int WINAPI WinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ LPSTR, _In_ int) {
 	WindowConfig config;
-	config.title = L"AL4_01";
+	config.title = L"にゃんだーウィッチ"; // ウィンドウの名前（ゲームの名前。タイトルのロゴと同じ）
 	config.width = 1280;
 	config.height = 720;
 #ifdef USE_IMGUI
