@@ -58,6 +58,7 @@ public:
 	std::optional<CounterJudge> GetLastJudge() const { return lastJudge_; } // 最後の判定（まだ無い・次の反撃が始まったら無し）
 	float GetTimeSinceResult() const { return timeSinceResult_; }         // 最後の判定からの秒（止めない時間）
 	bool TryGetTargetPoint(Vector3& out) const;                           // 狙う点（反撃の途中だけ true）
+	int GetJudgeCount(CounterJudge judge) const { return judgeCounts_[static_cast<size_t>(judge)]; } // その判定になった回数（シーンの始めから）
 
 private:
 	// ===== 段階ごとの処理 =====
@@ -94,4 +95,5 @@ private:
 	float savedTimeScale_ = 1.0f;                     // スローにする前のゲームの時間の速さ（戻すときに使う）
 	std::optional<CounterJudge> lastJudge_;           // 最後の判定
 	float timeSinceResult_ = 0.0f;                    // 最後の判定からの秒（止めない時間）
+	std::array<int, kCounterJudgeCount> judgeCounts_ = {}; // 判定ごとの回数（TutorialDirector が読む。後で戦いの記録にも使う）
 };

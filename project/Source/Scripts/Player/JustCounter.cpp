@@ -129,6 +129,7 @@ void JustCounter::Finish(CounterJudge judge) {
 	End();
 	lastJudge_ = judge;
 	timeSinceResult_ = 0.0f;
+	++judgeCounts_[static_cast<size_t>(judge)];
 
 	// --- 判定ごとの数・倍率で撃つ ---
 	const CounterReward& reward = rewards_[static_cast<size_t>(judge)];

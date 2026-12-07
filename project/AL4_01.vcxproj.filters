@@ -43,6 +43,8 @@
     <ClCompile Include="Source\Scripts\UI\InGameMenu.cpp" />
     <ClCompile Include="Source\Scripts\UI\PauseInput.cpp" />
     <ClCompile Include="Source\Scripts\Battle\BattleDirector.cpp" />
+    <ClCompile Include="Source\Scripts\Combat\NonLethal.cpp" />
+    <ClCompile Include="Source\Scripts\Tutorial\TutorialDirector.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Source\Scripts\Player\PlayerController.h">
@@ -70,6 +72,8 @@
     <ClInclude Include="Source\Scripts\UI\InGameMenu.h" />
     <ClInclude Include="Source\Scripts\UI\PauseInput.h" />
     <ClInclude Include="Source\Scripts\Battle\BattleDirector.h" />
+    <ClInclude Include="Source\Scripts\Combat\NonLethal.h" />
+    <ClInclude Include="Source\Scripts\Tutorial\TutorialDirector.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include=".gitignore" />

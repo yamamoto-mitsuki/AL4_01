@@ -112,6 +112,7 @@ void PlayerController::StartDodge(CharacterControllerComponent& controller, cons
 	dodgeAirTime_ = 2.0f * upSpeed / gravity;
 	state_ = PlayerState::Dodge; // 回避状態に
 	dodgeElapsedTime_ = 0.0f;    // 経過時間リセット
+	++dodgeCount_;               // 回数（チュートリアルの練習で数える）
 	dodgeDirection_ = (LengthSq(moveDirection) > 0.0f) ? Normalize(moveDirection) : GetFacingDirection(); // 入力の向きを反映
 	controller.velocity = dodgeDirection_ * GetCalcDodgeHorizontalSpeed(0.0f, deltaTime) + Vector3{0.0f, upSpeed, 0.0f}; // 上の速さは最初のみ
 

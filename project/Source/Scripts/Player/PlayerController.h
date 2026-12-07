@@ -47,6 +47,7 @@ public:
 	bool CanAim() const;                                            // 照準を出すか（反撃の間・倒れた後・操作を止めている間は出さない）
 	bool IsCounterHolding() const;                                  // ジャスト反撃で、頂点で止まって待っているか
 	bool IsControlEnabled() const { return isControlEnabled_; }     // 操作を受けているか
+	int GetDodgeCount() const { return dodgeCount_; }               // 回避ジャンプした回数（シーンの始めから。ジャスト回避も入る）
 
 	// ===== BattleDirector から呼ぶ =====
 	void SetControlEnabled(bool isEnabled) { isControlEnabled_ = isEnabled; } // 操作（歩く・回避・撃つ・照準）を受けるか。勝ち負けが決まったら false
@@ -105,6 +106,7 @@ private:
 	float dodgeElapsedTime_ = 0.0f;               // 回避を始めてからの時間（反撃の間も数える）
 	float dodgeAirTime_ = 0.0f;                   // 平らな地面で着地するまでの時間
 	float dodgeCooldownTimer_ = 0.0f;             // 次の回避ジャンプができるまでの残りの時間
+	int dodgeCount_ = 0;                          // 回避ジャンプした回数（TutorialDirector が読む）
 	CounterPhase counterPhase_ = CounterPhase::Rising; // ジャスト反撃の体の段階（state_ が Counter の間だけ使う）
 	bool savedUseGravity_ = true;                 // 頂点で止まる前の Character Controller の Use Gravity（落ちるときに戻す）
 	float hitElapsedTime_ = 0.0f;                 // のけぞりを始めてからの時間
