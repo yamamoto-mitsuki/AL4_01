@@ -1,5 +1,6 @@
 #pragma once
 #include <HTTEngine/Components/Gameplay/AttackTableComponent.h>
+#include <HTTEngine/Core/EnumTips.h>
 #include <HTTEngine/ECS/Script.h>
 
 //=============================================================================
@@ -18,16 +19,33 @@ enum class BossFace {
 	Happy,     // 7 うれしい
 };
 
+// 選択肢ごとの説明（Inspector の Start Face で、選択肢にマウスを乗せると出る）
+constexpr auto EnumTips(BossFace) {
+	using enum BossFace;
+	return MakeEnumTips<BossFace>({
+	    {Normal, "普通（半目）"},
+	    {Angry, "怒り"},
+	    {Sleep, "寝る（登場の演出の始め）"},
+	    {Surprised, "驚き"},
+	    {MouthOpen, "口を開ける"},
+	    {Hurt, "当たった"},
+	    {Dizzy, "目が回る"},
+	    {Happy, "うれしい"},
+	});
+}
+
 
 
 /// <summary>
 /// ボスの猫の体
+/// <para>登場の演出（Timeline）からは、イベントでアニメと顔を変える（OnTimelineEvent）</para>
 /// </summary>
 class BossCat : public Script {
 public:
 	void Start() override;
 	void Update() override;
-	void OnHitTaken(const HitInfo& hit) override; // 攻撃を受けた（怯む種類なら怯む）
+	void OnHitTaken(const HitInfo& hit) override;               // 攻撃を受けた（怯む種類なら怯む）
+	void OnTimelineEvent(const TimelineEvent& event) override; // 登場の演出のイベント（Animation・AnimationLoop・Face）
 	void Fields(ComponentUI& ui) override;
 
 	// 顔の表情を変える
@@ -40,6 +58,7 @@ private:
 	// ===== Inspector で変える値 =====
 	int staggerDamageType_ = 0;   // この種類の攻撃を受けたら、どの判定でも怯む（Settings の Damage Types の番号。0 の Default なら怯まない）
 	float staggerSeconds_ = 1.5f; // 怯む秒
+	BossFace startFace_ = BossFace::Normal; // 始めの顔（ボス戦は登場の演出で寝ているので Sleep）
 
 	// ===== 実行中だけの値 =====
 	AttackTableState lastState_ = AttackTableState::Selecting; // 前のフレームの攻撃表の状態

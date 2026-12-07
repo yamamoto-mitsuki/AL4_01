@@ -1,0 +1,115 @@
+{
+	"settings": {
+		"length": 6.5
+	},
+	"tracks": [
+		{
+			"type": "TimelineCameraTrack",
+			"settings": {
+				"name": "登場のカメラ",
+				"target": "",
+				"isMuted": false
+			},
+			"clips": [
+				{
+					"start": 0.0,
+					"duration": 5.5,
+					"blendIn": 0.0,
+					"blendEase": "InOutCubic",
+					"exit": "Ease",
+					"exitTime": 1.0,
+					"exitEase": "InOutCubic",
+					"camera": "/Intro Camera"
+				}
+			]
+		},
+		{
+			"type": "TimelineTweenTrack",
+			"settings": {
+				"name": "カメラを寄せる",
+				"target": "/Intro Camera",
+				"isMuted": false,
+				"component": "Transform",
+				"property": "translation"
+			},
+			"clips": [
+				{
+					"start": 0.0,
+					"duration": 5.5,
+					"from": {"mode": "Value", "value": [-6.0, 2.0, 6.0, 0.0]},
+					"to": {"mode": "Value", "value": [-4.0, 1.5, 3.5, 0.0]}
+				}
+			]
+		},
+		{
+			"type": "TimelineEventTrack",
+			"settings": {
+				"name": "ボスのアニメと顔",
+				"target": "/Boss",
+				"isMuted": false
+			},
+			"clips": [
+				{
+					"start": 1.5,
+					"name": "Face",
+					"value": "Surprised"
+				},
+				{
+					"start": 1.5,
+					"name": "Animation",
+					"value": "WakeUp"
+				},
+				{
+					"start": 3.0,
+					"name": "Face",
+					"value": "Angry"
+				},
+				{
+					"start": 3.0,
+					"name": "Animation",
+					"value": "PhaseChange"
+				},
+				{
+					"start": 5.8,
+					"name": "AnimationLoop",
+					"value": "Idle"
+				}
+			]
+		},
+		{
+			"type": "TimelineCameraShakeTrack",
+			"settings": {
+				"name": "Camera Shake",
+				"target": "",
+				"isMuted": false
+			},
+			"clips": [
+				{
+					"start": 3.4,
+					"strength": 0.5,
+					"useDirection": false,
+					"direction": [1.0, 0.0, 0.0]
+				}
+			]
+		},
+		{
+			"type": "TimelineVibrationTrack",
+			"settings": {
+				"name": "パッドの振動",
+				"target": "",
+				"isMuted": false,
+				"gamepad": 0
+			},
+			"clips": [
+				{
+					"start": 3.4,
+					"duration": 0.6,
+					"left": 0.8,
+					"right": 0.4,
+					"fadeIn": 0.0,
+					"fadeOut": 0.4
+				}
+			]
+		}
+	]
+}

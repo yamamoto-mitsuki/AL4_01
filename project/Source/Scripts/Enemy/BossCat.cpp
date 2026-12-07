@@ -1,9 +1,13 @@
 #include "BossCat.h"
 
+#include <format>
 #include <string_view>
+
+#include <externals/magic_enum/magic_enum.hpp>
 
 #include <HTTEngine/Combat/DamageTypes.h>
 #include <HTTEngine/Components/Rendering3D/ModelRendererComponent.h>
+#include <HTTEngine/Diagnostics/LogManager.h>
 #include <HTTEngine/Systems/Animation/AnimationSystem.h>
 #include <HTTEngine/Systems/Gameplay/AttackTableSystem.h>
 
@@ -19,6 +23,12 @@ constexpr std::string_view kClipDown = "Down";               // 撃破
 constexpr int kFaceColumns = 4;                       // 横のマスの数
 constexpr float kFaceCellWidth = 1.0f / kFaceColumns; // 1 マスの横の大きさ（UV）
 constexpr float kFaceCellHeight = 1.0f / 2.0f;        // 1 マスの縦の大きさ（UV。下の段は V が大きい方）
+
+// --- Timeline のイベントの名前（登場の演出の .timeline の Event トラックに書く）---
+constexpr std::string_view kEventAnimation = "Animation";         // Value のアニメを1回流す（WakeUp・PhaseChange など）
+constexpr std::string_view kEventAnimationLoop = "AnimationLoop"; // Value のアニメを繰り返す（Sleep・Idle など）
+constexpr std::string_view kEventFace = "Face";                   // Value の顔にする（BossFace の名前：Sleep・Surprised・Angry など）
+constexpr float kEventBlendTime = 0.2f;                           // イベントでアニメを変えるときの混ぜる秒
 } // namespace
 
 
@@ -26,7 +36,7 @@ constexpr float kFaceCellHeight = 1.0f / 2.0f;        // 1 マスの縦の大き
 // 初期化・更新
 //=============================================================================
 // ===== 始め =====
-void BossCat::Start() { SetFace(BossFace::Normal); }
+void BossCat::Start() { SetFace(startFace_); }
 
 // ===== 毎フレーム =====
 void BossCat::Update() {
@@ -112,9 +122,37 @@ void BossCat::OnHitTaken(const HitInfo& hit) {
 
 
 //=============================================================================
+// 登場の演出（Timeline のイベント）
+//=============================================================================
+// ===== イベントの名前で、アニメ・顔を変える =====
+// いつ・どれにするかは .timeline に書く（ここは「言われた物にする」だけ）。攻撃表が動き出した後は、攻撃表の状態の方が勝つ
+void BossCat::OnTimelineEvent(const TimelineEvent& event) {
+	const Handle<Entity> self = gameObject.handle;
+	if (event.name == kEventAnimation || event.name == kEventAnimationLoop) {
+		const bool isLoop = (event.name == kEventAnimationLoop);
+		if (!AnimationSystem::Play(self, event.value, isLoop, 1.0f, kEventBlendTime)) {
+			LogManager::Warning(std::format("BossCat：アニメを流せません: {}", event.value));
+			return;
+		}
+		AnimationSystem::Restart(self, kEventBlendTime); // 同じアニメでも最初から
+		return;
+	}
+	if (event.name == kEventFace) {
+		// magic_enum::enum_cast：enum の名前の文字から値にする（名前が違えば空の optional）
+		if (const std::optional<BossFace> face = magic_enum::enum_cast<BossFace>(event.value)) {
+			SetFace(*face);
+		} else {
+			LogManager::Warning(std::format("BossCat：知らない顔の名前です: {}", event.value));
+		}
+	}
+}
+
+
+//=============================================================================
 // Inspector に出す・保存する値
 //=============================================================================
 void BossCat::Fields(ComponentUI& ui) {
 	ui.NameField("Stagger Damage Type###staggerDamageType", staggerDamageType_, DamageTypes::GetNameList(), Tip("この種類の攻撃を受けたら、どの判定でも怯む（Default なら怯まない）"));
 	ui.Field("Stagger Seconds###staggerSeconds", staggerSeconds_, AtLeast(0.0f).Tip("怯む秒"));
+	ui.Field("Start Face###startFace", startFace_, Tip("始めの顔。ボス戦は登場の演出で寝ているので Sleep（攻撃表が動き出したら、状態ごとの顔になる）"));
 }

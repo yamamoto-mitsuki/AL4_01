@@ -85,7 +85,7 @@
 				"Transform": {
 					"translation": [0.0, -0.5, 0.0],
 					"rotation": [0.0, 0.0, 0.0],
-					"scale": [100.0, 1.0, 100.0]
+					"scale": [34.0, 1.0, 34.0]
 				},
 				"BulletBlocker": {
 					"enabled": true
@@ -97,22 +97,28 @@
 					"center": [0.0, 0.0, 0.0],
 					"physicMaterial": "",
 					"size": [1.0, 1.0, 1.0]
+				}
+			}
+		},
+		{
+			"id": 5400000000000000002,
+			"name": "Stage Model",
+			"parent": 0,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [0.0, 0.0, 0.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
 				},
-				"Primitive Renderer": {
+				"Model Renderer": {
 					"enabled": true,
-					"shape": "Box",
-					"color": [0.3011583, 0.3011583, 0.3011583, 1.0],
-					"intensity": 1.0,
-					"surface": "Opaque",
-					"texture": "HTTEngine/Resources/Textures/uvChecker.png",
-					"uvScale": [1.0, 1.0],
+					"model": "resources/Model/Stage/Stage.gltf",
+					"texture": "",
 					"shadingType": "PBR",
-					"specular": [0.0, 0.0, 0.0],
-					"shininess": 32.0,
-					"metallic": 0.0,
-					"roughness": 0.5,
-					"emissive": [0.0, 0.0, 0.0],
-					"receivesDecals": true
+					"receivesDecals": true,
+					"color": [1.0, 1.0, 1.0, 1.0],
+					"intensity": 1.0
 				}
 			}
 		},
@@ -125,7 +131,7 @@
 			"prefab": "resources/prefabs/Player.prefab",
 			"components": {
 				"Transform": {
-					"translation": [-30.0, 0.0, 0.0],
+					"translation": [-12.0, 0.0, 0.0],
 					"rotation": [0.0, 90.0, 0.0],
 					"scale": [1.0, 1.0, 1.0]
 				},
@@ -146,7 +152,7 @@
 			"layer": 2,
 			"components": {
 				"Transform": {
-					"translation": [6.0, 3.0, 0.0],
+					"translation": [6.0, 0.0, 0.0],
 					"rotation": [0.0, -90.0, 0.0],
 					"scale": [1.0, 1.0, 1.0]
 				},
@@ -157,14 +163,14 @@
 				"Animator": {
 					"enabled": true,
 					"animation": "resources/Model/Boss/Boss.gltf",
-					"clip": "Idle",
+					"clip": "Sleep",
 					"speed": 1.0,
 					"loop": true,
 					"playOnStart": true,
 					"previewTime": 0.0
 				},
 				"Attack Table": {
-					"enabled": true,
+					"enabled": false,
 					"table": "resources/attackTable/Boss.attacktable",
 					"target": 18404052429168653556,
 					"healthRatio": 1.0
@@ -172,7 +178,8 @@
 				"BossCat": {
 					"Enabled": true,
 					"staggerDamageType": 1,
-					"staggerSeconds": 1.5
+					"staggerSeconds": 1.5,
+					"startFace": "Sleep"
 				},
 				"Character Controller": {
 					"enabled": true,
@@ -341,100 +348,13 @@
 			}
 		},
 		{
-			"id": 7310582946617203841,
-			"name": "Boss Plateau",
-			"parent": 0,
-			"active": true,
-			"components": {
-				"Transform": {
-					"translation": [0.0, 1.5, 0.0],
-					"rotation": [0.0, 0.0, 0.0],
-					"scale": [32.0, 3.0, 32.0]
-				},
-				"BulletBlocker": {
-					"enabled": true
-				},
-				"Collider": {
-					"enabled": true,
-					"isTrigger": false,
-					"shape": "Box",
-					"center": [0.0, 0.0, 0.0],
-					"physicMaterial": "",
-					"size": [1.0, 1.0, 1.0]
-				},
-				"Primitive Renderer": {
-					"enabled": true,
-					"shape": "Box",
-					"color": [0.42, 0.38, 0.33, 1.0],
-					"intensity": 1.0,
-					"surface": "Opaque",
-					"texture": "HTTEngine/Resources/Textures/uvChecker.png",
-					"uvScale": [1.0, 1.0],
-					"shadingType": "PBR",
-					"specular": [0.0, 0.0, 0.0],
-					"shininess": 32.0,
-					"metallic": 0.0,
-					"roughness": 0.5,
-					"emissive": [0.0, 0.0, 0.0],
-					"receivesDecals": true
-				}
-			}
-		},
-		{
-			"id": 7310582946617203842,
-			"name": "Boss Slope",
-			"parent": 0,
-			"active": true,
-			"components": {
-				"Transform": {
-					"translation": [0.0, 0.0, 0.0],
-					"rotation": [0.0, 0.0, 0.0],
-					"scale": [1.0, 1.0, 1.0]
-				},
-				"BulletBlocker": {
-					"enabled": true
-				},
-				"Collider": {
-					"enabled": true,
-					"isTrigger": false,
-					"shape": "Polygon",
-					"center": [0.0, 0.0, 0.0],
-					"physicMaterial": ""
-				},
-				"Polygon Renderer": {
-					"enabled": true,
-					"sideShade": 0.7,
-					"worldSpaceUV": true,
-					"color": [0.42, 0.38, 0.33, 1.0],
-					"intensity": 1.0,
-					"surface": "Opaque",
-					"texture": "",
-					"uvScale": [2.0, 2.0],
-					"shadingType": "HalfLambert",
-					"specular": [0.0, 0.0, 0.0],
-					"shininess": 32.0,
-					"metallic": 0.0,
-					"roughness": 0.5,
-					"emissive": [0.0, 0.0, 0.0],
-					"receivesDecals": true
-				},
-				"Polygon Shape": {
-					"depth": 6.0,
-					"pointCount": 3,
-					"point0": [-26.0, 0.0],
-					"point1": [-16.0, 0.0],
-					"point2": [-16.0, 3.0]
-				}
-			}
-		},
-		{
 			"id": 7310582946617203843,
-			"name": "Boss Wall N",
+			"name": "Stage Wall N",
 			"parent": 0,
 			"active": true,
 			"components": {
 				"Transform": {
-					"translation": [0.0, 5.0, 16.5],
+					"translation": [0.0, 2.0, 16.5],
 					"rotation": [0.0, 0.0, 0.0],
 					"scale": [1.0, 1.0, 1.0]
 				},
@@ -453,12 +373,12 @@
 		},
 		{
 			"id": 7310582946617203844,
-			"name": "Boss Wall S",
+			"name": "Stage Wall S",
 			"parent": 0,
 			"active": true,
 			"components": {
 				"Transform": {
-					"translation": [0.0, 5.0, -16.5],
+					"translation": [0.0, 2.0, -16.5],
 					"rotation": [0.0, 0.0, 0.0],
 					"scale": [1.0, 1.0, 1.0]
 				},
@@ -477,12 +397,12 @@
 		},
 		{
 			"id": 7310582946617203845,
-			"name": "Boss Wall E",
+			"name": "Stage Wall E",
 			"parent": 0,
 			"active": true,
 			"components": {
 				"Transform": {
-					"translation": [16.5, 5.0, 0.0],
+					"translation": [16.5, 2.0, 0.0],
 					"rotation": [0.0, 0.0, 0.0],
 					"scale": [1.0, 1.0, 1.0]
 				},
@@ -495,18 +415,18 @@
 					"shape": "Box",
 					"center": [0.0, 0.0, 0.0],
 					"physicMaterial": "",
-					"size": [1.0, 4.0, 32.0]
+					"size": [1.0, 4.0, 34.0]
 				}
 			}
 		},
 		{
 			"id": 7310582946617203846,
-			"name": "Boss Wall W (+Z)",
+			"name": "Stage Wall W",
 			"parent": 0,
 			"active": true,
 			"components": {
 				"Transform": {
-					"translation": [-16.5, 5.0, 9.5],
+					"translation": [-16.5, 2.0, 0.0],
 					"rotation": [0.0, 0.0, 0.0],
 					"scale": [1.0, 1.0, 1.0]
 				},
@@ -519,31 +439,7 @@
 					"shape": "Box",
 					"center": [0.0, 0.0, 0.0],
 					"physicMaterial": "",
-					"size": [1.0, 4.0, 13.0]
-				}
-			}
-		},
-		{
-			"id": 7310582946617203847,
-			"name": "Boss Wall W (-Z)",
-			"parent": 0,
-			"active": true,
-			"components": {
-				"Transform": {
-					"translation": [-16.5, 5.0, -9.5],
-					"rotation": [0.0, 0.0, 0.0],
-					"scale": [1.0, 1.0, 1.0]
-				},
-				"BulletBlocker": {
-					"enabled": true
-				},
-				"Collider": {
-					"enabled": true,
-					"isTrigger": false,
-					"shape": "Box",
-					"center": [0.0, 0.0, 0.0],
-					"physicMaterial": "",
-					"size": [1.0, 4.0, 13.0]
+					"size": [1.0, 4.0, 34.0]
 				}
 			}
 		},
@@ -824,6 +720,34 @@
 			}
 		},
 		{
+			"id": 5400000000000000001,
+			"name": "Intro Camera",
+			"parent": 0,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [-6.0, 2.0, 6.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
+				},
+				"Camera": {
+					"fovY": 50.0,
+					"nearZ": 0.1,
+					"farZ": 1000.0,
+					"priority": -10,
+					"backgroundType": "Skybox",
+					"timeMode": "Game"
+				},
+				"Camera Look At": {
+					"enabled": true,
+					"target": 11760217611290104191,
+					"offset": [0.0, 3.0, 0.0],
+					"screenPosition": [0.0, 0.0],
+					"smoothTime": 0.0
+				}
+			}
+		},
+		{
 			"id": 5300000000000000001,
 			"name": "Battle",
 			"parent": 0,
@@ -838,6 +762,7 @@
 					"Enabled": true,
 					"player": 18404052429168653556,
 					"boss": 11760217611290104191,
+					"introTimeline": "resources/timelines/BossIntro.timeline",
 					"slowTimeScale": 0.3,
 					"slowSeconds": 1.0,
 					"clearDelay": 3.0,
