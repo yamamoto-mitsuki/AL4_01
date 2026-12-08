@@ -1,0 +1,410 @@
+{
+	"settings": {
+		"maxRepeat": 2
+	},
+	"phases": [
+		{
+			"name": "Phase 1",
+			"minIdleSeconds": 0.8,
+			"idleParts": [
+				{
+					"name": "Chase",
+					"fields": {
+						"moveSpeed": 5.0,
+						"stopDistance": 5.0,
+						"resumeMargin": 0.5,
+						"turnSmoothTime": 0.3,
+						"idleClip": "Idle",
+						"walkClip": "Walk",
+						"walkAnimSpeed": 1.0
+					}
+				}
+			]
+		}
+	],
+	"attacks": [
+		{
+			"name": "Pounce",
+			"weight": 1.0,
+			"minDistance": 6.0,
+			"maxDistance": 0.0,
+			"cooldown": 3.0,
+			"phase0": true,
+			"parts": [
+				{
+					"name": "Pounce",
+					"step": "",
+					"fields": {
+						"leapStep": "Leap",
+						"leapHeight": 3.0,
+						"maxLeapDistance": 14.0,
+						"impactPrefab": "resources/prefabs/PounceImpact.prefab"
+					}
+				},
+				{
+					"name": "FaceTarget",
+					"step": "Crouch",
+					"fields": {
+						"turnSmoothTime": 0.15
+					}
+				},
+				{
+					"name": "PlayAnimation",
+					"step": "Crouch",
+					"fields": {
+						"Clip": "Pounce_Windup",
+						"Loop": false,
+						"Fit To Step": true,
+						"Speed": 1.0,
+						"Override Blend Time": false,
+						"Blend Time": 0.1
+					}
+				},
+				{
+					"name": "PlayAnimation",
+					"step": "Leap",
+					"fields": {
+						"Clip": "Pounce_Leap",
+						"Loop": false,
+						"Fit To Step": true,
+						"Speed": 1.0,
+						"Override Blend Time": false,
+						"Blend Time": 0.1
+					}
+				},
+				{
+					"name": "PlayAnimation",
+					"step": "Land",
+					"fields": {
+						"Clip": "Pounce_Active",
+						"Loop": false,
+						"Fit To Step": true,
+						"Speed": 1.0,
+						"Override Blend Time": false,
+						"Blend Time": 0.1
+					}
+				},
+				{
+					"name": "PlayAnimation",
+					"step": "Recovery",
+					"fields": {
+						"Clip": "Pounce_Recovery",
+						"Loop": false,
+						"Fit To Step": true,
+						"Speed": 1.0,
+						"Override Blend Time": false,
+						"Blend Time": 0.1
+					}
+				},
+				{
+					"name": "PlayAttackSound",
+					"step": "Crouch",
+					"fields": {
+						"sound": "resources/sounds/se/boss/se_boss_hiss.wav",
+						"soundVolume": 1.0
+					}
+				},
+				{
+					"name": "PlayAttackSound",
+					"step": "Leap",
+					"fields": {
+						"sound": "resources/sounds/se/boss/se_pounce_leap.wav",
+						"soundVolume": 1.0
+					}
+				},
+				{
+					"name": "PlayAttackSound",
+					"step": "Land",
+					"fields": {
+						"sound": "resources/sounds/se/boss/se_pounce_land.wav",
+						"soundVolume": 1.0
+					}
+				}
+			],
+			"steps": [
+				{
+					"name": "Crouch",
+					"stage": "Windup",
+					"seconds": 0.4,
+					"next": {
+						"jump": "Next",
+						"step": ""
+					},
+					"fail": {
+						"jump": "End",
+						"step": ""
+					}
+				},
+				{
+					"name": "Leap",
+					"stage": "Windup",
+					"seconds": 0.8,
+					"next": {
+						"jump": "Next",
+						"step": ""
+					},
+					"fail": {
+						"jump": "End",
+						"step": ""
+					}
+				},
+				{
+					"name": "Land",
+					"stage": "Active",
+					"seconds": 0.1,
+					"next": {
+						"jump": "Next",
+						"step": ""
+					},
+					"fail": {
+						"jump": "End",
+						"step": ""
+					}
+				},
+				{
+					"name": "Recovery",
+					"stage": "Recovery",
+					"seconds": 1.0,
+					"next": {
+						"jump": "Next",
+						"step": ""
+					},
+					"fail": {
+						"jump": "End",
+						"step": ""
+					}
+				}
+			]
+		},
+		{
+			"name": "Tail Sweep",
+			"weight": 1.0,
+			"minDistance": 0.0,
+			"maxDistance": 7.0,
+			"cooldown": 2.0,
+			"phase0": true,
+			"parts": [
+				{
+					"name": "PlayAnimation",
+					"step": "Windup",
+					"fields": {
+						"Clip": "TailSweep_Windup",
+						"Loop": false,
+						"Fit To Step": true,
+						"Speed": 1.0,
+						"Override Blend Time": false,
+						"Blend Time": 0.1
+					}
+				},
+				{
+					"name": "HitboxWindow",
+					"step": "Windup",
+					"fields": {
+						"Child": "Tail Sweep Hitbox",
+						"Window": "Warning"
+					}
+				},
+				{
+					"name": "PlayAnimation",
+					"step": "Active",
+					"fields": {
+						"Clip": "TailSweep_Active",
+						"Loop": false,
+						"Fit To Step": true,
+						"Speed": 1.0,
+						"Override Blend Time": false,
+						"Blend Time": 0.1
+					}
+				},
+				{
+					"name": "HitboxWindow",
+					"step": "Active",
+					"fields": {
+						"Child": "Tail Sweep Hitbox",
+						"Window": "Active"
+					}
+				},
+				{
+					"name": "PlayAnimation",
+					"step": "Recovery",
+					"fields": {
+						"Clip": "TailSweep_Recovery",
+						"Loop": false,
+						"Fit To Step": true,
+						"Speed": 1.0,
+						"Override Blend Time": false,
+						"Blend Time": 0.1
+					}
+				},
+				{
+					"name": "PlayAttackSound",
+					"step": "Windup",
+					"fields": {
+						"sound": "resources/sounds/se/boss/se_boss_hiss.wav",
+						"soundVolume": 1.0
+					}
+				},
+				{
+					"name": "PlayAttackSound",
+					"step": "Active",
+					"fields": {
+						"sound": "resources/sounds/se/boss/se_tail_sweep.wav",
+						"soundVolume": 1.0
+					}
+				}
+			],
+			"steps": [
+				{
+					"name": "Windup",
+					"stage": "Windup",
+					"seconds": 0.9,
+					"next": {
+						"jump": "Next",
+						"step": ""
+					},
+					"fail": {
+						"jump": "End",
+						"step": ""
+					}
+				},
+				{
+					"name": "Active",
+					"stage": "Active",
+					"seconds": 0.3,
+					"next": {
+						"jump": "Next",
+						"step": ""
+					},
+					"fail": {
+						"jump": "End",
+						"step": ""
+					}
+				},
+				{
+					"name": "Recovery",
+					"stage": "Recovery",
+					"seconds": 0.8,
+					"next": {
+						"jump": "Next",
+						"step": ""
+					},
+					"fail": {
+						"jump": "End",
+						"step": ""
+					}
+				}
+			]
+		},
+		{
+			"name": "Paw Triple",
+			"weight": 1.0,
+			"minDistance": 0.0,
+			"maxDistance": 7.0,
+			"cooldown": 3.0,
+			"phase0": true,
+			"parts": [
+				{
+					"name": "PawStrike",
+					"step": "",
+					"fields": {
+						"hitCount": 3,
+						"firstHitTime": 0.85,
+						"hitInterval": 0.5,
+						"warningSeconds": 0.6,
+						"activeSeconds": 0.1,
+						"reach": 7.5,
+						"turnSmoothTime": 0.08,
+						"markPrefab": "resources/prefabs/PawImpact.prefab",
+						"hitSound": "resources/sounds/se/boss/se_pounce_land.wav",
+						"hitSoundVolume": 0.5
+					}
+				},
+				{
+					"name": "PlayAnimation",
+					"step": "Windup",
+					"fields": {
+						"Clip": "PawTriple_Windup",
+						"Loop": false,
+						"Fit To Step": true,
+						"Speed": 1.0,
+						"Override Blend Time": false,
+						"Blend Time": 0.1
+					}
+				},
+				{
+					"name": "PlayAnimation",
+					"step": "Active",
+					"fields": {
+						"Clip": "PawTriple_Active",
+						"Loop": false,
+						"Fit To Step": true,
+						"Speed": 1.0,
+						"Override Blend Time": false,
+						"Blend Time": 0.1
+					}
+				},
+				{
+					"name": "PlayAnimation",
+					"step": "Recovery",
+					"fields": {
+						"Clip": "PawTriple_Recovery",
+						"Loop": false,
+						"Fit To Step": true,
+						"Speed": 1.0,
+						"Override Blend Time": false,
+						"Blend Time": 0.1
+					}
+				},
+				{
+					"name": "PlayAttackSound",
+					"step": "Windup",
+					"fields": {
+						"sound": "resources/sounds/se/boss/se_boss_hiss.wav",
+						"soundVolume": 1.0
+					}
+				}
+			],
+			"steps": [
+				{
+					"name": "Windup",
+					"stage": "Windup",
+					"seconds": 0.6,
+					"next": {
+						"jump": "Next",
+						"step": ""
+					},
+					"fail": {
+						"jump": "End",
+						"step": ""
+					}
+				},
+				{
+					"name": "Active",
+					"stage": "Active",
+					"seconds": 1.5,
+					"next": {
+						"jump": "Next",
+						"step": ""
+					},
+					"fail": {
+						"jump": "End",
+						"step": ""
+					}
+				},
+				{
+					"name": "Recovery",
+					"stage": "Recovery",
+					"seconds": 0.9,
+					"next": {
+						"jump": "Next",
+						"step": ""
+					},
+					"fail": {
+						"jump": "End",
+						"step": ""
+					}
+				}
+			]
+		}
+	]
+}

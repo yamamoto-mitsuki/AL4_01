@@ -71,13 +71,13 @@ void BossCat::SetFace(BossFace face) {
 BossFace BossCat::ChooseFace(AttackTableState state) {
 	switch (state) {
 	case AttackTableState::Attacking:
+	case AttackTableState::PhaseTransition: // 本気を出す（Phase 2 へ移る）
 		return BossFace::Angry;
 	case AttackTableState::Staggered:
 		return BossFace::Hurt;
 	case AttackTableState::Defeated:
 		return BossFace::Dizzy;
 	case AttackTableState::Selecting:
-	case AttackTableState::PhaseTransition:
 		return BossFace::Normal;
 	}
 	return BossFace::Normal;

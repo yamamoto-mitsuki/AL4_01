@@ -24,6 +24,8 @@
     <ClCompile Include="Source\Scripts\Enemy\AttackParts\Chase.cpp" />
     <ClCompile Include="Source\Scripts\Enemy\AttackParts\FaceTarget.cpp" />
     <ClCompile Include="Source\Scripts\Enemy\AttackParts\PawStrike.cpp" />
+    <ClCompile Include="Source\Scripts\Enemy\AttackParts\StarShot.cpp" />
+    <ClCompile Include="Source\Scripts\Enemy\AttackParts\Dash.cpp" />
     <ClCompile Include="Source\Scripts\Enemy\AttackParts\Pounce.cpp" />
     <ClCompile Include="Source\Scripts\Enemy\BossCat.cpp" />
     <ClCompile Include="Source\Scripts\Combat\HitBlink.cpp">
@@ -32,6 +34,7 @@
     <ClCompile Include="Source\Scripts\Combat\AimTarget.cpp" />
     <ClCompile Include="Source\Scripts\Combat\BulletBlocker.cpp" />
     <ClCompile Include="Source\Scripts\Combat\Projectile.cpp" />
+    <ClCompile Include="Source\Scripts\Combat\StraightMove.cpp" />
     <ClCompile Include="Source\Scripts\Combat\HomingArc.cpp" />
     <ClCompile Include="Source\Scripts\Player\PlayerShooter.cpp" />
     <ClCompile Include="Source\Scripts\Player\PlayerAim.cpp" />
@@ -65,6 +68,7 @@
     <ClInclude Include="Source\Scripts\Combat\AimTarget.h" />
     <ClInclude Include="Source\Scripts\Combat\BulletBlocker.h" />
     <ClInclude Include="Source\Scripts\Combat\Projectile.h" />
+    <ClInclude Include="Source\Scripts\Combat\StraightMove.h" />
     <ClInclude Include="Source\Scripts\Combat\HomingArc.h" />
     <ClInclude Include="Source\Scripts\Player\PlayerShooter.h" />
     <ClInclude Include="Source\Scripts\Player\PlayerAim.h" />

@@ -1,0 +1,89 @@
+{
+	"version": 5,
+	"entities": [
+		{
+			"id": 3398696709676893635,
+			"name": "StarBullet",
+			"parent": 0,
+			"active": true,
+			"layer": 2,
+			"components": {
+				"Transform": {
+					"translation": [0.0, 0.0, 0.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
+				},
+				"Damage Source": {
+					"damage": 1.0,
+					"damageType": 0,
+					"falloffCurve": "",
+					"falloffNear": 0.0,
+					"falloffFar": 10.0,
+					"hitStop": 0.05,
+					"shake": 0.15
+				},
+				"Hitbox": {
+					"shapeType": "Sphere",
+					"shapeCenter": [0.0, 0.0, 0.0],
+					"shapeRadius": 0.35,
+					"targets": -6,
+					"instigator": 0,
+					"phase": "Active",
+					"warningSeconds": 0.0,
+					"activateAfterWarning": false,
+					"activeSeconds": 0.0,
+					"rehitInterval": 0.0,
+					"maxTargets": 1,
+					"justEnabled": true,
+					"justMargin": 0.4,
+					"justLeadTime": 0.3
+				},
+				"Trail": {
+					"enabled": true,
+					"emitting": true,
+					"minVertexDistance": 0.1,
+					"lifeTime": 0.35,
+					"afterOwner": "Fade",
+					"fadeSeconds": 0.2,
+					"maxPoints": 256,
+					"width": 0.3,
+					"endWidthRate": 0.0,
+					"alignment": "View",
+					"color": [1.0, 0.85, 0.3, 1.0],
+					"intensity": 3.0,
+					"texture": "",
+					"blend": "Add"
+				}
+			}
+		},
+		{
+			"id": 2619051116559723882,
+			"name": "Look",
+			"parent": 3398696709676893635,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [0.0, 0.0, 0.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [0.7, 0.7, 0.7]
+				},
+				"Primitive Renderer": {
+					"enabled": true,
+					"shape": "Sphere",
+					"color": [1.0, 0.86, 0.35, 1.0],
+					"intensity": 1.0,
+					"surface": "Opaque",
+					"texture": "",
+					"uvScale": [1.0, 1.0],
+					"shadingType": "PBR",
+					"specular": [0.0, 0.0, 0.0],
+					"shininess": 1.0,
+					"metallic": 0.0,
+					"roughness": 0.5,
+					"emissive": [1.0, 0.7, 0.15],
+					"receivesDecals": false
+				}
+			}
+		}
+	]
+}

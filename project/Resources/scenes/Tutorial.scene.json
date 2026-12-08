@@ -175,7 +175,7 @@
 				},
 				"Attack Table": {
 					"enabled": false,
-					"table": "resources/attackTable/Boss.attacktable",
+					"table": "resources/attackTable/TutorialBoss.attacktable",
 					"target": 18404052429168653556,
 					"healthRatio": 1.0
 				},

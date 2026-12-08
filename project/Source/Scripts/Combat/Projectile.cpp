@@ -44,12 +44,12 @@ void ProjectileUpdate(Handle<Entity> entity, Projectile& projectile, TransformCo
 
 	HitboxComponent* hitbox = EntityManager::Get<HitboxComponent>(entity);
 	// --- 最初のフレーム: 撃ったものの倍率を書く ---
-	if (!projectile.isLaunched) {
+	// Prefab の部品は作った次のフレームの頭に付く。SYSTEM（攻撃表の部品）から撃つと、このフレームにはまだ Hitbox が無いことがあるので、付くまで待つ
+	// （撃った本人が書けないと、ジャスト反撃の相手が決まらない）
+	if (!projectile.isLaunched && hitbox != nullptr) {
 		projectile.isLaunched = true;
 		// Hitbox
-		if (hitbox != nullptr) {
-			hitbox->instigator = projectile.instigator;
-		}
+		hitbox->instigator = projectile.instigator;
 		// DamageSource
 		if (DamageSourceComponent* source = EntityManager::Get<DamageSourceComponent>(entity)) {
 			source->damage *= projectile.damageScale;

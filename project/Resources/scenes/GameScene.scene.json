@@ -352,6 +352,47 @@
 			}
 		},
 		{
+			"id": 7527051778701348495,
+			"name": "Dash Hitbox",
+			"parent": 11760217611290104191,
+			"active": true,
+			"layer": 2,
+			"components": {
+				"Transform": {
+					"translation": [0.0, 0.0, 0.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
+				},
+				"Damage Source": {
+					"damage": 1.0,
+					"damageType": 0,
+					"falloffCurve": "",
+					"falloffNear": 0.0,
+					"falloffFar": 10.0,
+					"hitStop": 0.08,
+					"shake": 0.4
+				},
+				"Hitbox": {
+					"shapeType": "Circle",
+					"shapeCenter": [0.0, 0.0, 0.0],
+					"shapeRadius": 2.6,
+					"shapeInnerRadius": 0.0,
+					"shapeHeight": 3.0,
+					"targets": -6,
+					"instigator": 11760217611290104191,
+					"phase": "Off",
+					"warningSeconds": 0.0,
+					"activateAfterWarning": false,
+					"activeSeconds": 0.0,
+					"rehitInterval": 0.0,
+					"maxTargets": 0,
+					"justEnabled": true,
+					"justMargin": 0.8,
+					"justLeadTime": 0.3
+				}
+			}
+		},
+		{
 			"id": 7310582946617203843,
 			"name": "Stage Wall N",
 			"parent": 0,

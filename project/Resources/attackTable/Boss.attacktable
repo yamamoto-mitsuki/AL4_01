@@ -20,6 +20,26 @@
 					}
 				}
 			]
+		},
+		{
+			"name": "Phase 2",
+			"healthThreshold": 0.5,
+			"transitionSeconds": 2.0,
+			"minIdleSeconds": 0.3,
+			"idleParts": [
+				{
+					"name": "Chase",
+					"fields": {
+						"moveSpeed": 7.0,
+						"stopDistance": 5.0,
+						"resumeMargin": 0.5,
+						"turnSmoothTime": 0.2,
+						"idleClip": "Idle",
+						"walkClip": "Walk",
+						"walkAnimSpeed": 1.4
+					}
+				}
+			]
 		}
 	],
 	"attacks": [
@@ -395,6 +415,577 @@
 					"name": "Recovery",
 					"stage": "Recovery",
 					"seconds": 0.9,
+					"next": {
+						"jump": "Next",
+						"step": ""
+					},
+					"fail": {
+						"jump": "End",
+						"step": ""
+					}
+				}
+			]
+		},
+		{
+			"name": "Zoomies",
+			"weight": 1.5,
+			"minDistance": 0.0,
+			"maxDistance": 0.0,
+			"cooldown": 4.0,
+			"phase0": false,
+			"phase1": true,
+			"parts": [
+				{
+					"name": "PlayAttackSound",
+					"step": "Crouch 1",
+					"fields": {
+						"sound": "resources/sounds/se/boss/se_boss_meow.wav",
+						"soundVolume": 1.0
+					}
+				},
+				{
+					"name": "FaceTarget",
+					"step": "Crouch 1",
+					"fields": {
+						"turnSmoothTime": 0.08
+					}
+				},
+				{
+					"name": "PlayAnimation",
+					"step": "Crouch 1",
+					"fields": {
+						"Clip": "Pounce_Windup",
+						"Loop": false,
+						"Fit To Step": true,
+						"Speed": 1.0,
+						"Override Blend Time": false,
+						"Blend Time": 0.1
+					}
+				},
+				{
+					"name": "PlayAttackSound",
+					"step": "Crouch 1",
+					"fields": {
+						"sound": "resources/sounds/se/boss/se_boss_hiss.wav",
+						"soundVolume": 0.7
+					}
+				},
+				{
+					"name": "Dash",
+					"step": "Run 1",
+					"fields": {
+						"speed": 24.0,
+						"overshoot": 8.0,
+						"maxDistance": 32.0,
+						"stuckSpeedRate": 0.2,
+						"wallSound": "resources/sounds/se/boss/se_pounce_land.wav",
+						"wallSoundVolume": 0.8
+					}
+				},
+				{
+					"name": "HitboxWindow",
+					"step": "Run 1",
+					"fields": {
+						"Child": "Dash Hitbox",
+						"Window": "Active"
+					}
+				},
+				{
+					"name": "PlayAnimation",
+					"step": "Run 1",
+					"fields": {
+						"Clip": "Walk",
+						"Loop": true,
+						"Fit To Step": false,
+						"Speed": 3.0,
+						"Override Blend Time": false,
+						"Blend Time": 0.1
+					}
+				},
+				{
+					"name": "PlayAttackSound",
+					"step": "Run 1",
+					"fields": {
+						"sound": "resources/sounds/se/boss/se_pounce_leap.wav",
+						"soundVolume": 1.0
+					}
+				},
+				{
+					"name": "FaceTarget",
+					"step": "Crouch 2",
+					"fields": {
+						"turnSmoothTime": 0.08
+					}
+				},
+				{
+					"name": "PlayAnimation",
+					"step": "Crouch 2",
+					"fields": {
+						"Clip": "Pounce_Windup",
+						"Loop": false,
+						"Fit To Step": true,
+						"Speed": 1.0,
+						"Override Blend Time": false,
+						"Blend Time": 0.1
+					}
+				},
+				{
+					"name": "PlayAttackSound",
+					"step": "Crouch 2",
+					"fields": {
+						"sound": "resources/sounds/se/boss/se_boss_hiss.wav",
+						"soundVolume": 0.7
+					}
+				},
+				{
+					"name": "Dash",
+					"step": "Run 2",
+					"fields": {
+						"speed": 24.0,
+						"overshoot": 8.0,
+						"maxDistance": 32.0,
+						"stuckSpeedRate": 0.2,
+						"wallSound": "resources/sounds/se/boss/se_pounce_land.wav",
+						"wallSoundVolume": 0.8
+					}
+				},
+				{
+					"name": "HitboxWindow",
+					"step": "Run 2",
+					"fields": {
+						"Child": "Dash Hitbox",
+						"Window": "Active"
+					}
+				},
+				{
+					"name": "PlayAnimation",
+					"step": "Run 2",
+					"fields": {
+						"Clip": "Walk",
+						"Loop": true,
+						"Fit To Step": false,
+						"Speed": 3.0,
+						"Override Blend Time": false,
+						"Blend Time": 0.1
+					}
+				},
+				{
+					"name": "PlayAttackSound",
+					"step": "Run 2",
+					"fields": {
+						"sound": "resources/sounds/se/boss/se_pounce_leap.wav",
+						"soundVolume": 1.0
+					}
+				},
+				{
+					"name": "FaceTarget",
+					"step": "Crouch 3",
+					"fields": {
+						"turnSmoothTime": 0.08
+					}
+				},
+				{
+					"name": "PlayAnimation",
+					"step": "Crouch 3",
+					"fields": {
+						"Clip": "Pounce_Windup",
+						"Loop": false,
+						"Fit To Step": true,
+						"Speed": 1.0,
+						"Override Blend Time": false,
+						"Blend Time": 0.1
+					}
+				},
+				{
+					"name": "PlayAttackSound",
+					"step": "Crouch 3",
+					"fields": {
+						"sound": "resources/sounds/se/boss/se_boss_hiss.wav",
+						"soundVolume": 0.7
+					}
+				},
+				{
+					"name": "Dash",
+					"step": "Run 3",
+					"fields": {
+						"speed": 24.0,
+						"overshoot": 8.0,
+						"maxDistance": 32.0,
+						"stuckSpeedRate": 0.2,
+						"wallSound": "resources/sounds/se/boss/se_pounce_land.wav",
+						"wallSoundVolume": 0.8
+					}
+				},
+				{
+					"name": "HitboxWindow",
+					"step": "Run 3",
+					"fields": {
+						"Child": "Dash Hitbox",
+						"Window": "Active"
+					}
+				},
+				{
+					"name": "PlayAnimation",
+					"step": "Run 3",
+					"fields": {
+						"Clip": "Walk",
+						"Loop": true,
+						"Fit To Step": false,
+						"Speed": 3.0,
+						"Override Blend Time": false,
+						"Blend Time": 0.1
+					}
+				},
+				{
+					"name": "PlayAttackSound",
+					"step": "Run 3",
+					"fields": {
+						"sound": "resources/sounds/se/boss/se_pounce_leap.wav",
+						"soundVolume": 1.0
+					}
+				},
+				{
+					"name": "PlayAnimation",
+					"step": "Recovery",
+					"fields": {
+						"Clip": "Pounce_Recovery",
+						"Loop": false,
+						"Fit To Step": true,
+						"Speed": 1.0,
+						"Override Blend Time": false,
+						"Blend Time": 0.1
+					}
+				}
+			],
+			"steps": [
+				{
+					"name": "Crouch 1",
+					"stage": "Windup",
+					"seconds": 0.7,
+					"next": {
+						"jump": "Next",
+						"step": ""
+					},
+					"fail": {
+						"jump": "End",
+						"step": ""
+					}
+				},
+				{
+					"name": "Run 1",
+					"stage": "Active",
+					"seconds": 1.6,
+					"next": {
+						"jump": "Next",
+						"step": ""
+					},
+					"fail": {
+						"jump": "End",
+						"step": ""
+					}
+				},
+				{
+					"name": "Crouch 2",
+					"stage": "Windup",
+					"seconds": 0.4,
+					"next": {
+						"jump": "Next",
+						"step": ""
+					},
+					"fail": {
+						"jump": "End",
+						"step": ""
+					}
+				},
+				{
+					"name": "Run 2",
+					"stage": "Active",
+					"seconds": 1.6,
+					"next": {
+						"jump": "Next",
+						"step": ""
+					},
+					"fail": {
+						"jump": "End",
+						"step": ""
+					}
+				},
+				{
+					"name": "Crouch 3",
+					"stage": "Windup",
+					"seconds": 0.4,
+					"next": {
+						"jump": "Next",
+						"step": ""
+					},
+					"fail": {
+						"jump": "End",
+						"step": ""
+					}
+				},
+				{
+					"name": "Run 3",
+					"stage": "Active",
+					"seconds": 1.6,
+					"next": {
+						"jump": "Next",
+						"step": ""
+					},
+					"fail": {
+						"jump": "End",
+						"step": ""
+					}
+				},
+				{
+					"name": "Recovery",
+					"stage": "Recovery",
+					"seconds": 1.2,
+					"next": {
+						"jump": "Next",
+						"step": ""
+					},
+					"fail": {
+						"jump": "End",
+						"step": ""
+					}
+				}
+			]
+		},
+		{
+			"name": "Star Fan",
+			"weight": 1.5,
+			"minDistance": 5.0,
+			"maxDistance": 0.0,
+			"cooldown": 3.0,
+			"phase0": false,
+			"phase1": true,
+			"parts": [
+				{
+					"name": "FaceTarget",
+					"step": "Windup",
+					"fields": {
+						"turnSmoothTime": 0.1
+					}
+				},
+				{
+					"name": "PlayAnimation",
+					"step": "Windup",
+					"fields": {
+						"Clip": "StaffSummon_Windup",
+						"Loop": false,
+						"Fit To Step": true,
+						"Speed": 1.0,
+						"Override Blend Time": false,
+						"Blend Time": 0.1
+					}
+				},
+				{
+					"name": "PlayAttackSound",
+					"step": "Windup",
+					"fields": {
+						"sound": "resources/sounds/se/boss/se_boss_meow.wav",
+						"soundVolume": 1.0
+					}
+				},
+				{
+					"name": "StarShot",
+					"step": "Cast",
+					"fields": {
+						"volleyCount": 4,
+						"firstVolleyTime": 0.05,
+						"volleyInterval": 0.45,
+						"bulletsPerVolley": 7,
+						"spreadAngle": 100.0,
+						"volleyShift": 0.5,
+						"bulletSpeed": 9.0,
+						"bulletLifeTime": 4.0,
+						"muzzleHeight": 0.6,
+						"muzzleForward": 2.5,
+						"turnSmoothTime": 0.2,
+						"bulletPrefab": "resources/prefabs/StarBullet.prefab",
+						"shotSound": "resources/sounds/se/player/se_shot.wav",
+						"shotSoundVolume": 0.7
+					}
+				},
+				{
+					"name": "PlayAnimation",
+					"step": "Cast",
+					"fields": {
+						"Clip": "StaffSummon_Active",
+						"Loop": false,
+						"Fit To Step": true,
+						"Speed": 1.0,
+						"Override Blend Time": false,
+						"Blend Time": 0.1
+					}
+				},
+				{
+					"name": "PlayAnimation",
+					"step": "Recovery",
+					"fields": {
+						"Clip": "StaffSummon_Recovery",
+						"Loop": false,
+						"Fit To Step": true,
+						"Speed": 1.0,
+						"Override Blend Time": false,
+						"Blend Time": 0.1
+					}
+				}
+			],
+			"steps": [
+				{
+					"name": "Windup",
+					"stage": "Windup",
+					"seconds": 0.7,
+					"next": {
+						"jump": "Next",
+						"step": ""
+					},
+					"fail": {
+						"jump": "End",
+						"step": ""
+					}
+				},
+				{
+					"name": "Cast",
+					"stage": "Active",
+					"seconds": 1.6,
+					"next": {
+						"jump": "Next",
+						"step": ""
+					},
+					"fail": {
+						"jump": "End",
+						"step": ""
+					}
+				},
+				{
+					"name": "Recovery",
+					"stage": "Recovery",
+					"seconds": 0.8,
+					"next": {
+						"jump": "Next",
+						"step": ""
+					},
+					"fail": {
+						"jump": "End",
+						"step": ""
+					}
+				}
+			]
+		},
+		{
+			"name": "Star Ring",
+			"weight": 1.0,
+			"minDistance": 0.0,
+			"maxDistance": 0.0,
+			"cooldown": 5.0,
+			"phase0": false,
+			"phase1": true,
+			"parts": [
+				{
+					"name": "FaceTarget",
+					"step": "Windup",
+					"fields": {
+						"turnSmoothTime": 0.1
+					}
+				},
+				{
+					"name": "PlayAnimation",
+					"step": "Windup",
+					"fields": {
+						"Clip": "StaffSummon_Windup",
+						"Loop": false,
+						"Fit To Step": true,
+						"Speed": 1.0,
+						"Override Blend Time": false,
+						"Blend Time": 0.1
+					}
+				},
+				{
+					"name": "PlayAttackSound",
+					"step": "Windup",
+					"fields": {
+						"sound": "resources/sounds/se/boss/se_boss_meow.wav",
+						"soundVolume": 1.0
+					}
+				},
+				{
+					"name": "StarShot",
+					"step": "Cast",
+					"fields": {
+						"volleyCount": 2,
+						"firstVolleyTime": 0.05,
+						"volleyInterval": 0.5,
+						"bulletsPerVolley": 16,
+						"spreadAngle": 360.0,
+						"volleyShift": 0.5,
+						"bulletSpeed": 7.0,
+						"bulletLifeTime": 4.0,
+						"muzzleHeight": 0.6,
+						"muzzleForward": 2.5,
+						"turnSmoothTime": 0.2,
+						"bulletPrefab": "resources/prefabs/StarBullet.prefab",
+						"shotSound": "resources/sounds/se/player/se_shot.wav",
+						"shotSoundVolume": 0.7
+					}
+				},
+				{
+					"name": "PlayAnimation",
+					"step": "Cast",
+					"fields": {
+						"Clip": "StaffSummon_Active",
+						"Loop": false,
+						"Fit To Step": true,
+						"Speed": 1.0,
+						"Override Blend Time": false,
+						"Blend Time": 0.1
+					}
+				},
+				{
+					"name": "PlayAnimation",
+					"step": "Recovery",
+					"fields": {
+						"Clip": "StaffSummon_Recovery",
+						"Loop": false,
+						"Fit To Step": true,
+						"Speed": 1.0,
+						"Override Blend Time": false,
+						"Blend Time": 0.1
+					}
+				}
+			],
+			"steps": [
+				{
+					"name": "Windup",
+					"stage": "Windup",
+					"seconds": 0.7,
+					"next": {
+						"jump": "Next",
+						"step": ""
+					},
+					"fail": {
+						"jump": "End",
+						"step": ""
+					}
+				},
+				{
+					"name": "Cast",
+					"stage": "Active",
+					"seconds": 0.8,
+					"next": {
+						"jump": "Next",
+						"step": ""
+					},
+					"fail": {
+						"jump": "End",
+						"step": ""
+					}
+				},
+				{
+					"name": "Recovery",
+					"stage": "Recovery",
+					"seconds": 0.8,
 					"next": {
 						"jump": "Next",
 						"step": ""
