@@ -762,6 +762,8 @@
 					"Enabled": true,
 					"player": 18404052429168653556,
 					"boss": 11760217611290104191,
+					"hud": 7341952084416201001,
+					"hudFadeSeconds": 0.5,
 					"introTimeline": "resources/timelines/BossIntro.timeline",
 					"slowTimeScale": 0.3,
 					"slowSeconds": 1.0,
@@ -775,6 +777,24 @@
 					"pauseScreen": "Pause"
 				}
 			}
+		},
+		{
+			"id": 7341952084416201001,
+			"name": "HUD",
+			"parent": 0,
+			"active": true,
+			"prefab": "resources/prefabs/HUD.prefab",
+			"components": {
+				"Transform": {
+					"translation": [0.0, 0.0, 0.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
+				}
+			},
+			"overrides": [
+				{"id": 7341952084416201002, "components": {"HealthBar": {"target": 11760217611290104191}}},
+				{"id": 7341952084416201006, "components": {"HealthBar": {"target": 18404052429168653556}}}
+			]
 		}
 	]
 }

@@ -757,7 +757,7 @@
 			"active": true,
 			"components": {
 				"Transform": {
-					"translation": [0.0, 300.0, 0.0],
+					"translation": [0.0, 255.0, 0.0],
 					"rotation": [0.0, 0.0, 0.0],
 					"scale": [1.0, 1.0, 1.0]
 				},
@@ -781,7 +781,7 @@
 			"active": true,
 			"components": {
 				"Transform": {
-					"translation": [0.0, 255.0, 0.0],
+					"translation": [0.0, 210.0, 0.0],
 					"rotation": [0.0, 0.0, 0.0],
 					"scale": [1.0, 1.0, 1.0]
 				},
@@ -797,6 +797,24 @@
 					"outlineColor": [0.0, 0.0, 0.0, 1.0]
 				}
 			}
+		},
+		{
+			"id": 7341952084416209101,
+			"name": "HUD",
+			"parent": 0,
+			"active": true,
+			"prefab": "resources/prefabs/HUD.prefab",
+			"components": {
+				"Transform": {
+					"translation": [0.0, 0.0, 0.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
+				}
+			},
+			"overrides": [
+				{"id": 7341952084416209102, "components": {"HealthBar": {"target": 11760217611290104191}}},
+				{"id": 7341952084416209098, "components": {"HealthBar": {"target": 18404052429168653556}}}
+			]
 		}
 	]
 }

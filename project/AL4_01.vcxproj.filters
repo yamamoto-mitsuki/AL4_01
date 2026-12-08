@@ -39,6 +39,7 @@
     <ClCompile Include="Source\Scripts\Settings\PlayerSettings.cpp" />
     <ClCompile Include="Source\Scripts\UI\MenuBase.cpp" />
     <ClCompile Include="Source\Scripts\UI\JustCounterView.cpp" />
+    <ClCompile Include="Source\Scripts\UI\HealthBar.cpp" />
     <ClCompile Include="Source\Scripts\UI\TitleMenu.cpp" />
     <ClCompile Include="Source\Scripts\UI\InGameMenu.cpp" />
     <ClCompile Include="Source\Scripts\UI\PauseInput.cpp" />
@@ -68,6 +69,7 @@
     <ClInclude Include="Source\Scripts\Settings\PlayerSettings.h" />
     <ClInclude Include="Source\Scripts\UI\MenuBase.h" />
     <ClInclude Include="Source\Scripts\UI\JustCounterView.h" />
+    <ClInclude Include="Source\Scripts\UI\HealthBar.h" />
     <ClInclude Include="Source\Scripts\UI\TitleMenu.h" />
     <ClInclude Include="Source\Scripts\UI\InGameMenu.h" />
     <ClInclude Include="Source\Scripts\UI\PauseInput.h" />

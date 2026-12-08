@@ -1,8 +1,10 @@
 #include "BattleDirector.h"
 
+#include <algorithm>
 #include <format>
 
 #include <HTTEngine/Components/Combat/HealthComponent.h>
+#include <HTTEngine/Components/UI/AlphaGroupComponent.h>
 #include <HTTEngine/Diagnostics/LogManager.h>
 #include <HTTEngine/Systems/Animation/TimelineSystem.h>
 #include <HTTEngine/Systems/Gameplay/AttackTableSystem.h>
@@ -33,6 +35,12 @@ void BattleDirector::Start() {
 		controller->SetControlEnabled(false);
 	}
 	AttackTableSystem::SetEnabled(boss_.handle, false);
+
+	// --- 体力のバーは、戦いが始まってから出す ---
+	SetHudAlpha(0.0f);
+	if (hud_ && hud_.GetComponent<AlphaGroupComponent>() == nullptr) {
+		LogManager::Warning("BattleDirector：Hud に Alpha Group がありません（登場の演出の間も出たままになります）");
+	}
 
 	// --- 流す（選んでいない・読めないなら、すぐ戦う）---
 	// Script の層で流す：Timeline Component を置かずに、この Script が「いつ流すか」を決める
@@ -72,11 +80,13 @@ void BattleDirector::Update() {
 		UpdateIntro();
 		break;
 	case BattlePhase::Fighting:
+		FadeInHud(Time::GetRealDeltaTime()); // スロー・ヒットストップでも同じ秒で出す
 		if (const BattleResult result = JudgeResult(); result != BattleResult::None) {
 			Finish(result);
 		}
 		break;
 	case BattlePhase::Finishing:
+		FadeInHud(Time::GetRealDeltaTime()); // 出しきる前に決まったときも、出しきる
 		UpdateFinishing(Time::GetRealDeltaTime()); // スローの速さで秒が変わらないように、止めない時間で数える（ポーズ中は Update が呼ばれないので進まない）
 		break;
 	case BattlePhase::Result:
@@ -137,7 +147,8 @@ void BattleDirector::UpdateFinishing(float seconds) {
 	if (finishElapsed_ < delay) {
 		return;
 	}
-	EndSlow(); // Delay を Slow Seconds より短くしたとき
+	EndSlow();         // Delay を Slow Seconds より短くしたとき
+	SetHudAlpha(0.0f); // 結果の画面の後ろに、体力のバーを残さない
 	if (!UIScreen::Open(GetResultScreen())) {
 		LogManager::Warning(std::format("BattleDirector：結果の画面を出せません: {}", GetResultScreen()));
 	}
@@ -153,6 +164,24 @@ void BattleDirector::EndSlow() {
 	isSlowing_ = false;
 }
 
+// ===== HUD を出していく（Hud Fade Seconds かけて 0 → 1）=====
+void BattleDirector::FadeInHud(float seconds) {
+	AlphaGroupComponent* group = hud_.GetComponent<AlphaGroupComponent>();
+	// --- 早期リターン ---
+	if (group == nullptr) {
+		return;
+	}
+	const float step = (hudFadeSeconds_ > 0.0f) ? seconds / hudFadeSeconds_ : 1.0f;
+	group->alpha = (std::min)(1.0f, group->alpha + step);
+}
+
+// ===== HUD の透明度を書く =====
+void BattleDirector::SetHudAlpha(float alpha) {
+	if (AlphaGroupComponent* group = hud_.GetComponent<AlphaGroupComponent>()) {
+		group->alpha = alpha;
+	}
+}
+
 // ===== 結果ごとの画面の名前 =====
 const std::string& BattleDirector::GetResultScreen() const { return (result_ == BattleResult::Clear) ? clearScreen_ : gameOverScreen_; }
 
@@ -163,6 +192,8 @@ const std::string& BattleDirector::GetResultScreen() const { return (result_ == 
 void BattleDirector::Fields(ComponentUI& ui) {
 	ui.Field("Player###player", player_, Tip("プレイヤー（Health を見る。倒れたらゲームオーバー）"));
 	ui.Field("Boss###boss", boss_, Tip("ボス（Health を見る。倒れたらクリア）。攻撃表は登場の演出の後に動かす"));
+	ui.Field("Hud###hud", hud_, Tip("体力のバーなどの HUD をまとめた親（Alpha Group を付ける）。登場の演出の間は消し、戦いが始まったら Hud Fade Seconds で出す。結果の画面を出す時に消す"));
+	ui.Field("Hud Fade Seconds###hudFadeSeconds", hudFadeSeconds_, AtLeast(0.0f).Tip("HUD を出しきるまでの秒（止めない時間。0 ですぐ）"));
 	ui.Separator("Intro");
 	ui.AssetField("Intro Timeline###introTimeline", introTimeline_, AssetType::Timeline, Tip("登場の演出（.timeline）。この Entity の上で流し、終わったら戦いを始める。トラックの対象は / で始まるシーンの一番上からのパス（/Boss など）。選ばなければ、すぐ戦う"));
 	ui.Separator("Finish");

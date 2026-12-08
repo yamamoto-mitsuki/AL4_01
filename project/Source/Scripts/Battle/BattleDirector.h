@@ -49,11 +49,15 @@ private:
 	void Finish(BattleResult result);           // 勝ち負けが決まった
 	void UpdateFinishing(float seconds);        // スロー → 待つ → 画面を出す
 	void EndSlow();                             // スローを戻す（スローの間だけ）
+	void FadeInHud(float seconds);              // 体力のバーなどの HUD を出していく
+	void SetHudAlpha(float alpha);              // HUD の透明度（Alpha Group）を書く
 	const std::string& GetResultScreen() const; // 結果ごとの画面の名前
 
 	// ===== Inspector で変える値 =====
 	GameObject player_;                       // プレイヤー（Health を見る。倒れたらゲームオーバー）
 	GameObject boss_;                         // ボス（Health を見る。倒れたらクリア。攻撃表は戦いを始めるときに動かす）
+	GameObject hud_;                          // 体力のバーなどの HUD をまとめた親（Alpha Group を付ける。登場の演出の間は消し、戦いが始まったら出す）
+	float hudFadeSeconds_ = 0.5f;             // HUD を出しきるまでの秒（止めない時間）
 	uint32_t introTimeline_ = 0;              // 登場の演出の .timeline（自分の上で流す。トラックの対象はシーンの一番上からのパス。選ばなければ、すぐ戦う）
 	float slowTimeScale_ = 0.3f;              // 決まった瞬間のスローの速さ（1 で普通）
 	float slowSeconds_ = 1.0f;                // スローにしておく秒（止めない時間）
