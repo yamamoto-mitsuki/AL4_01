@@ -665,6 +665,7 @@
 				"Text": {
 					"enabled": false,
 					"text": "JUST DODGE!",
+					"font": "resources/fonts/DelaGothicOne-Regular.ttf",
 					"fontSize": 48.0,
 					"color": [1.0, 0.85, 0.2, 1.0],
 					"anchor": "Center",
@@ -689,6 +690,7 @@
 				"Text": {
 					"enabled": false,
 					"text": "PUSH!",
+					"font": "resources/fonts/DelaGothicOne-Regular.ttf",
 					"fontSize": 40.0,
 					"color": [1.0, 1.0, 1.0, 1.0],
 					"anchor": "Center",
@@ -713,6 +715,7 @@
 				"Text": {
 					"enabled": false,
 					"text": "JUST!!",
+					"font": "resources/fonts/DelaGothicOne-Regular.ttf",
 					"fontSize": 64.0,
 					"color": [1.0, 0.85, 0.2, 1.0],
 					"anchor": "Center",
