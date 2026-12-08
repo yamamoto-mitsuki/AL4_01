@@ -6,6 +6,7 @@
 #include <HTTEngine/Diagnostics/LogManager.h>
 
 #include "PlayerAim.h"
+#include "PlayerCombo.h"
 #include "PlayerController.h"
 #include "Source/Scripts/Audio/GameSound.h"
 #include "Source/Scripts/Combat/HomingArc.h"
@@ -88,7 +89,9 @@ void PlayerShooter::Fire(uint32_t prefab, GameObject target, float damageScale) 
 	// --- 弾に共通の部分 ---
 	Projectile projectile;
 	projectile.instigator = EntityManager::RefOf(gameObject.handle);
-	projectile.damageScale = damageScale;
+	// 倍率 ＝ 呼んだ側の倍率（ジャスト反撃など） × コンボの倍率（PlayerCombo が無ければ 1）
+	const PlayerCombo* combo = GetComponent<PlayerCombo>();
+	projectile.damageScale = damageScale * ((combo != nullptr) ? combo->GetDamageScale() : 1.0f);
 	projectile.lifeTime = bulletLifeTime_;
 	if (const PlayerAim* aim = GetComponent<PlayerAim>()) {
 		projectile.limitHitHeight = true;

@@ -848,7 +848,8 @@
 			},
 			"overrides": [
 				{"id": 7341952084416201002, "components": {"HealthBar": {"target": 11760217611290104191}}},
-				{"id": 7341952084416201006, "components": {"HealthBar": {"target": 18404052429168653556}}}
+				{"id": 7341952084416201006, "components": {"HealthBar": {"target": 18404052429168653556}}},
+				{"id": 7341952084416201010, "components": {"ComboView": {"player": 18404052429168653556}}}
 			]
 		},
 		{

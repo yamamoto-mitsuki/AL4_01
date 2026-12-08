@@ -37,12 +37,14 @@
     <ClCompile Include="Source\Scripts\Combat\StraightMove.cpp" />
     <ClCompile Include="Source\Scripts\Combat\HomingArc.cpp" />
     <ClCompile Include="Source\Scripts\Player\PlayerShooter.cpp" />
+    <ClCompile Include="Source\Scripts\Player\PlayerCombo.cpp" />
     <ClCompile Include="Source\Scripts\Player\PlayerAim.cpp" />
     <ClCompile Include="Source\Scripts\Player\AimReticle.cpp" />
     <ClCompile Include="Source\Scripts\Combat\Effect\ImpactEffect.cpp" />
     <ClCompile Include="Source\Scripts\Settings\PlayerSettings.cpp" />
     <ClCompile Include="Source\Scripts\UI\MenuBase.cpp" />
     <ClCompile Include="Source\Scripts\UI\JustCounterView.cpp" />
+    <ClCompile Include="Source\Scripts\UI\ComboView.cpp" />
     <ClCompile Include="Source\Scripts\UI\HealthBar.cpp" />
     <ClCompile Include="Source\Scripts\UI\TitleMenu.cpp" />
     <ClCompile Include="Source\Scripts\UI\InGameMenu.cpp" />
@@ -71,6 +73,7 @@
     <ClInclude Include="Source\Scripts\Combat\StraightMove.h" />
     <ClInclude Include="Source\Scripts\Combat\HomingArc.h" />
     <ClInclude Include="Source\Scripts\Player\PlayerShooter.h" />
+    <ClInclude Include="Source\Scripts\Player\PlayerCombo.h" />
     <ClInclude Include="Source\Scripts\Player\PlayerAim.h" />
     <ClInclude Include="Source\Scripts\Player\AimReticle.h" />
     <ClInclude Include="Source\Scripts\Combat\Effect\ImpactEffect.h" />
@@ -78,6 +81,7 @@
     <ClInclude Include="Source\Scripts\Settings\PlayerSettings.h" />
     <ClInclude Include="Source\Scripts\UI\MenuBase.h" />
     <ClInclude Include="Source\Scripts\UI\JustCounterView.h" />
+    <ClInclude Include="Source\Scripts\UI\ComboView.h" />
     <ClInclude Include="Source\Scripts\UI\HealthBar.h" />
     <ClInclude Include="Source\Scripts\UI\TitleMenu.h" />
     <ClInclude Include="Source\Scripts\UI\InGameMenu.h" />
