@@ -5,6 +5,7 @@
 #include <HTTEngine/UI/UIScreen.h>
 
 #include "Source/Scripts/Settings/InputActionNames.h"
+#include "Source/Scripts/Settings/MenuSounds.h"
 
 SCRIPT(PauseInput, "UI");
 
@@ -20,7 +21,9 @@ void PauseInput::Update() {
 	if (!GameInput::IsTriggered(InputActionNames::kPause)) {
 		return;
 	}
-	UIScreen::Open(pauseScreen_); // もう出ている・消している途中なら、何もしない（false が返るだけ）
+	if (UIScreen::Open(pauseScreen_)) { // もう出ている・消している途中なら、何もしない（false が返るだけ）
+		MenuSounds::Play(MenuSound::Open);
+	}
 }
 
 

@@ -1,5 +1,6 @@
 #include <HTTEngine/Engine.h>
 
+#include "Source/Scripts/Settings/MenuSounds.h"
 #include "Source/Scripts/Settings/PlayerSettings.h"
 
 int WINAPI WinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ LPSTR, _In_ int) {
@@ -12,6 +13,7 @@ int WINAPI WinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ LPSTR, _In_ int) {
 #endif
 	Engine::Initialize(config, "Title");
 	PlayerSettings::Initialize(); // 遊ぶ人の設定を Settings のウィンドウに登録する
+	MenuSounds::Initialize();     // メニューの音を Settings のウィンドウに登録する
 
 	while (Engine::ProcessMessage()) {
 		Engine::BeginFrame();

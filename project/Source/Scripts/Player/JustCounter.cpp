@@ -47,6 +47,7 @@ bool JustCounter::Begin(const JustCandidate& just) {
 	lastJudge_.reset(); // 前の判定の文字を消す
 	UpdateCounterPoint();
 	SetCameraActive(true); // 上がる間に、反撃用のカメラへ補間する
+	GameSound::Play(justSound_);
 	LogManager::Log(std::format("ジャスト回避：{} の攻撃をよけた → 反撃", GameObject{target_}.GetName()));
 	return true;
 }
@@ -131,8 +132,14 @@ void JustCounter::Finish(CounterJudge judge) {
 	timeSinceResult_ = 0.0f;
 	++judgeCounts_[static_cast<size_t>(judge)];
 
+	// --- 判定の音 ---
+	GameSound::Play(judgeSounds_[static_cast<size_t>(judge)]);
+
 	// --- 判定ごとの数・倍率で撃つ ---
 	const CounterReward& reward = rewards_[static_cast<size_t>(judge)];
+	if (reward.bulletCount > 0) {
+		GameSound::Play(counterShotSound_);
+	}
 	if (PlayerShooter* shooter = GetComponent<PlayerShooter>()) {
 		for (int i = 0; i < reward.bulletCount; ++i) {
 			shooter->Fire(counterBulletPrefab_, counterPoint_, reward.damageScale);
@@ -243,4 +250,12 @@ void JustCounter::Fields(ComponentUI& ui) {
 	ui.Field("Good Damage Scale###goodDamageScale", rewards_[2].damageScale, AtLeast(0.0f).Tip("Good の弾のダメージの倍率"));
 	ui.Field("Miss Bullets###missBullets", rewards_[3].bulletCount, AtLeast(0.0f).Tip("Miss で撃つ弾の数"));
 	ui.Field("Miss Damage Scale###missDamageScale", rewards_[3].damageScale, AtLeast(0.0f).Tip("Miss の弾のダメージの倍率"));
+	// --- 音 ---
+	ui.Separator("Sounds");
+	GameSound::CueField(ui, "Just Sound", "justSound", justSound_, "ジャスト回避できた時（反撃が始まった時）の音");
+	GameSound::CueField(ui, "Just Judge Sound", "justJudgeSound", judgeSounds_[0], "判定が Just の時の音");
+	GameSound::CueField(ui, "Great Judge Sound", "greatJudgeSound", judgeSounds_[1], "判定が Great の時の音");
+	GameSound::CueField(ui, "Good Judge Sound", "goodJudgeSound", judgeSounds_[2], "判定が Good の時の音");
+	GameSound::CueField(ui, "Miss Judge Sound", "missJudgeSound", judgeSounds_[3], "判定が Miss の時の音");
+	GameSound::CueField(ui, "Counter Shot Sound", "counterShotSound", counterShotSound_, "反撃の弾を撃った時の音（弾が 0 発なら鳴らさない）");
 }

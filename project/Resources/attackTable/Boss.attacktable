@@ -95,6 +95,30 @@
 						"Override Blend Time": false,
 						"Blend Time": 0.1
 					}
+				},
+				{
+					"name": "PlayAttackSound",
+					"step": "Crouch",
+					"fields": {
+						"sound": "resources/sounds/se/boss/se_boss_hiss.wav",
+						"soundVolume": 1.0
+					}
+				},
+				{
+					"name": "PlayAttackSound",
+					"step": "Leap",
+					"fields": {
+						"sound": "resources/sounds/se/boss/se_pounce_leap.wav",
+						"soundVolume": 1.0
+					}
+				},
+				{
+					"name": "PlayAttackSound",
+					"step": "Land",
+					"fields": {
+						"sound": "resources/sounds/se/boss/se_pounce_land.wav",
+						"soundVolume": 1.0
+					}
 				}
 			],
 			"steps": [
@@ -210,6 +234,22 @@
 						"Speed": 1.0,
 						"Override Blend Time": false,
 						"Blend Time": 0.1
+					}
+				},
+				{
+					"name": "PlayAttackSound",
+					"step": "Windup",
+					"fields": {
+						"sound": "resources/sounds/se/boss/se_boss_hiss.wav",
+						"soundVolume": 1.0
+					}
+				},
+				{
+					"name": "PlayAttackSound",
+					"step": "Active",
+					"fields": {
+						"sound": "resources/sounds/se/boss/se_tail_sweep.wav",
+						"soundVolume": 1.0
 					}
 				}
 			],

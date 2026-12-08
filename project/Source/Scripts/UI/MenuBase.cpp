@@ -12,6 +12,7 @@
 #include <HTTEngine/Systems/UI/UIStateSystem.h>
 
 #include "Source/Scripts/Settings/InputActionNames.h"
+#include "Source/Scripts/Settings/MenuSounds.h"
 
 
 //=============================================================================
@@ -32,6 +33,7 @@ void MenuBase::Start() {
 	isReady_ = false; // 最初の Update では入力を受けない
 	isDecided_ = false;
 	lastHovered_ = -1;
+	lastMousePosition_ = InputManager::GetMousePositionInWindow(); // 始めは「動いていない」にする
 	OnStart();
 }
 
@@ -88,8 +90,15 @@ bool MenuBase::HandleMouse(const std::vector<Handle<Entity>>& items) {
 		}
 	}
 	// --- 乗った項目を選ぶ（乗る項目が変わったときだけ。止まったマウスが、キーで選んだ所を取り戻さないように）---
-	if (hovered >= 0 && hovered != lastHovered_) {
+	// 音はマウスを動かしたときだけ（項目が出てくる動きで、止まったマウスの下の項目が変わったときは鳴らさない）
+	const Vector2 mouse = InputManager::GetMousePositionInWindow();
+	const bool isMouseMoved = (mouse.x != lastMousePosition_.x) || (mouse.y != lastMousePosition_.y);
+	lastMousePosition_ = mouse;
+	if (hovered >= 0 && hovered != lastHovered_ && hovered != selected_) {
 		selected_ = hovered;
+		if (isMouseMoved) {
+			MenuSounds::Play(MenuSound::Move);
+		}
 	}
 	lastHovered_ = hovered;
 	return false;
@@ -99,17 +108,22 @@ bool MenuBase::HandleMouse(const std::vector<Handle<Entity>>& items) {
 void MenuBase::HandleKeys(const std::vector<Handle<Entity>>& items) {
 	const int count = static_cast<int>(std::ssize(items));
 	// --- 選ぶ：端から反対の端へ回る（% は負の数だと負になるので、count を足してから割る）---
+	const int previous = selected_;
 	if (GameInput::IsTriggered(InputActionNames::kUIUp)) {
 		selected_ = (selected_ - 1 + count) % count;
 	}
 	if (GameInput::IsTriggered(InputActionNames::kUIDown)) {
 		selected_ = (selected_ + 1) % count;
 	}
+	if (selected_ != previous) {
+		MenuSounds::Play(MenuSound::Move); // 項目が1つで動かなかったときは鳴らさない
+	}
 	// --- 決める・戻る ---
 	if (GameInput::IsTriggered(InputActionNames::kUISubmit)) {
 		TryDecide(items, selected_);
 	} else if (IsCancelTriggered() && OnCancel()) {
 		isDecided_ = true; // 閉じた（もう入力を受けない）
+		MenuSounds::Play(MenuSound::Back);
 	}
 }
 
@@ -125,6 +139,7 @@ void MenuBase::TryDecide(const std::vector<Handle<Entity>>& items, int index) {
 	const Entity* item = EntityManager::Get(items[index]);
 	if (item != nullptr && Decide(item->name)) {
 		isDecided_ = true;
+		MenuSounds::Play(MenuSound::Decide); // 決められなかった（シーンが無いなど）ときは鳴らさない
 	}
 }
 

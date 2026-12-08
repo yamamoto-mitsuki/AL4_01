@@ -42,6 +42,10 @@
     <ClCompile Include="Source\Scripts\Battle\BattleDirector.cpp" />
     <ClCompile Include="Source\Scripts\Combat\NonLethal.cpp" />
     <ClCompile Include="Source\Scripts\Tutorial\TutorialDirector.cpp" />
+    <ClCompile Include="Source\Scripts\Audio\GameSound.cpp" />
+    <ClCompile Include="Source\Scripts\Audio\BgmPlayer.cpp" />
+    <ClCompile Include="Source\Scripts\Settings\MenuSounds.cpp" />
+    <ClCompile Include="Source\Scripts\Enemy\AttackParts\PlayAttackSound.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Source\Scripts\Combat\AimTarget.h" />
@@ -68,6 +72,9 @@
     <ClInclude Include="Source\Scripts\Battle\BattleDirector.h" />
     <ClInclude Include="Source\Scripts\Combat\NonLethal.h" />
     <ClInclude Include="Source\Scripts\Tutorial\TutorialDirector.h" />
+    <ClInclude Include="Source\Scripts\Audio\GameSound.h" />
+    <ClInclude Include="Source\Scripts\Audio\BgmPlayer.h" />
+    <ClInclude Include="Source\Scripts\Settings\MenuSounds.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include=".gitignore" />

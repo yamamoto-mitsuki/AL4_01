@@ -176,6 +176,10 @@
 					"healthRatio": 1.0
 				},
 				"BossCat": {
+					"staggerSound": "resources/sounds/se/boss/se_boss_hurt.wav",
+					"staggerSoundVolume": 1.0,
+					"defeatSound": "resources/sounds/se/boss/se_boss_down.wav",
+					"defeatSoundVolume": 1.0,
 					"Enabled": true,
 					"staggerDamageType": 1,
 					"staggerSeconds": 1.5,
@@ -759,6 +763,13 @@
 					"scale": [1.0, 1.0, 1.0]
 				},
 				"BattleDirector": {
+					"bgm": 4410000000000000001,
+					"bgmFadeInSeconds": 1.5,
+					"bgmFadeOutSeconds": 1.0,
+					"clearJingle": "resources/sounds/jingle/jingle_clear.wav",
+					"clearJingleVolume": 0.9,
+					"gameOverJingle": "resources/sounds/jingle/jingle_gameover.wav",
+					"gameOverJingleVolume": 0.9,
 					"Enabled": true,
 					"player": 18404052429168653556,
 					"boss": 11760217611290104191,
@@ -795,6 +806,26 @@
 				{"id": 7341952084416201002, "components": {"HealthBar": {"target": 11760217611290104191}}},
 				{"id": 7341952084416201006, "components": {"HealthBar": {"target": 18404052429168653556}}}
 			]
+		},
+		{
+			"id": 4410000000000000001,
+			"name": "BGM",
+			"parent": 0,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [0.0, 0.0, 0.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
+				},
+				"BgmPlayer": {
+					"Enabled": true,
+					"music": "resources/sounds/bgm/bgm_battle_loop.wav",
+					"musicVolume": 0.8,
+					"playOnStart": false,
+					"startFadeSeconds": 1.0
+				}
+			}
 		}
 	]
 }

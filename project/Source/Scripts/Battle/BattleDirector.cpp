@@ -11,6 +11,7 @@
 #include <HTTEngine/Time/EngineTime.h>
 #include <HTTEngine/UI/UIScreen.h>
 
+#include "Source/Scripts/Audio/BgmPlayer.h"
 #include "Source/Scripts/Player/PlayerController.h"
 #include "Source/Scripts/UI/PauseInput.h"
 
@@ -67,6 +68,11 @@ void BattleDirector::StartFighting() {
 		controller->SetControlEnabled(true);
 	}
 	AttackTableSystem::SetEnabled(boss_.handle, true);
+
+	// --- BGM（登場の演出の間は鳴らさない）---
+	if (BgmPlayer* bgm = bgm_.GetComponent<BgmPlayer>()) {
+		bgm->Play(bgmFadeInSeconds_);
+	}
 }
 
 
@@ -132,6 +138,11 @@ void BattleDirector::Finish(BattleResult result) {
 	savedTimeScale_ = Time::GetGameTimeScale();
 	Time::SetGameTimeScale(slowTimeScale_);
 	isSlowing_ = true;
+
+	// --- BGM を消していく（結果の画面でジングルを鳴らす）---
+	if (BgmPlayer* bgm = bgm_.GetComponent<BgmPlayer>()) {
+		bgm->FadeOut(bgmFadeOutSeconds_);
+	}
 	LogManager::Log(std::format("BattleDirector：{}", result == BattleResult::Clear ? "クリア" : "ゲームオーバー"));
 }
 
@@ -149,6 +160,7 @@ void BattleDirector::UpdateFinishing(float seconds) {
 	}
 	EndSlow();         // Delay を Slow Seconds より短くしたとき
 	SetHudAlpha(0.0f); // 結果の画面の後ろに、体力のバーを残さない
+	GameSound::Play((result_ == BattleResult::Clear) ? clearJingle_ : gameOverJingle_, AudioBus::BGM);
 	if (!UIScreen::Open(GetResultScreen())) {
 		LogManager::Warning(std::format("BattleDirector：結果の画面を出せません: {}", GetResultScreen()));
 	}
@@ -204,4 +216,10 @@ void BattleDirector::Fields(ComponentUI& ui) {
 	ui.Separator("Screens");
 	ui.Field("Clear Screen###clearScreen", clearScreen_, Tip("クリアの画面の名前（resources/ui/〇〇.uiscreen の 〇〇）"));
 	ui.Field("Game Over Screen###gameOverScreen", gameOverScreen_, Tip("ゲームオーバーの画面の名前"));
+	ui.Separator("Sounds");
+	ui.Field("Bgm###bgm", bgm_, Tip("ボス戦の BGM（BgmPlayer を付けた Entity。Play On Start を外しておく）。登場の演出の間は鳴らさず、戦いの始めに上げる"));
+	ui.Field("Bgm Fade In Seconds###bgmFadeInSeconds", bgmFadeInSeconds_, AtLeast(0.0f).Tip("戦いの始めに BGM を上げきるまでの秒"));
+	ui.Field("Bgm Fade Out Seconds###bgmFadeOutSeconds", bgmFadeOutSeconds_, AtLeast(0.0f).Tip("勝ち負けが決まってから BGM を消しきるまでの秒"));
+	GameSound::CueField(ui, "Clear Jingle", "clearJingle", clearJingle_, "クリアの画面を出す時に鳴らす曲（BGM の音量が掛かる）");
+	GameSound::CueField(ui, "Game Over Jingle", "gameOverJingle", gameOverJingle_, "ゲームオーバーの画面を出す時に鳴らす曲（BGM の音量が掛かる）");
 }

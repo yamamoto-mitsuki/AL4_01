@@ -4,6 +4,8 @@
 
 #include <HTTEngine/ECS/Script.h>
 
+#include "Source/Scripts/Audio/GameSound.h"
+
 //=============================================================================
 // プレイヤーの射撃
 //=============================================================================
@@ -41,6 +43,7 @@ private:
 	float minBulge_ = 3.0f;                     // 膨らみの下限
 	float maxBulge_ = 10.0f;                    // 膨らみの上限
 	float bulletLifeTime_ = 3.0f;               // 寿命
+	SoundCue fireSound_;                        // 普通の弾を撃った時の音
 
 	// ===== 実行中だけの値 =====
 	float fireTimer_ = 0.0f; // 次に撃てるまでの残り時間

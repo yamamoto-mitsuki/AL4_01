@@ -7,6 +7,7 @@
 
 #include "PlayerAim.h"
 #include "PlayerController.h"
+#include "Source/Scripts/Audio/GameSound.h"
 #include "Source/Scripts/Combat/HomingArc.h"
 #include "Source/Scripts/Combat/Projectile.h"
 #include "Source/Scripts/Settings/InputActionNames.h"
@@ -58,7 +59,8 @@ void PlayerShooter::Update() {
 		return; // PlayerAim を付け忘れている
 	}
 	Fire(bulletPrefab_, aim->GetAimPointObject());
-	fireTimer_ = fireInterval_; // 押した瞬間に1発、その後は間隔ごと
+	GameSound::Play(fireSound_); // 普通の弾だけ（ジャスト反撃の弾は JustCounter が鳴らす）
+	fireTimer_ = fireInterval_;  // 押した瞬間に1発、その後は間隔ごと
 }
 
 
@@ -163,4 +165,5 @@ void PlayerShooter::Fields(ComponentUI& ui) {
 	ui.Field("Min Bulge###minBulge", minBulge_, AtLeast(0.0f).Tip("膨らみの下限"));
 	ui.Field("Max Bulge###maxBulge", maxBulge_, AtLeast(0.0f).Tip("膨らみの上限"));
 	ui.Field("Bullet Life Time###bulletLifeTime", bulletLifeTime_, AtLeast(0.0f).Tip("弾の寿命"));
+	GameSound::CueField(ui, "Fire Sound", "fireSound", fireSound_, "普通の弾を撃った時の音（ジャスト反撃の弾は JustCounter の音）");
 }

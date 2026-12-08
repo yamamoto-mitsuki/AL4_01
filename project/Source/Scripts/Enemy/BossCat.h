@@ -3,6 +3,8 @@
 #include <HTTEngine/Core/EnumTips.h>
 #include <HTTEngine/ECS/Script.h>
 
+#include "Source/Scripts/Audio/GameSound.h"
+
 //=============================================================================
 // ボスの猫の体。顔の表情と怯み、フェーズの移行、撃破のアニメーション
 //=============================================================================
@@ -45,7 +47,7 @@ public:
 	void Start() override;
 	void Update() override;
 	void OnHitTaken(const HitInfo& hit) override;               // 攻撃を受けた（怯む種類なら怯む）
-	void OnTimelineEvent(const TimelineEvent& event) override; // 登場の演出のイベント（Animation・AnimationLoop・Face）
+	void OnTimelineEvent(const TimelineEvent& event) override; // 登場の演出のイベント（Animation・AnimationLoop・Face・Sound）
 	void Fields(ComponentUI& ui) override;
 
 	// 顔の表情を変える
@@ -59,6 +61,8 @@ private:
 	int staggerDamageType_ = 0;   // この種類の攻撃を受けたら、どの判定でも怯む（Settings の Damage Types の番号。0 の Default なら怯まない）
 	float staggerSeconds_ = 1.5f; // 怯む秒
 	BossFace startFace_ = BossFace::Normal; // 始めの顔（ボス戦は登場の演出で寝ているので Sleep）
+	SoundCue staggerSound_;  // 怯んだ時の鳴き声
+	SoundCue defeatSound_;   // 倒れた時の鳴き声
 
 	// ===== 実行中だけの値 =====
 	AttackTableState lastState_ = AttackTableState::Selecting; // 前のフレームの攻撃表の状態

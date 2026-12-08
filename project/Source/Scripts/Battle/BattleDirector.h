@@ -4,6 +4,8 @@
 
 #include <HTTEngine/ECS/Script.h>
 
+#include "Source/Scripts/Audio/GameSound.h"
+
 //=============================================================================
 // ボス戦の流れ（登場の演出 → 勝ち負けを決める → 終わりの演出 → 画面を出す）
 //=============================================================================
@@ -65,6 +67,12 @@ private:
 	float gameOverDelay_ = 2.5f;              // プレイヤーが倒れてから、ゲームオーバーの画面を出すまでの秒（止めない時間。スローの秒も入る）
 	std::string clearScreen_ = "Clear";       // クリアの画面の名前（resources/ui/〇〇.uiscreen の 〇〇）
 	std::string gameOverScreen_ = "GameOver"; // ゲームオーバーの画面の名前
+	// --- 音 ---
+	GameObject bgm_;                          // ボス戦の BGM（BgmPlayer。Play On Start を外しておき、戦いの始めに鳴らす）
+	float bgmFadeInSeconds_ = 1.5f;           // 戦いの始めに BGM を上げきるまでの秒
+	float bgmFadeOutSeconds_ = 1.0f;          // 勝ち負けが決まってから BGM を消しきるまでの秒
+	SoundCue clearJingle_;                    // クリアの画面を出す時に鳴らす曲（BGM の音量が掛かる）
+	SoundCue gameOverJingle_;                 // ゲームオーバーの画面を出す時に鳴らす曲（BGM の音量が掛かる）
 
 	// ===== 実行中だけの値 =====
 	BattlePhase phase_ = BattlePhase::Intro;    // 今の段階

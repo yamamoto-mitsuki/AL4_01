@@ -6,6 +6,8 @@
 #include <HTTEngine/Combat/HitInfo.h>
 #include <HTTEngine/ECS/Script.h>
 
+#include "Source/Scripts/Audio/GameSound.h"
+
 //=============================================================================
 // チュートリアルの流れ（練習を1つずつ出す → できたら次へ → 終わりの画面）
 //=============================================================================
@@ -80,6 +82,11 @@ private:
 	float finishDelay_ = 1.5f;      // 全部できてから、終わりの画面を出すまでの秒（止めない時間）
 	// --- 画面 ---
 	std::string endScreen_ = "TutorialEnd"; // 終わりの画面の名前（resources/ui/〇〇.uiscreen の 〇〇）
+	// --- 音 ---
+	GameObject bgm_;                 // チュートリアルの BGM（BgmPlayer。全部できたら消す）
+	float bgmFadeOutSeconds_ = 1.0f; // 全部できてから BGM を消しきるまでの秒
+	SoundCue stepClearSound_;        // 練習が1つできた（「OK!」を出した）時の音
+	SoundCue finishJingle_;          // 全部できた時に鳴らす曲（BGM の音量が掛かる）
 
 	// ===== 実行中だけの値 =====
 	TutorialStep step_ = TutorialStep::Move;     // 今の練習

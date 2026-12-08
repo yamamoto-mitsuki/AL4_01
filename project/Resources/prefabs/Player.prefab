@@ -62,6 +62,18 @@
 					"damageMultiplier": 1.0
 				},
 				"JustCounter": {
+					"justSound": "resources/sounds/se/counter/se_just.wav",
+					"justSoundVolume": 1.0,
+					"justJudgeSound": "resources/sounds/se/counter/se_counter_just.wav",
+					"justJudgeSoundVolume": 1.0,
+					"greatJudgeSound": "resources/sounds/se/counter/se_counter_great.wav",
+					"greatJudgeSoundVolume": 1.0,
+					"goodJudgeSound": "resources/sounds/se/counter/se_counter_good.wav",
+					"goodJudgeSoundVolume": 1.0,
+					"missJudgeSound": "resources/sounds/se/counter/se_counter_miss.wav",
+					"missJudgeSoundVolume": 1.0,
+					"counterShotSound": "resources/sounds/se/counter/se_counter_shot.wav",
+					"counterShotSoundVolume": 1.0,
 					"Enabled": true,
 					"counterBulletPrefab": "resources/prefabs/CounterBullet.prefab"
 				},
@@ -96,6 +108,12 @@
 					"maxAimHeight": 1.0
 				},
 				"PlayerController": {
+					"dodgeSound": "resources/sounds/se/player/se_dodge.wav",
+					"dodgeSoundVolume": 1.0,
+					"landSound": "resources/sounds/se/player/se_land.wav",
+					"landSoundVolume": 1.0,
+					"hurtSound": "resources/sounds/se/player/se_player_hurt.wav",
+					"hurtSoundVolume": 1.0,
 					"Enabled": true,
 					"Move Speed": 6.0,
 					"Move Smooth Time": 0.08,
@@ -110,6 +128,8 @@
 					"Hit Knockback Distance": 1.0
 				},
 				"PlayerShooter": {
+					"fireSound": "resources/sounds/se/player/se_shot.wav",
+					"fireSoundVolume": 0.7,
 					"Enabled": true,
 					"bulletPrefab": "resources/prefabs/PlayerBullet.prefab",
 					"fireInterval": 0.15,

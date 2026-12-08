@@ -56,6 +56,7 @@ private:
 	// ===== 実行中だけの値 =====
 	int selected_ = 0;                 // 選んでいる項目（上から 0, 1, …）
 	int lastHovered_ = -1;             // 前のフレームにマウスが乗っていた項目（-1：どれにも乗っていない）
+	Vector2 lastMousePosition_ = {0.0f, 0.0f}; // 前のフレームのマウスの位置（ウィンドウの中。動かしたときだけカーソルの音を鳴らす）
 	bool isReady_ = false;             // 入力を受けてよい（最初の1フレームは受けない。前の画面の決定ボタンで、そのまま決めないように）
 	bool isDecided_ = false;           // もう決めた（もう入力を受けない）
 	bool savedCursorVisible_ = true;   // OnEnable の前に頼まれていた「カーソルを出す」（OnDisable で戻す）

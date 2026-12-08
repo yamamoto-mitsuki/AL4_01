@@ -28,6 +28,7 @@ constexpr float kFaceCellHeight = 1.0f / 2.0f;        // 1 マスの縦の大き
 constexpr std::string_view kEventAnimation = "Animation";         // Value のアニメを1回流す（WakeUp・PhaseChange など）
 constexpr std::string_view kEventAnimationLoop = "AnimationLoop"; // Value のアニメを繰り返す（Sleep・Idle など）
 constexpr std::string_view kEventFace = "Face";                   // Value の顔にする（BossFace の名前：Sleep・Surprised・Angry など）
+constexpr std::string_view kEventSound = "Sound";                 // Value の音を1回鳴らす（resources からのパス："resources/sounds/se/boss/〇〇.wav"）
 constexpr float kEventBlendTime = 0.2f;                           // イベントでアニメを変えるときの混ぜる秒
 } // namespace
 
@@ -92,6 +93,7 @@ void BossCat::OnStateChanged(AttackTableState state, float duration) {
 	case AttackTableState::Staggered:
 		AnimationSystem::Play(self, kClipStagger, false, AnimationSystem::CalcSpeedToFit(self, kClipStagger, duration));
 		AnimationSystem::Restart(self);
+		GameSound::Play(staggerSound_);
 		break;
 	case AttackTableState::PhaseTransition:
 		AnimationSystem::Play(self, kClipPhaseChange, false, AnimationSystem::CalcSpeedToFit(self, kClipPhaseChange, duration));
@@ -100,6 +102,7 @@ void BossCat::OnStateChanged(AttackTableState state, float duration) {
 	case AttackTableState::Defeated:
 		AnimationSystem::Play(self, kClipDown, false, 1.0f);
 		AnimationSystem::Restart(self);
+		GameSound::Play(defeatSound_);
 		break;
 	case AttackTableState::Selecting:
 	case AttackTableState::Attacking:
@@ -144,6 +147,15 @@ void BossCat::OnTimelineEvent(const TimelineEvent& event) {
 		} else {
 			LogManager::Warning(std::format("BossCat：知らない顔の名前です: {}", event.value));
 		}
+		return;
+	}
+	if (event.name == kEventSound) {
+		const SoundCue cue = {GameSound::Load(event.value), 1.0f};
+		if (cue.sound == 0) {
+			LogManager::Warning(std::format("BossCat：音を読めません: {}", event.value));
+			return;
+		}
+		GameSound::Play(cue);
 	}
 }
 
@@ -155,4 +167,6 @@ void BossCat::Fields(ComponentUI& ui) {
 	ui.NameField("Stagger Damage Type###staggerDamageType", staggerDamageType_, DamageTypes::GetNameList(), Tip("この種類の攻撃を受けたら、どの判定でも怯む（Default なら怯まない）"));
 	ui.Field("Stagger Seconds###staggerSeconds", staggerSeconds_, AtLeast(0.0f).Tip("怯む秒"));
 	ui.Field("Start Face###startFace", startFace_, Tip("始めの顔。ボス戦は登場の演出で寝ているので Sleep（攻撃表が動き出したら、状態ごとの顔になる）"));
+	GameSound::CueField(ui, "Stagger Sound", "staggerSound", staggerSound_, "怯んだ時の鳴き声");
+	GameSound::CueField(ui, "Defeat Sound", "defeatSound", defeatSound_, "倒れた時の鳴き声");
 }

@@ -15,6 +15,7 @@
 #include <HTTEngine/Systems/Physics/PhysicsSystem.h>
 
 #include "JustCounter.h"
+#include "Source/Scripts/Audio/GameSound.h"
 #include "Source/Scripts/Settings/InputActionNames.h"
 
 SCRIPT(PlayerController, "Player");
@@ -115,6 +116,7 @@ void PlayerController::StartDodge(CharacterControllerComponent& controller, cons
 	++dodgeCount_;               // 回数（チュートリアルの練習で数える）
 	dodgeDirection_ = (LengthSq(moveDirection) > 0.0f) ? Normalize(moveDirection) : GetFacingDirection(); // 入力の向きを反映
 	controller.velocity = dodgeDirection_ * GetCalcDodgeHorizontalSpeed(0.0f, deltaTime) + Vector3{0.0f, upSpeed, 0.0f}; // 上の速さは最初のみ
+	GameSound::Play(dodgeSound_);
 
 	// --- アニメーション ---
 	const float animSpeed = AnimationSystem::CalcSpeedToFit(gameObject.handle, kClipDodgeJump, dodgeAirTime_); // 着地するまでの時間に合わせる
@@ -202,6 +204,7 @@ void PlayerController::StartCounterHold(CharacterControllerComponent& controller
 void PlayerController::Land() {
 	state_ = PlayerState::Move;
 	dodgeCooldownTimer_ = dodgeCooldown_; // クールダウン発生
+	GameSound::Play(landSound_);
 }
 
 // ===== のけぞり（Start）=====
@@ -247,6 +250,7 @@ void PlayerController::OnHitTaken(const HitInfo& hit) {
 		return; // 既に負け
 	}
 	LogManager::Log(std::format("被弾：{}（{} 減って、残り {}）", GameObject{hit.hitbox}.GetName(), hit.damage, hit.healthAfter));
+	GameSound::Play(hurtSound_);
 	if (hit.isDefeated) {
 		StartDown(); // HP0
 	} else {
@@ -478,4 +482,9 @@ void PlayerController::Fields(ComponentUI& ui) {
 	// --- State: Hit ---
 	ui.Field("Hit Stun Time", hitStunTime_, AtLeast(0.0f).Tip("スタンの時間"));
 	ui.Field("Hit Knockback Distance", hitKnockbackDistance_, AtLeast(0.0f).Tip("ノックバックの距離"));
+	// --- Sounds ---
+	ui.Separator("Sounds");
+	GameSound::CueField(ui, "Dodge Sound", "dodgeSound", dodgeSound_, "回避ジャンプで跳んだ時の音");
+	GameSound::CueField(ui, "Land Sound", "landSound", landSound_, "回避ジャンプ・ジャスト反撃の後に着地した時の音");
+	GameSound::CueField(ui, "Hurt Sound", "hurtSound", hurtSound_, "攻撃を受けた時の音（倒れた時も）");
 }

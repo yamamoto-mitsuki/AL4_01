@@ -2,6 +2,8 @@
 #include <HTTEngine/Components/Physics/CharacterControllerComponent.h>
 #include <HTTEngine/ECS/Script.h>
 
+#include "Source/Scripts/Audio/GameSound.h"
+
 //=============================================================================
 // プレイヤーの操作（歩く・振り向く・回避・ジャスト反撃の体・被弾・倒れる・アニメーションの切り替え）
 //=============================================================================
@@ -99,6 +101,10 @@ private:
 	// --- State: Hit ---
 	float hitStunTime_ = 0.4f;          // スタンの時間
 	float hitKnockbackDistance_ = 1.0f; // ノックバックの距離
+	// --- Sounds ---
+	SoundCue dodgeSound_;               // 回避ジャンプで跳んだ時の音
+	SoundCue landSound_;                // 回避ジャンプ・ジャスト反撃の後に着地した時の音
+	SoundCue hurtSound_;                // 攻撃を受けた時の音（倒れた時も）
 
 	// ===== 実行中のみ使用 =====
 	float facingYaw_ = 0.0f;                      // 向きの角度（度。0のとき ＋Z, 90で ＋X）

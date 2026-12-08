@@ -5,6 +5,8 @@
 #include <HTTEngine/ECS/Script.h>
 #include <HTTEngine/Systems/Combat/HitSystem.h>
 
+#include "Source/Scripts/Audio/GameSound.h"
+
 //=============================================================================
 // ジャスト反撃の流れを受け持つ（スロー・カメラ・縮む輪の判定・撃つ）
 //=============================================================================
@@ -87,6 +89,10 @@ private:
 	    {4, 1.5f}, // Good
 	    {2, 0.5f}, // Miss
 	}}; // 判定ごとに撃つ弾（数・倍率）
+	// --- 音 ---
+	SoundCue justSound_;                                   // ジャスト回避できた時（反撃が始まった時）の音
+	std::array<SoundCue, kCounterJudgeCount> judgeSounds_; // 判定ごとの音（Just・Great・Good・Miss の順）
+	SoundCue counterShotSound_;                            // 反撃の弾を撃った時の音（弾が 0 発なら鳴らさない）
 
 	// ===== 実行中だけの値 =====
 	JustCounterPhase phase_ = JustCounterPhase::Idle; // 今の段階

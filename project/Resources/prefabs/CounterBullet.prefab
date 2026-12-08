@@ -39,6 +39,8 @@
 					"justLeadTime": 0.3
 				},
 				"ImpactEffect": {
+					"sound": "resources/sounds/se/player/se_hit.wav",
+					"soundVolume": 0.4,
 					"prefab": "resources/prefabs/PlayerBulletImpact.prefab"
 				},
 				"Trail": {

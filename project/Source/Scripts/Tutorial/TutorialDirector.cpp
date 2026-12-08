@@ -11,6 +11,7 @@
 #include <HTTEngine/Time/EngineTime.h>
 #include <HTTEngine/UI/UIScreen.h>
 
+#include "Source/Scripts/Audio/BgmPlayer.h"
 #include "Source/Scripts/Player/JustCounter.h"
 #include "Source/Scripts/Player/PlayerController.h"
 #include "Source/Scripts/UI/PauseInput.h"
@@ -79,6 +80,7 @@ void TutorialDirector::UpdateLesson() {
 	if (progress_ >= GetRequired(step_)) {
 		isStepCleared_ = true; // できた：「OK!」を見せる
 		elapsed_ = 0.0f;
+		GameSound::Play(stepClearSound_);
 	}
 	WriteProgress();
 }
@@ -121,6 +123,11 @@ void TutorialDirector::Finish() {
 	if (PlayerController* controller = player_.GetComponent<PlayerController>()) {
 		controller->SetControlEnabled(false);
 	}
+	// --- BGM を消して、終わりの曲を鳴らす ---
+	if (BgmPlayer* bgm = bgm_.GetComponent<BgmPlayer>()) {
+		bgm->FadeOut(bgmFadeOutSeconds_);
+	}
+	GameSound::Play(finishJingle_, AudioBus::BGM);
 	LogManager::Log("TutorialDirector：チュートリアル完了");
 }
 
@@ -262,4 +269,9 @@ void TutorialDirector::Fields(ComponentUI& ui) {
 	ui.Field("Finish Delay###finishDelay", finishDelay_, AtLeast(0.0f).Tip("全部できてから、終わりの画面を出すまでの秒（止めない時間）"));
 	ui.Separator("Screens");
 	ui.Field("End Screen###endScreen", endScreen_, Tip("終わりの画面の名前（resources/ui/〇〇.uiscreen の 〇〇）"));
+	ui.Separator("Sounds");
+	ui.Field("Bgm###bgm", bgm_, Tip("チュートリアルの BGM（BgmPlayer を付けた Entity）。全部できたら Bgm Fade Out Seconds で消す"));
+	ui.Field("Bgm Fade Out Seconds###bgmFadeOutSeconds", bgmFadeOutSeconds_, AtLeast(0.0f).Tip("全部できてから BGM を消しきるまでの秒"));
+	GameSound::CueField(ui, "Step Clear Sound", "stepClearSound", stepClearSound_, "練習が1つできた（「OK!」を出した）時の音");
+	GameSound::CueField(ui, "Finish Jingle", "finishJingle", finishJingle_, "全部できた時に鳴らす曲（BGM の音量が掛かる）");
 }
