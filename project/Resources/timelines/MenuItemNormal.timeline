@@ -6,7 +6,7 @@
 		{
 			"type": "TimelineTweenTrack",
 			"settings": {
-				"name": "大きさ（元の大きさに掛ける）",
+				"name": "大きさ（元の大きさに戻す）",
 				"target": "",
 				"isMuted": false,
 				"component": "Transform",
@@ -24,7 +24,25 @@
 		{
 			"type": "TimelineTweenTrack",
 			"settings": {
-				"name": "板の濃さ（元の色に掛ける）",
+				"name": "位置（元の位置に戻す）",
+				"target": "",
+				"isMuted": false,
+				"component": "Transform",
+				"property": "translation"
+			},
+			"clips": [
+				{
+					"start": 0.0,
+					"duration": 0.12,
+					"from": {"mode": "Current", "value": [0.0, 0.0, 0.0, 0.0]},
+					"to": {"mode": "Add", "value": [0.0, 0.0, 0.0, 0.0]}
+				}
+			]
+		},
+		{
+			"type": "TimelineTweenTrack",
+			"settings": {
+				"name": "板の色（元に戻す）",
 				"target": "",
 				"isMuted": false,
 				"component": "Vector Shape",
@@ -36,6 +54,78 @@
 					"duration": 0.12,
 					"from": {"mode": "Current", "value": [0.0, 0.0, 0.0, 0.0]},
 					"to": {"mode": "Multiply", "value": [1.0, 1.0, 1.0, 1.0]}
+				}
+			]
+		},
+		{
+			"type": "TimelineTweenTrack",
+			"settings": {
+				"name": "板のグラデーションの終わりの色（元に戻す）",
+				"target": "",
+				"isMuted": false,
+				"component": "Vector Shape",
+				"property": "gradientColor"
+			},
+			"clips": [
+				{
+					"start": 0.0,
+					"duration": 0.12,
+					"from": {"mode": "Current", "value": [0.0, 0.0, 0.0, 0.0]},
+					"to": {"mode": "Multiply", "value": [1.0, 1.0, 1.0, 1.0]}
+				}
+			]
+		},
+		{
+			"type": "TimelineTweenTrack",
+			"settings": {
+				"name": "板の縁（元に戻す）",
+				"target": "",
+				"isMuted": false,
+				"component": "Vector Shape",
+				"property": "strokeColor"
+			},
+			"clips": [
+				{
+					"start": 0.0,
+					"duration": 0.12,
+					"from": {"mode": "Current", "value": [0.0, 0.0, 0.0, 0.0]},
+					"to": {"mode": "Multiply", "value": [1.0, 1.0, 1.0, 1.0]}
+				}
+			]
+		},
+		{
+			"type": "TimelineTweenTrack",
+			"settings": {
+				"name": "文字の色（元に戻す）",
+				"target": "Label",
+				"isMuted": false,
+				"component": "Text",
+				"property": "color"
+			},
+			"clips": [
+				{
+					"start": 0.0,
+					"duration": 0.12,
+					"from": {"mode": "Current", "value": [0.0, 0.0, 0.0, 0.0]},
+					"to": {"mode": "Multiply", "value": [1.0, 1.0, 1.0, 1.0]}
+				}
+			]
+		},
+		{
+			"type": "TimelineTweenTrack",
+			"settings": {
+				"name": "肉球を隠す（大きさ 0）",
+				"target": "Paw",
+				"isMuted": false,
+				"component": "Transform",
+				"property": "scale"
+			},
+			"clips": [
+				{
+					"start": 0.0,
+					"duration": 0.1,
+					"from": {"mode": "Current", "value": [0.0, 0.0, 0.0, 0.0]},
+					"to": {"mode": "Value", "value": [0.0, 0.0, 1.0, 1.0]}
 				}
 			]
 		}

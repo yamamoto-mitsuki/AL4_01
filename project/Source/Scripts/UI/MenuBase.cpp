@@ -9,6 +9,7 @@
 #include <HTTEngine/Input/InputManager.h>
 #include <HTTEngine/Scene/SceneManager.h>
 #include <HTTEngine/Scene/SceneTransition.h>
+#include <HTTEngine/Systems/Animation/TimelineSystem.h>
 #include <HTTEngine/Systems/UI/UIStateSystem.h>
 
 #include "Source/Scripts/Settings/InputActionNames.h"
@@ -68,6 +69,7 @@ void MenuBase::OnDisable() {
 void MenuBase::Fields(ComponentUI& ui) {
 	ui.Label("子の Items の子が項目（有効な物だけ。上から順）。項目には UI State と Vector Shape（マウスの当たり）を付ける");
 	ui.Label("選んだ見た目は、項目の UI State の Selected と Hover に同じ Timeline を入れて作る");
+	ui.AssetField("Decide Timeline###decideTimeline", decideTimeline_, AssetType::Timeline, Tip("決めたときに、決めた項目の上で1回流す .timeline（止めない時間で流す）。トラックの対象は項目からのパス（Flash など）。選ばなければ流さない"));
 }
 
 
@@ -140,7 +142,19 @@ void MenuBase::TryDecide(const std::vector<Handle<Entity>>& items, int index) {
 	if (item != nullptr && Decide(item->name)) {
 		isDecided_ = true;
 		MenuSounds::Play(MenuSound::Decide); // 決められなかった（シーンが無いなど）ときは鳴らさない
+		PlayDecideTimeline(items[index]);
 	}
+}
+
+// ===== 決めた項目の上で、決めたときの Timeline を流す =====
+// Script の層で流す（UI State の層より先に書かれるので、Selected・Hover の Timeline と同じ項目を動かすと負ける。
+// 決めたときの Timeline は、子の Flash など、選んだ見た目の Timeline が触らない物だけを動かす）
+// 止めない時間で流す（ポーズ・クリア画面はゲームを止めているので、ゲームの時間だと動かない）
+void MenuBase::PlayDecideTimeline(Handle<Entity> item) const {
+	if (decideTimeline_ == 0) {
+		return;
+	}
+	TimelineSystem::PlayLayer(item, TimelineLayer::Script, {.timeline = decideTimeline_, .timeMode = TimeMode::Real});
 }
 
 // ===== 選ぶ項目を決める =====

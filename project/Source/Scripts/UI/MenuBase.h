@@ -1,4 +1,5 @@
 #pragma once
+#include <cstdint>
 #include <string>
 #include <vector>
 
@@ -52,6 +53,11 @@ private:
 	void HandleKeys(const std::vector<Handle<Entity>>& items);
 	// index の項目を決める
 	void TryDecide(const std::vector<Handle<Entity>>& items, int index);
+	// 決めた項目の上で、Decide Timeline を流す（選んでいなければ何もしない）
+	void PlayDecideTimeline(Handle<Entity> item) const;
+
+	// ===== Inspector で変える値 =====
+	uint32_t decideTimeline_ = 0; // 決めたときに、決めた項目の上で1回流す .timeline（Script の層・止めない時間。選ばなければ流さない）
 
 	// ===== 実行中だけの値 =====
 	int selected_ = 0;                 // 選んでいる項目（上から 0, 1, …）
