@@ -252,106 +252,60 @@
 		},
 		{
 			"id": 7341952084416201010,
-			"name": "Combo",
+			"name": "Cursor Cat",
 			"parent": 7341952084416201001,
 			"active": true,
 			"components": {
 				"Transform": {
-					"translation": [-60.0, 60.0, 0.0],
+					"translation": [0.0, 0.0, 0.0],
 					"rotation": [0.0, 0.0, 0.0],
 					"scale": [1.0, 1.0, 1.0]
 				},
-				"ComboView": {
+				"Image": {
+					"enabled": false,
+					"texture": "resources/textures/cursor_cat.png",
+					"color": [1.0, 1.0, 1.0, 1.0],
+					"size": [90.0, 90.0],
+					"anchor": "Center",
+					"pivot": [0.5, 0.5],
+					"fill": 1.0,
+					"order": 300,
+					"flipX": false,
+					"flipY": false,
+					"blend": "Normal",
+					"tiled": false,
+					"tileSize": [0.0, 0.0],
+					"tileOffset": [0.0, 0.0],
+					"columns": 4,
+					"rows": 1,
+					"frame": 0,
+					"useRect": false,
+					"rectPosition": [0.0, 0.0],
+					"rectSize": [0.0, 0.0]
+				},
+				"CursorCat": {
 					"Enabled": true,
 					"player": 0,
-					"minShowCount": 2,
-					"popScale": 1.35,
-					"popSeconds": 0.12,
-					"lowColor": [1.0, 1.0, 1.0, 1.0],
-					"highColor": [1.0, 0.75, 0.2, 1.0]
-				}
-			}
-		},
-		{
-			"id": 7341952084416201011,
-			"name": "Count Text",
-			"parent": 7341952084416201010,
-			"active": true,
-			"components": {
-				"Transform": {
-					"translation": [0.0, 30.0, 0.0],
-					"rotation": [0.0, 0.0, 0.0],
-					"scale": [1.0, 1.0, 1.0]
-				},
-				"Text": {
-					"enabled": false,
-					"text": "0 HITS",
-					"font": "resources/fonts/DelaGothicOne-Regular.ttf",
-					"fontSize": 56.0,
-					"color": [1.0, 1.0, 1.0, 1.0],
-					"align": "Right",
-					"anchor": "Right",
-					"pivot": [1.0, 0.5],
-					"order": 150,
-					"outlineWidth": 4.0,
-					"outlineColor": [0.0, 0.0, 0.0, 1.0]
-				}
-			}
-		},
-		{
-			"id": 7341952084416201012,
-			"name": "Scale Text",
-			"parent": 7341952084416201010,
-			"active": true,
-			"components": {
-				"Transform": {
-					"translation": [0.0, -14.0, 0.0],
-					"rotation": [0.0, 0.0, 0.0],
-					"scale": [1.0, 1.0, 1.0]
-				},
-				"Text": {
-					"enabled": false,
-					"text": "DAMAGE x1.0",
-					"font": "resources/fonts/DelaGothicOne-Regular.ttf",
-					"fontSize": 26.0,
-					"color": [1.0, 1.0, 1.0, 1.0],
-					"align": "Right",
-					"anchor": "Right",
-					"pivot": [1.0, 0.5],
-					"order": 150,
-					"outlineWidth": 3.0,
-					"outlineColor": [0.0, 0.0, 0.0, 1.0]
-				}
-			}
-		},
-		{
-			"id": 7341952084416201013,
-			"name": "Keep Gauge",
-			"parent": 7341952084416201010,
-			"active": true,
-			"components": {
-				"Transform": {
-					"translation": [0.0, -40.0, 0.0],
-					"rotation": [0.0, 0.0, 0.0],
-					"scale": [1.0, 1.0, 1.0]
-				},
-				"Vector Shape": {
-					"enabled": false,
-					"shape": "RoundedRectangle",
-					"size": [200.0, 8.0],
-					"anchor": "Right",
-					"pivot": [1.0, 0.5],
-					"order": 150,
-					"blend": "Normal",
-					"cornerRadius": [3.0, 3.0, 3.0, 3.0],
-					"style": "Fill",
-					"color": [1.0, 0.85, 0.3, 1.0],
-					"strokeWidth": 2.0,
-					"strokeAlign": "Inside",
-					"strokeColor": [1.0, 1.0, 1.0, 0.85],
-					"gauge": "Linear",
-					"gaugeAmount": 1.0,
-					"gaugeDirection": "LeftToRight"
+					"walkSpeed": 210.0,
+					"pounceDistance": 140.0,
+					"crouchSeconds": 0.3,
+					"pounceSpeed": 800.0,
+					"pounceSeconds": 0.3,
+					"catchRadius": 40.0,
+					"grabSeconds": 5.0,
+					"grabOffset": [0.0, -12.0],
+					"retreatSpeed": 600.0,
+					"retreatSeconds": 0.4,
+					"restSeconds": 1.5,
+					"screenMargin": 50.0,
+					"walkFrameSeconds": 0.14,
+					"crouchSquash": 0.8,
+					"grabWobbleAngle": 8.0,
+					"grabWobbleSpeed": 14.0,
+					"grabSound": "resources/sounds/se/boss/se_boss_meow.wav",
+					"grabSoundVolume": 0.8,
+					"releaseSound": "",
+					"releaseSoundVolume": 1.0
 				}
 			}
 		}

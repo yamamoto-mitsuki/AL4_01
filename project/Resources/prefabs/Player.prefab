@@ -144,14 +144,6 @@
 					"minBulge": 3.0,
 					"maxBulge": 10.0,
 					"bulletLifeTime": 3.0
-				},
-				"PlayerCombo": {
-					"Enabled": true,
-					"hitsPerLevel": 10,
-					"scalePerLevel": 0.1,
-					"maxLevel": 10,
-					"keepSeconds": 2.0,
-					"resetOnDamaged": true
 				}
 			}
 		}

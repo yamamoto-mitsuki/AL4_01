@@ -836,7 +836,7 @@
 			"overrides": [
 				{"id": 7341952084416209102, "components": {"HealthBar": {"target": 11760217611290104191}}},
 				{"id": 7341952084416209098, "components": {"HealthBar": {"target": 18404052429168653556}}},
-				{"id": 7341952084416209110, "components": {"ComboView": {"player": 18404052429168653556}}}
+				{"id": 7341952084416209110, "components": {"CursorCat": {"Enabled": false}}}
 			]
 		},
 		{

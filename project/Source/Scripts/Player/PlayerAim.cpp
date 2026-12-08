@@ -55,6 +55,10 @@ void PlayerAim::UpdateScreenPosition() {
 	pixelMove.x += stick.x * padSpeed;
 	pixelMove.y += stick.y * padSpeed;
 
+	// --- 猫がしがみついている間は重い ---
+	pixelMove.x *= moveScale_;
+	pixelMove.y *= moveScale_;
+
 	// --- ピクセルで動かした量を、画面の位置の量（端が ±1）に直して足す。画面の端で止める ---
 	const Vector2 move = GameScreen::PixelToNdc(pixelMove);
 	screenPosition_.x = std::clamp(screenPosition_.x + move.x, -1.0f, 1.0f);
