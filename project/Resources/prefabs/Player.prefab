@@ -114,6 +114,7 @@
 					"landSoundVolume": 1.0,
 					"hurtSound": "resources/sounds/se/player/se_player_hurt.wav",
 					"hurtSoundVolume": 1.0,
+					"hitEffectPrefab": "resources/prefabs/PlayerHitSpark.prefab",
 					"Enabled": true,
 					"Move Speed": 6.0,
 					"Move Smooth Time": 0.08,

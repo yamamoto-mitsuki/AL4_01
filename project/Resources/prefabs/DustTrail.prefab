@@ -1,0 +1,55 @@
+{
+	"version": 5,
+	"entities": [
+		{
+			"id": 6600000000000000011,
+			"name": "DustTrail",
+			"parent": 0,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [0.0, 0.0, 0.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
+				},
+				"Particle System": {
+					"enabled": true,
+					"playOnStart": true,
+					"looping": false,
+					"duration": 0.1,
+					"stopAction": "Destroy",
+					"rateOverTime": 0.0,
+					"burstCount": 3,
+					"maxParticles": 256,
+					"shape": "Cone",
+					"radius": 0.8,
+					"coneAngle": 65.0,
+					"boxSize": [1.0, 1.0, 1.0],
+					"fromSurface": true,
+					"lifetime": [0.45, 0.75],
+					"speed": [0.8, 2.0],
+					"size": [0.7, 1.1],
+					"colorA": [0.92, 0.86, 0.76, 0.7],
+					"colorB": [0.75, 0.70, 0.62, 0.55],
+					"intensity": 1.0,
+					"gravity": [0.0, 0.5, 0.0],
+					"drag": 2.0,
+					"endSizeRate": 2.0,
+					"endColor": [1.0, 1.0, 1.0, 0.0],
+					"ease": "OutQuad",
+					"convergeMode": "None",
+					"startRotation": [0.0, 360.0],
+					"angularVelocity": [20.0, 80.0],
+					"randomSpinDirection": true,
+					"alignToVelocity": false,
+					"stretch": 1.0,
+					"texture": "",
+					"blend": "Normal",
+					"space": "World",
+					"useFog": false,
+					"useDepthOfField": false
+				}
+			}
+		}
+	]
+}

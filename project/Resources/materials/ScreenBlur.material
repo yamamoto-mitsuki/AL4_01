@@ -1,0 +1,9 @@
+{
+	"shader": "resources/shaders/ScreenBlur.PS.shader",
+	"tint": [1.0, 1.0, 1.0, 1.0],
+	"tintCurve": "",
+	"radius": 0.018,
+	"radiusCurve": "",
+	"samples": 64.0,
+	"samplesCurve": ""
+}

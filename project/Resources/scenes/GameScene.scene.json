@@ -316,6 +316,13 @@
 					"rotation": [0.0, 0.0, 0.0],
 					"scale": [1.0, 1.0, 1.0]
 				},
+				"AttackEffect": {
+					"Enabled": true,
+					"burstPrefab": "resources/prefabs/DustBurst.prefab",
+					"burstScalePerRadius": 0.85,
+					"trailPrefab": "",
+					"trailInterval": 0.06
+				},
 				"Damage Source": {
 					"damage": 1.0,
 					"damageType": 0,
@@ -362,6 +369,13 @@
 					"translation": [0.0, 0.0, 0.0],
 					"rotation": [0.0, 0.0, 0.0],
 					"scale": [1.0, 1.0, 1.0]
+				},
+				"AttackEffect": {
+					"Enabled": true,
+					"burstPrefab": "resources/prefabs/DustBurst.prefab",
+					"burstScalePerRadius": 0.8,
+					"trailPrefab": "resources/prefabs/DustTrail.prefab",
+					"trailInterval": 0.06
 				},
 				"Damage Source": {
 					"damage": 1.0,

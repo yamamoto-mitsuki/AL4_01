@@ -101,6 +101,7 @@ private:
 	// --- State: Hit ---
 	float hitStunTime_ = 0.4f;          // スタンの時間
 	float hitKnockbackDistance_ = 1.0f; // ノックバックの距離
+	uint32_t hitEffectPrefab_ = 0;      // 攻撃を受けた所に出す Prefab（火花・斜めの線。倒れた時も）
 	// --- Sounds ---
 	SoundCue dodgeSound_;               // 回避ジャンプで跳んだ時の音
 	SoundCue landSound_;                // 回避ジャンプ・ジャスト反撃の後に着地した時の音

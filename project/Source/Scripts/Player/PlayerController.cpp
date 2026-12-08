@@ -251,6 +251,9 @@ void PlayerController::OnHitTaken(const HitInfo& hit) {
 	}
 	LogManager::Log(std::format("被弾：{}（{} 減って、残り {}）", GameObject{hit.hitbox}.GetName(), hit.damage, hit.healthAfter));
 	GameSound::Play(hurtSound_);
+	if (hitEffectPrefab_ != 0) {
+		GameObject::Instantiate(hitEffectPrefab_, hit.point); // 当たった所（Hurtbox の芯の、攻撃に一番近い点）
+	}
 	if (hit.isDefeated) {
 		StartDown(); // HP0
 	} else {
@@ -482,6 +485,7 @@ void PlayerController::Fields(ComponentUI& ui) {
 	// --- State: Hit ---
 	ui.Field("Hit Stun Time", hitStunTime_, AtLeast(0.0f).Tip("スタンの時間"));
 	ui.Field("Hit Knockback Distance", hitKnockbackDistance_, AtLeast(0.0f).Tip("ノックバックの距離"));
+	ui.AssetField("Hit Effect Prefab###hitEffectPrefab", hitEffectPrefab_, AssetType::Prefab, Tip("攻撃を受けた所に出す Prefab（火花・斜めの線。倒れた時も）"));
 	// --- Sounds ---
 	ui.Separator("Sounds");
 	GameSound::CueField(ui, "Dodge Sound", "dodgeSound", dodgeSound_, "回避ジャンプで跳んだ時の音");

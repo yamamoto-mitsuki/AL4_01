@@ -19,6 +19,7 @@
     <ClCompile Include="Source\Scripts\Combat\AimTarget.cpp" />
     <ClCompile Include="Source\Scripts\Combat\BulletBlocker.cpp" />
     <ClCompile Include="Source\Scripts\Combat\Effect\ImpactEffect.cpp" />
+    <ClCompile Include="Source\Scripts\Combat\Effect\AttackEffect.cpp" />
     <ClCompile Include="Source\Scripts\Combat\HitBlink.cpp" />
     <ClCompile Include="Source\Scripts\Combat\HomingArc.cpp" />
     <ClCompile Include="Source\Scripts\Combat\Projectile.cpp" />
@@ -45,6 +46,7 @@
     <ClCompile Include="Source\Scripts\UI\TitleMenu.cpp" />
     <ClCompile Include="Source\Scripts\UI\InGameMenu.cpp" />
     <ClCompile Include="Source\Scripts\UI\PauseInput.cpp" />
+    <ClCompile Include="Source\Scripts\UI\ScreenBackdrop.cpp" />
     <ClCompile Include="Source\Scripts\Battle\BattleDirector.cpp" />
     <ClCompile Include="Source\Scripts\Combat\NonLethal.cpp" />
     <ClCompile Include="Source\Scripts\Tutorial\TutorialDirector.cpp" />
@@ -59,6 +61,7 @@
     <ClInclude Include="Source\Scripts\Combat\HitBlink.h" />
     <ClInclude Include="Source\Scripts\Combat\HomingArc.h" />
     <ClInclude Include="Source\Scripts\Combat\Effect\ImpactEffect.h" />
+    <ClInclude Include="Source\Scripts\Combat\Effect\AttackEffect.h" />
     <ClInclude Include="Source\Scripts\Combat\Projectile.h" />
     <ClInclude Include="Source\Scripts\Combat\StraightMove.h" />
     <ClInclude Include="Source\Scripts\Enemy\AttackParts\GroundAttackPart.h" />
@@ -78,6 +81,7 @@
     <ClInclude Include="Source\Scripts\UI\TitleMenu.h" />
     <ClInclude Include="Source\Scripts\UI\InGameMenu.h" />
     <ClInclude Include="Source\Scripts\UI\PauseInput.h" />
+    <ClInclude Include="Source\Scripts\UI\ScreenBackdrop.h" />
     <ClInclude Include="Source\Scripts\Battle\BattleDirector.h" />
     <ClInclude Include="Source\Scripts\Combat\NonLethal.h" />
     <ClInclude Include="Source\Scripts\Tutorial\TutorialDirector.h" />

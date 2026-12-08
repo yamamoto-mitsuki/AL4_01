@@ -12,6 +12,17 @@
 					"rotation": [0.0, 0.0, 0.0],
 					"scale": [1.0, 1.0, 1.0]
 				},
+				"Post Effect Renderer": {
+					"material": "resources/materials/ScreenBlur.material",
+					"weight": 0.0,
+					"order": 0
+				},
+				"ScreenBackdrop": {
+					"Enabled": true,
+					"fadeInSeconds": 0.25,
+					"fadeOutSeconds": 0.15,
+					"underAlpha": 0.0
+				},
 				"UI Screen": {
 					"pauseGame": true,
 					"showTimeline": "",
@@ -34,34 +45,6 @@
 					"titleScene": "Title",
 					"nextScene": "GameScene",
 					"closeOnCancel": false
-				}
-			}
-		},
-		{
-			"id": 5410000000000000002,
-			"name": "Dim",
-			"parent": 5410000000000000001,
-			"active": true,
-			"components": {
-				"Transform": {
-					"translation": [0.0, 0.0, 0.0],
-					"rotation": [0.0, 0.0, 0.0],
-					"scale": [1.0, 1.0, 1.0]
-				},
-				"Vector Shape": {
-					"enabled": true,
-					"shape": "Rectangle",
-					"size": [4000.0, 4000.0],
-					"order": 500,
-					"color": [0.0, 0.0, 0.0, 0.6]
-				},
-				"UI Screen Element": {
-					"overrideShow": true,
-					"showMotion": "Fade",
-					"showDuration": 0.2,
-					"showEase": "Linear",
-					"overrideHide": false,
-					"delay": 0.0
 				}
 			}
 		},
