@@ -85,7 +85,7 @@
 				"Transform": {
 					"translation": [0.0, -0.5, 0.0],
 					"rotation": [0.0, 0.0, 0.0],
-					"scale": [34.0, 1.0, 34.0]
+					"scale": [50.0, 1.0, 50.0]
 				},
 				"BulletBlocker": {
 					"enabled": true
@@ -115,10 +115,13 @@
 					"enabled": true,
 					"model": "resources/Model/Stage/Stage.gltf",
 					"texture": "",
-					"shadingType": "PBR",
+					"shadingType": "Toon",
+					"outlineWidth": 0.0025,
+					"outlineColor": [0.3, 0.25, 0.3],
+					"outlineBaseColorMix": 1.0,
 					"receivesDecals": true,
 					"color": [1.0, 1.0, 1.0, 1.0],
-					"intensity": 1.0
+					"intensity": 0.35
 				}
 			}
 		},
@@ -225,14 +228,21 @@
 					"enabled": true,
 					"model": "resources/Model/Boss/Boss.gltf",
 					"texture": "",
-					"shadingType": "PBR",
+					"shadingType": "Toon",
+					"rimColor": [1.0, 0.95, 0.85],
+					"rimIntensity": 0.15,
+					"rimWidth": 0.25,
+					"rimSoftness": 0.03,
+					"outlineWidth": 0.004,
+					"outlineColor": [0.25, 0.2, 0.3],
+					"outlineBaseColorMix": 1.0,
 					"blendMode": "Normal",
 					"rasterizerType": "SolidBack",
 					"depthMode": "TestWrite",
 					"billboard": "None",
 					"receivesDecals": false,
 					"color": [0.45945948, 0.45945948, 0.45945948, 1.0],
-					"intensity": 1.0,
+					"intensity": 0.35,
 					"overrideMaterial": false,
 					"ambient": [0.2, 0.2, 0.2],
 					"baseColor": [1.0, 1.0, 1.0, 1.0],
@@ -372,7 +382,7 @@
 			"active": true,
 			"components": {
 				"Transform": {
-					"translation": [0.0, 2.0, 16.5],
+					"translation": [0.0, 2.0, 24.5],
 					"rotation": [0.0, 0.0, 0.0],
 					"scale": [1.0, 1.0, 1.0]
 				},
@@ -385,7 +395,7 @@
 					"shape": "Box",
 					"center": [0.0, 0.0, 0.0],
 					"physicMaterial": "",
-					"size": [34.0, 4.0, 1.0]
+					"size": [50.0, 4.0, 1.0]
 				}
 			}
 		},
@@ -396,7 +406,7 @@
 			"active": true,
 			"components": {
 				"Transform": {
-					"translation": [0.0, 2.0, -16.5],
+					"translation": [0.0, 2.0, -24.5],
 					"rotation": [0.0, 0.0, 0.0],
 					"scale": [1.0, 1.0, 1.0]
 				},
@@ -409,7 +419,7 @@
 					"shape": "Box",
 					"center": [0.0, 0.0, 0.0],
 					"physicMaterial": "",
-					"size": [34.0, 4.0, 1.0]
+					"size": [50.0, 4.0, 1.0]
 				}
 			}
 		},
@@ -420,7 +430,7 @@
 			"active": true,
 			"components": {
 				"Transform": {
-					"translation": [16.5, 2.0, 0.0],
+					"translation": [24.5, 2.0, 0.0],
 					"rotation": [0.0, 0.0, 0.0],
 					"scale": [1.0, 1.0, 1.0]
 				},
@@ -433,7 +443,7 @@
 					"shape": "Box",
 					"center": [0.0, 0.0, 0.0],
 					"physicMaterial": "",
-					"size": [1.0, 4.0, 34.0]
+					"size": [1.0, 4.0, 50.0]
 				}
 			}
 		},
@@ -444,7 +454,7 @@
 			"active": true,
 			"components": {
 				"Transform": {
-					"translation": [-16.5, 2.0, 0.0],
+					"translation": [-24.5, 2.0, 0.0],
 					"rotation": [0.0, 0.0, 0.0],
 					"scale": [1.0, 1.0, 1.0]
 				},
@@ -457,7 +467,7 @@
 					"shape": "Box",
 					"center": [0.0, 0.0, 0.0],
 					"physicMaterial": "",
-					"size": [1.0, 4.0, 34.0]
+					"size": [1.0, 4.0, 50.0]
 				}
 			}
 		},
