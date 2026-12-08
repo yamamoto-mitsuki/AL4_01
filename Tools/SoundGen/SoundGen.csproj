@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- ゲームの効果音・BGM を合成して wav に書き出す道具（ゲーム本体のビルドには入らない） -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>SoundGen</RootNamespace>
+  </PropertyGroup>
+
+</Project>
