@@ -10,6 +10,7 @@
 #include <HTTEngine/Scene/SceneManager.h>
 #include <HTTEngine/Scene/SceneTransition.h>
 #include <HTTEngine/Systems/Animation/TimelineSystem.h>
+#include <HTTEngine/Components/UI/UIStateComponent.h>
 #include <HTTEngine/Systems/UI/UIStateSystem.h>
 
 #include "Source/Scripts/Settings/InputActionNames.h"
@@ -34,6 +35,7 @@ void MenuBase::Start() {
 	isReady_ = false; // 最初の Update では入力を受けない
 	isDecided_ = false;
 	lastHovered_ = -1;
+	isMouseIgnored_ = false;
 	lastMousePosition_ = InputManager::GetMousePositionInWindow(); // 始めは「動いていない」にする
 	OnStart();
 }
@@ -46,17 +48,26 @@ void MenuBase::Update() {
 	}
 	selected_ = std::clamp(selected_, 0, static_cast<int>(std::ssize(items)) - 1); // 項目が減ったとき
 
-	// --- 入力を受けるか（最初の1フレーム・決めた後・幕の間は受けない）---
-	const bool canInput = isReady_ && !isDecided_ && !SceneTransition::IsBusy();
-	isReady_ = true;
+	// --- 入力を受けるか（最初の1フレーム・決めた後・幕の間・上に画面を重ねている間は受けない）---
+	// 重ねた画面が閉じたフレームも受けない（閉じたボタンで、下のメニューまで戻る・決めるにならないように。isReady_ を次のフレームまで false にしておく）
+	const bool isBlocked = IsInputBlocked();
+	const bool canInput = isReady_ && !isBlocked && !isDecided_ && !SceneTransition::IsBusy();
+	isReady_ = !isBlocked;
 	if (canInput && !HandleMouse(items)) {
 		HandleKeys(items);
 	}
+
+	// --- マウスの Hover を使うか（キーで選んだ後は、止まったマウスの下の項目が光らないように切る）---
+	ApplyMouseUse(items);
 
 	// --- 見た目：選んでいる項目にだけ Selected の印（UI State が Selected の Timeline を再生する）---
 	for (int i = 0; i < static_cast<int>(std::ssize(items)); ++i) {
 		UIStateSystem::SetSelected(items[i], i == selected_);
 	}
+
+	// --- 派生クラスの毎フレーム（設定画面の左右など）---
+	const Entity* selectedItem = EntityManager::Get(items[selected_]);
+	OnMenuUpdate((selectedItem != nullptr) ? std::string(selectedItem->name) : std::string(), canInput && !isDecided_);
 }
 
 // ===== 無効になった・消える：カーソルを元の頼みに戻す =====
@@ -78,6 +89,18 @@ void MenuBase::Fields(ComponentUI& ui) {
 //=============================================================================
 // ===== マウス =====
 bool MenuBase::HandleMouse(const std::vector<Handle<Entity>>& items) {
+	// --- マウスを動かしたか（キーで選んだ後に切っていたマウスは、動かしたら戻す）---
+	const Vector2 mouse = InputManager::GetMousePositionInWindow();
+	const bool isMouseMoved = (mouse.x != lastMousePosition_.x) || (mouse.y != lastMousePosition_.y);
+	lastMousePosition_ = mouse;
+	if (isMouseMoved) {
+		isMouseIgnored_ = false;
+	}
+	if (isMouseIgnored_) {
+		lastHovered_ = -1; // 戻したとき、乗っている項目をすぐ選べるように
+		return false;
+	}
+
 	int hovered = -1;
 	for (int i = 0; i < static_cast<int>(std::ssize(items)); ++i) {
 		// --- クリックした項目を決める（クリックは UI State が、上で押して上で離したのを見ている）---
@@ -93,9 +116,6 @@ bool MenuBase::HandleMouse(const std::vector<Handle<Entity>>& items) {
 	}
 	// --- 乗った項目を選ぶ（乗る項目が変わったときだけ。止まったマウスが、キーで選んだ所を取り戻さないように）---
 	// 音はマウスを動かしたときだけ（項目が出てくる動きで、止まったマウスの下の項目が変わったときは鳴らさない）
-	const Vector2 mouse = InputManager::GetMousePositionInWindow();
-	const bool isMouseMoved = (mouse.x != lastMousePosition_.x) || (mouse.y != lastMousePosition_.y);
-	lastMousePosition_ = mouse;
 	if (hovered >= 0 && hovered != lastHovered_ && hovered != selected_) {
 		selected_ = hovered;
 		if (isMouseMoved) {
@@ -119,6 +139,7 @@ void MenuBase::HandleKeys(const std::vector<Handle<Entity>>& items) {
 	}
 	if (selected_ != previous) {
 		MenuSounds::Play(MenuSound::Move); // 項目が1つで動かなかったときは鳴らさない
+		isMouseIgnored_ = true;            // マウスを動かすまで、マウスの下の項目を Hover で光らせない（選んでいる印が2つにならないように）
 	}
 	// --- 決める・戻る ---
 	if (GameInput::IsTriggered(InputActionNames::kUISubmit)) {
@@ -126,6 +147,17 @@ void MenuBase::HandleKeys(const std::vector<Handle<Entity>>& items) {
 	} else if (IsCancelTriggered() && OnCancel()) {
 		isDecided_ = true; // 閉じた（もう入力を受けない）
 		MenuSounds::Play(MenuSound::Back);
+	}
+}
+
+// ===== 項目の UI State の Use Mouse を書く =====
+// UI State は Hover を Selected より強く見せる。キーで選んだのにマウスが別の項目の上に止まっていると、
+// その項目も Hover の見た目になり、光る項目が2つになる。キーで選んだ後は、マウスを動かすまで Use Mouse を切る
+void MenuBase::ApplyMouseUse(const std::vector<Handle<Entity>>& items) const {
+	for (const Handle<Entity> item : items) {
+		if (UIStateComponent* state = EntityManager::Get<UIStateComponent>(item)) {
+			state->useMouse = !isMouseIgnored_;
+		}
 	}
 }
 
@@ -184,7 +216,7 @@ std::vector<Handle<Entity>> MenuBase::CollectItems() const {
 bool MenuBase::OpenScene(const std::string& sceneName) {
 	if (!SceneManager::HasScene(sceneName)) {
 		LogManager::Warning(std::format("メニュー：シーンがありません: {}", sceneName));
-		return false; // まだ作っていない（チュートリアルなど）。メニューはそのまま使える
+		return false; // まだ作っていないシーン。メニューはそのまま使える
 	}
 	return SceneTransition::LoadScene(sceneName);
 }

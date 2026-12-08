@@ -1,4 +1,6 @@
 #pragma once
+#include <string_view>
+
 #include <HTTEngine/Components/Gameplay/AttackTableComponent.h>
 #include <HTTEngine/Core/EnumTips.h>
 #include <HTTEngine/ECS/Script.h>
@@ -47,7 +49,7 @@ public:
 	void Start() override;
 	void Update() override;
 	void OnHitTaken(const HitInfo& hit) override;               // 攻撃を受けた（怯む種類なら怯む）
-	void OnTimelineEvent(const TimelineEvent& event) override; // 登場の演出のイベント（Animation・AnimationLoop・Face・Sound）
+	void OnTimelineEvent(const TimelineEvent& event) override; // 演出のイベント（Animation・AnimationLoop・Face・Sound・Effect）
 	void Fields(ComponentUI& ui) override;
 
 	// 顔の表情を変える

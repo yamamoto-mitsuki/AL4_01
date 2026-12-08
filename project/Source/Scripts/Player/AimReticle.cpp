@@ -1,5 +1,6 @@
 #include "AimReticle.h"
 
+#include <HTTEngine/Components/UI/ImageComponent.h>
 #include <HTTEngine/Components/UI/VectorShapeComponent.h>
 #include <HTTEngine/Graphics/Renderer/GameScreen.h>
 #include <HTTEngine/Input/InputManager.h>
@@ -37,6 +38,10 @@ void AimReticle::LateUpdate() {
 	// --- 出すか（反撃の間・倒れた後・操作を止めた後は消す。決めるのは PlayerController）---
 	const PlayerController* controller = player_.GetComponent<PlayerController>();
 	const bool isVisible = (controller == nullptr) || controller->CanAim(); // PlayerController が無ければ、いつも出す
+	// 見た目は Image（ネコ耳の絵）でも Vector Shape でもよい（付いている方を出し消しする）
+	if (ImageComponent* image = GetComponent<ImageComponent>()) {
+		image->enabled = isVisible;
+	}
 	if (VectorShapeComponent* shape = GetComponent<VectorShapeComponent>()) {
 		shape->enabled = isVisible;
 	}

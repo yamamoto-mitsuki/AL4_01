@@ -13,6 +13,7 @@
 struct ImpactEffect {
 	uint32_t prefab = 0; // 当たったところに出す Prefab
 	SoundCue sound;      // 当たった時に鳴らす音（壁・床に当たったときも）
+	float towardCamera = 0.0f; // 当たった所からカメラの方へこの距離（m）だけ手前に出す（当たった所は相手の当たり判定の芯＝体の中なので、そのままだと体に隠れる）
 };
 
 // ===== entityのImpactEffectのPrefabをpointに出し、音を鳴らす =====

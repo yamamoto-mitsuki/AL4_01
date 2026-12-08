@@ -34,6 +34,11 @@ protected:
 	virtual bool OnCancel() { return false; }
 	// 戻るを押したか（ふつうは UICancel だけ。ポーズ画面は、開いたボタンでも閉じられるように足す）
 	virtual bool IsCancelTriggered() const;
+	// 毎フレームの最後（選ぶ・決めるの後）。selectedName は選んでいる項目の Entity の名前、canInput は入力を受けてよいか
+	// 設定画面のように、選んだ項目の値を左右で変える・項目の見た目に値を出す画面が書く
+	virtual void OnMenuUpdate([[maybe_unused]] const std::string& selectedName, [[maybe_unused]] bool canInput) {}
+	// 入力を受けない間か（上に設定画面を重ねて開いている間など。true の間は選ぶ・決める・戻るを見ない）
+	virtual bool IsInputBlocked() const { return false; }
 
 	// ===== 派生クラスから使う =====
 	// 選ぶ項目を決める（多すぎる番号は、次の Update で項目の数に収める）
@@ -53,6 +58,8 @@ private:
 	void HandleKeys(const std::vector<Handle<Entity>>& items);
 	// index の項目を決める
 	void TryDecide(const std::vector<Handle<Entity>>& items, int index);
+	// 項目の UI State の Use Mouse を書く（キーで選んだ後、マウスを動かすまで切る）
+	void ApplyMouseUse(const std::vector<Handle<Entity>>& items) const;
 	// 決めた項目の上で、Decide Timeline を流す（選んでいなければ何もしない）
 	void PlayDecideTimeline(Handle<Entity> item) const;
 
@@ -64,7 +71,8 @@ private:
 	int lastHovered_ = -1;             // 前のフレームにマウスが乗っていた項目（-1：どれにも乗っていない）
 	Vector2 lastMousePosition_ = {0.0f, 0.0f}; // 前のフレームのマウスの位置（ウィンドウの中。動かしたときだけカーソルの音を鳴らす）
 	bool isReady_ = false;             // 入力を受けてよい（最初の1フレームは受けない。前の画面の決定ボタンで、そのまま決めないように）
-	bool isDecided_ = false;           // もう決めた（もう入力を受けない）
+	bool isMouseIgnored_ = false;      // キーで選んだ後、マウスを動かすまでマウスを見ない（止まったマウスの下の項目が光らないように）
+	bool isDecided_ = false;          // もう決めた（もう入力を受けない）
 	bool savedCursorVisible_ = true;   // OnEnable の前に頼まれていた「カーソルを出す」（OnDisable で戻す）
 	bool savedCursorConfined_ = false; // OnEnable の前に頼まれていた「カーソルを閉じ込める」（OnDisable で戻す）
 };

@@ -40,8 +40,9 @@
 				},
 				"ImpactEffect": {
 					"sound": "resources/sounds/se/player/se_hit.wav",
-					"soundVolume": 0.8,
-					"prefab": "resources/prefabs/PlayerBulletImpact.prefab"
+					"soundVolume": 0.4,
+					"prefab": "resources/prefabs/PlayerBulletImpact.prefab",
+					"towardCamera": 2.5
 				},
 				"Trail": {
 					"enabled": true,

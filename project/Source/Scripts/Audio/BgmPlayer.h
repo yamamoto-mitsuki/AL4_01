@@ -39,4 +39,5 @@ private:
 	// ===== 実行中だけの値 =====
 	uint32_t playHandle_ = 0; // 鳴らしている音の番号（0 は鳴らしていない）
 	bool isFadingOut_ = false; // 消している途中（幕で何度も消し始めないように）
+	bool wasTransitionBusy_ = false; // 前のフレームで幕が動いていたか（閉じ始めた瞬間を見分ける）
 };

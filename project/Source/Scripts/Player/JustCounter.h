@@ -2,6 +2,7 @@
 #include <array>
 #include <optional>
 
+#include <HTTEngine/Core/EnumTips.h>
 #include <HTTEngine/ECS/Script.h>
 #include <HTTEngine/Systems/Combat/HitSystem.h>
 
@@ -11,6 +12,8 @@
 // ジャスト反撃の流れを受け持つ（スロー・カメラ・縮む輪の判定・撃つ）
 //=============================================================================
 // 入口：PlayerController が回避ジャンプを始めた瞬間に HitSystem::TryConsumeJust し、ジャストなら Begin を呼ぶ
+// Auto Counter（既定）：その場で Auto Judge の判定の弾を撃って終わる（スロー・反撃用のカメラ〈グレー〉・輪・頂点で止まる体は使わない）
+// Auto Counter を外すと、頂点で止まってスローの中の輪に Fire を合わせる手動の反撃になる
 // 体（跳ぶ・頂点で止まる・向く・アニメ・無敵）は PlayerController、輪と文字の見た目は JustCounterView が受け持つ
 
 // ===== 反撃の流れの段階 =====
@@ -28,6 +31,17 @@ enum class CounterJudge {
 	Miss,  // 外した・早すぎ・押さなかった
 };
 inline constexpr size_t kCounterJudgeCount = 4; // 判定の数（CounterJudge の数）
+
+// 選択肢ごとの説明（Inspector の Auto Judge で、選択肢にマウスを乗せると出る）
+constexpr auto EnumTips(CounterJudge) {
+	using enum CounterJudge;
+	return MakeEnumTips<CounterJudge>({
+	    {Just, "ぴったり"},
+	    {Great, "近い"},
+	    {Good, "少しずれた"},
+	    {Miss, "外した"},
+	});
+}
 
 // ===== 判定ごとに撃つ弾 =====
 struct CounterReward {
@@ -50,7 +64,8 @@ public:
 	/// ジャスト反撃を始める
 	/// </summary>
 	/// <param name="just">よけた攻撃</param>
-	/// <returns>始めたか（もう反撃の途中・Inspector の入れ忘れ・相手が居ないなら false。体は普通の回避のまま）</returns>
+	/// <returns>始めたか（もう反撃の途中・Inspector の入れ忘れ・相手が居ないなら false。体は普通の回避のまま）
+	/// <para>Auto Counter なら、true でもその場で撃ち終わっている（IsActive は false。体は普通の回避のまま）</para></returns>
 	bool Begin(const JustCandidate& just);
 
 	// ===== ゲッター（PlayerController・JustCounterView が読む）=====
@@ -78,13 +93,15 @@ private:
 	GameObject counterCamera_;         // 反撃用のカメラ（無効にして置く。反撃の間だけ有効にする）
 	GameObject counterPoint_;          // 弾と反撃用のカメラが狙う点を書く Entity
 	uint32_t counterBulletPrefab_ = 0; // 反撃で撃つ弾の Prefab
+	bool autoCounter_ = true;                     // ジャスト回避したら、その場で自動で撃つ（スロー・カメラ・グレー・輪なし）
+	CounterJudge autoJudge_ = CounterJudge::Just; // 自動で撃つときの判定（弾の数・倍率・音・文字はこの判定の物）
 	float slowTimeScale_ = 0.2f;       // 輪の間のスローの速さ（1 で普通）
 	float ringSeconds_ = 0.8f;         // 輪が出てから押す時までの秒（止めない時間。スローの速さで変わらない）
 	float justWindow_ = 0.05f;         // 押す時からこの秒のずれまで Just
 	float greatWindow_ = 0.1f;         // この秒のずれまで Great
 	float goodWindow_ = 0.2f;          // この秒のずれまで Good（遅れてこの秒を過ぎたら、押さなくても Miss）
 	std::array<CounterReward, kCounterJudgeCount> rewards_ = {{
-	    {8, 3.0f}, // Just
+	    {6, 2.5f}, // Just（自動の反撃もこれ。6 発 × 2.5 × 弾 2 = 30）
 	    {6, 2.0f}, // Great
 	    {4, 1.5f}, // Good
 	    {2, 0.5f}, // Miss
@@ -101,5 +118,5 @@ private:
 	float savedTimeScale_ = 1.0f;                     // スローにする前のゲームの時間の速さ（戻すときに使う）
 	std::optional<CounterJudge> lastJudge_;           // 最後の判定
 	float timeSinceResult_ = 0.0f;                    // 最後の判定からの秒（止めない時間）
-	std::array<int, kCounterJudgeCount> judgeCounts_ = {}; // 判定ごとの回数（TutorialDirector が読む。後で戦いの記録にも使う）
+	std::array<int, kCounterJudgeCount> judgeCounts_ = {}; // 判定ごとの回数（後で戦いの記録に使う）
 };

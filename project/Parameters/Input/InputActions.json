@@ -45,6 +45,40 @@
             ]
         },
         {
+            "name": "Finish",
+            "label": "とどめ",
+            "group": "射撃",
+            "context": "Gameplay",
+            "tooltip": "ボスを倒した後の「とどめをさせ！」で、とどめを刺す（押した瞬間）",
+            "bindings": [
+                "Key.Enter",
+                "Pad.RightThumb"
+            ]
+        },
+        {
+            "name": "SkipA",
+            "label": "スキップ（1つ目）",
+            "group": "ムービー",
+            "context": "Gameplay",
+            "tooltip": "ムービーのスキップ。SkipB と同時に押す（片方だけでは飛ばない）",
+            "bindings": [
+                "Key.LeftShift",
+                "Key.RightShift",
+                "Pad.LeftShoulder"
+            ]
+        },
+        {
+            "name": "SkipB",
+            "label": "スキップ（2つ目）",
+            "group": "ムービー",
+            "context": "Gameplay",
+            "tooltip": "ムービーのスキップ。SkipA と同時に押す（片方だけでは飛ばない）",
+            "bindings": [
+                "Key.Enter",
+                "Pad.RightShoulder"
+            ]
+        },
+        {
             "name": "AimMouse",
             "label": "照準（マウス）",
             "group": "射撃",
@@ -120,6 +154,42 @@
                 "Key.S",
                 "Pad.DpadDown",
                 "Pad.LeftStickY:-Y"
+            ]
+        },
+        {
+            "name": "UILeft",
+            "label": "値を下げる",
+            "group": "メニュー",
+            "context": "UI",
+            "tooltip": "設定画面で、選んでいる項目の値を下げる（押した瞬間。スティックは倒した瞬間）",
+            "accepts": [
+                "Key",
+                "PadButton",
+                "PadAxis"
+            ],
+            "bindings": [
+                "Key.Left",
+                "Key.A",
+                "Pad.DpadLeft",
+                "Pad.LeftStickX:-X"
+            ]
+        },
+        {
+            "name": "UIRight",
+            "label": "値を上げる",
+            "group": "メニュー",
+            "context": "UI",
+            "tooltip": "設定画面で、選んでいる項目の値を上げる（押した瞬間。スティックは倒した瞬間）",
+            "accepts": [
+                "Key",
+                "PadButton",
+                "PadAxis"
+            ],
+            "bindings": [
+                "Key.Right",
+                "Key.D",
+                "Pad.DpadRight",
+                "Pad.LeftStickX:+X"
             ]
         },
         {

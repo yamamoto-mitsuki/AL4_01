@@ -16,11 +16,12 @@ namespace {
 constexpr int kFrameWalkA = 0; // 歩く 1
 constexpr int kFrameWalkB = 1; // 歩く 2
 constexpr int kFrameGrab = 2;  // しがみつく（正面・前足を上げる）
-constexpr int kFrameRun = 3;   // 走る（飛びつく・跳びのく）
+constexpr int kFrameRun = 3;   // 走る（跳びのく）
 
 constexpr float kSpawnMargin = 70.0f;    // 画面の外のこの距離から歩いて入ってくる（ピクセル。絵の半分より大きく）
 constexpr float kSpawnHeightRate = 0.7f; // 左右から入るとき、上下のどこまでから入るか（画面の半分の高さに対する割合。上の体力のバーに重ねない）
 constexpr float kMinDistance = 0.001f;   // これより近いと向きが決まらない
+constexpr float kWaitRadiusRate = 2.5f;  // ほかの猫がしがみついている間は、Catch Radius のこの倍の所で待つ
 
 // ===== 長さ =====
 float LengthOf(const Vector2& v) { return std::sqrt(v.x * v.x + v.y * v.y); }
@@ -53,7 +54,7 @@ void CursorCat::Update() {
 	// --- 戦いの前・勝ち負けが決まった後・倒れた：出ない（戦いが始まったら画面の外から入ってくる）---
 	const PlayerController* controller = player_.GetComponent<PlayerController>();
 	const bool isBattling = (controller == nullptr) || (controller->IsControlEnabled() && controller->GetState() != PlayerState::Down);
-	if (!isBattling) {
+	if (!isBattling || IsWaitingForCall()) { // 呼ばれるのを待っている猫も出ない
 		if (state_ != CursorCatState::Hidden) {
 			Hide();
 		}
@@ -84,12 +85,6 @@ void CursorCat::Update() {
 	switch (state_) {
 	case CursorCatState::Walk:
 		UpdateWalk(deltaTime, aimPixel);
-		break;
-	case CursorCatState::Crouch:
-		UpdateCrouch(aimPixel);
-		break;
-	case CursorCatState::Pounce:
-		UpdatePounce(deltaTime, aimPixel);
 		break;
 	case CursorCatState::Grab:
 		UpdateGrab(aimPixel);
@@ -130,15 +125,22 @@ void CursorCat::Appear() {
 	ChangeState(CursorCatState::Walk);
 }
 
-// ===== 照準へ歩く =====
+// ===== 照準へ歩く：いつも同じ速さ（近づいても飛びついて速くならない）。届いたら捕まえる =====
 void CursorCat::UpdateWalk(float deltaTime, const Vector2& aim) {
 	const Vector2 toAim = {aim.x - position_.x, aim.y - position_.y};
 	const float distance = LengthOf(toAim);
 	FaceToward(aim);
 
-	// --- 近づいたら身をかがめる ---
-	if (distance <= pounceDistance_) {
-		ChangeState(CursorCatState::Crouch);
+	// --- ほかの猫がしがみついている：近くで待つ（2 匹で重ならないように）---
+	if (IsOtherCatGrabbing() && distance <= catchRadius_ * kWaitRadiusRate) {
+		return;
+	}
+
+	// --- 捕まえた：照準を止める ---
+	if (distance <= catchRadius_) {
+		ChangeState(CursorCatState::Grab);
+		SetAimFrozen(true);
+		GameSound::Play(grabSound_);
 		return;
 	}
 
@@ -146,41 +148,6 @@ void CursorCat::UpdateWalk(float deltaTime, const Vector2& aim) {
 	const float step = (std::min)(walkSpeed_ * deltaTime, distance);
 	position_.x += toAim.x / distance * step;
 	position_.y += toAim.y / distance * step;
-}
-
-// ===== 身をかがめる：終わった時の照準の方へ飛びつく =====
-void CursorCat::UpdateCrouch(const Vector2& aim) {
-	FaceToward(aim);
-	// --- 早期リターン ---
-	if (stateTime_ < crouchSeconds_) {
-		return;
-	}
-
-	// --- 飛びつく ---
-	const Vector2 toAim = {aim.x - position_.x, aim.y - position_.y};
-	const float distance = LengthOf(toAim);
-	moveDirection_ = (distance > kMinDistance) ? Vector2{toAim.x / distance, toAim.y / distance} : Vector2{isFacingRight_ ? 1.0f : -1.0f, 0.0f};
-	ChangeState(CursorCatState::Pounce);
-}
-
-// ===== 飛びつく：照準に届いたら捕まえる・外れたらまた歩く =====
-void CursorCat::UpdatePounce(float deltaTime, const Vector2& aim) {
-	position_.x += moveDirection_.x * pounceSpeed_ * deltaTime;
-	position_.y += moveDirection_.y * pounceSpeed_ * deltaTime;
-
-	// --- 捕まえた：照準を止める ---
-	const Vector2 toAim = {aim.x - position_.x, aim.y - position_.y};
-	if (LengthOf(toAim) <= catchRadius_) {
-		ChangeState(CursorCatState::Grab);
-		SetAimFrozen(true);
-		GameSound::Play(grabSound_);
-		return;
-	}
-
-	// --- 外れた ---
-	if (stateTime_ >= pounceSeconds_) {
-		ChangeState(CursorCatState::Walk);
-	}
 }
 
 // ===== しがみつく：Grab Seconds たったら離れる =====
@@ -249,9 +216,22 @@ void CursorCat::Hide() {
 
 // ===== 照準を止める・戻す =====
 void CursorCat::SetAimFrozen(bool isFrozen) const {
+	if (!isFrozen && IsOtherCatGrabbing()) {
+		return; // ほかの猫がまだしがみついている（止めたまま）
+	}
 	if (PlayerAim* aim = player_ ? player_.GetComponent<PlayerAim>() : nullptr) {
 		aim->SetMoveScale(isFrozen ? 0.0f : 1.0f);
 	}
+}
+
+// ===== ほかの猫が照準にしがみついているか =====
+bool CursorCat::IsOtherCatGrabbing() const {
+	for (const CursorCat* cat : FindObjectsOfType<CursorCat>()) {
+		if (cat != this && cat->state_ == CursorCatState::Grab) {
+			return true;
+		}
+	}
+	return false;
 }
 
 // ===== 照準の方を向く =====
@@ -273,17 +253,11 @@ void CursorCat::ApplyLook() {
 
 	// --- コマ ---
 	const bool isWalkB = walkFrameSeconds_ > 0.0f && static_cast<int>(animTime_ / walkFrameSeconds_) % 2 == 1;
-	float squash = 1.0f;
 	float angle = 0.0f;
 	switch (state_) {
 	case CursorCatState::Walk:
 		image->frame = isWalkB ? kFrameWalkB : kFrameWalkA;
 		break;
-	case CursorCatState::Crouch:
-		image->frame = kFrameWalkA;
-		squash = crouchSquash_;
-		break;
-	case CursorCatState::Pounce:
 	case CursorCatState::Retreat:
 		image->frame = kFrameRun;
 		break;
@@ -302,7 +276,7 @@ void CursorCat::ApplyLook() {
 	transform.translation.x = position_.x;
 	transform.translation.y = position_.y;
 	SetEulerAngles(transform, {0.0f, 0.0f, angle});
-	transform.scale = {baseScale_.x, baseScale_.y * squash, baseScale_.z};
+	transform.scale = baseScale_;
 }
 
 
@@ -311,12 +285,9 @@ void CursorCat::ApplyLook() {
 //=============================================================================
 void CursorCat::Fields(ComponentUI& ui) {
 	ui.Field("Player###player", player_, Tip("追いかける照準を持つプレイヤー（PlayerAim を付けた Entity）"));
+	ui.Field("Wait For Call###waitForCall", waitForCall_, Tip("呼ばれるまで出ない（ボスの攻撃部品 CallCursorCat で呼ぶ 2 匹目）。外すと、戦いが始まったら出る"));
 	// --- 追いかける ---
 	ui.Field("Walk Speed###walkSpeed", walkSpeed_, AtLeast(0.0f).Tip("歩く速さ（ピクセル／秒）"));
-	ui.Field("Pounce Distance###pounceDistance", pounceDistance_, AtLeast(0.0f).Tip("照準がこの距離（ピクセル）より近づいたら、身をかがめて飛びつく"));
-	ui.Field("Crouch Seconds###crouchSeconds", crouchSeconds_, AtLeast(0.0f).Tip("飛びつく前に身をかがめる秒（飛びつく合図。この間に照準を逃がせる）"));
-	ui.Field("Pounce Speed###pounceSpeed", pounceSpeed_, AtLeast(0.0f).Tip("飛びつく速さ（ピクセル／秒）"));
-	ui.Field("Pounce Seconds###pounceSeconds", pounceSeconds_, AtLeast(0.0f).Tip("飛びつく長さ（秒。外れたらまた歩く）"));
 	ui.Field("Catch Radius###catchRadius", catchRadius_, AtLeast(0.0f).Tip("照準がこの距離（ピクセル）に入ったら捕まえる"));
 	// --- しがみつく ---
 	ui.Field("Grab Seconds###grabSeconds", grabSeconds_, AtLeast(0.0f).Tip("しがみつく秒（この間、照準がその場で止まる）"));
@@ -328,7 +299,6 @@ void CursorCat::Fields(ComponentUI& ui) {
 	ui.Field("Screen Margin###screenMargin", screenMargin_, AtLeast(0.0f).Tip("跳びのく時、画面の端からこれだけ内側で止まる（ピクセル）"));
 	// --- 見た目 ---
 	ui.Field("Walk Frame Seconds###walkFrameSeconds", walkFrameSeconds_, AtLeast(0.0f).Tip("歩くコマを替える秒"));
-	ui.Field("Crouch Squash###crouchSquash", crouchSquash_, AtLeast(0.0f).Tip("身をかがめた時の縦の大きさの倍率"));
 	ui.Field("Grab Wobble Angle###grabWobbleAngle", grabWobbleAngle_, AtLeast(0.0f).Tip("しがみついている間に揺れる角度（度）"));
 	ui.Field("Grab Wobble Speed###grabWobbleSpeed", grabWobbleSpeed_, AtLeast(0.0f).Tip("揺れる速さ（ラジアン／秒）"));
 	// --- 音 ---

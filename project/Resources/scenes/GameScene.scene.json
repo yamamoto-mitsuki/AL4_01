@@ -211,8 +211,8 @@
 					"height ": 4.4
 				},
 				"Health": {
-					"maxHealth": 100.0,
-					"health": 100.0,
+					"maxHealth": 300.0,
+					"health": 300.0,
 					"invincible": false,
 					"invincibleAfterHit": 0.0,
 					"immuneTypes": 0
@@ -540,33 +540,27 @@
 					"Enabled": true,
 					"player": 18404052429168653556
 				},
-				"Vector Shape": {
+				"Image": {
 					"enabled": true,
-					"shape": "Ring",
-					"size": [48.0, 48.0],
+					"texture": "resources/textures/reticle_cat.png",
+					"color": [1.0, 1.0, 1.0, 1.0],
+					"size": [60.0, 60.0],
 					"anchor": "Center",
 					"pivot": [0.5, 0.5],
+					"fill": 1.0,
 					"order": 100,
+					"flipX": false,
+					"flipY": false,
 					"blend": "Normal",
-					"cornerRadius": [16.0, 16.0, 16.0, 16.0],
-					"ringThickness": 4.0,
-					"skewAngle": 20.0,
-					"style": "Fill",
-					"color": [1.0, 1.0, 1.0, 1.0],
-					"strokeWidth": 4.0,
-					"strokeAlign": "Inside",
-					"strokeColor": [0.0, 0.0, 0.0, 1.0],
-					"strokeUsesGradient": false,
-					"gradient": "None",
-					"gradientColor": [0.3, 0.6, 1.0, 1.0],
-					"gradientRange": [0.0, 1.0],
-					"gradientAngle": 0.0,
-					"gauge": "None",
-					"gaugeAmount": 1.0,
-					"gaugeDirection": "LeftToRight",
-					"gaugeStartAngle": 0.0,
-					"gaugeSweep": 360.0,
-					"gaugeClockwise": true
+					"tiled": false,
+					"tileSize": [0.0, 0.0],
+					"tileOffset": [0.0, 0.0],
+					"columns": 1,
+					"rows": 1,
+					"frame": 0,
+					"useRect": false,
+					"rectPosition": [0.0, 0.0],
+					"rectSize": [0.0, 0.0]
 				}
 			}
 		},
@@ -820,6 +814,720 @@
 			}
 		},
 		{
+			"id": 5400000000000000010,
+			"name": "Phase Camera",
+			"parent": 0,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [-5.5, 2.2, 2.5],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
+				},
+				"Camera": {
+					"fovY": 50.0,
+					"nearZ": 0.1,
+					"farZ": 1000.0,
+					"priority": -10,
+					"backgroundType": "Skybox",
+					"timeMode": "Game"
+				},
+				"Camera Look At": {
+					"enabled": true,
+					"target": 11760217611290104191,
+					"offset": [0.0, 3.0, 0.0],
+					"screenPosition": [0.0, 0.0],
+					"smoothTime": 0.0
+				},
+				"Camera Volume": {
+					"enabled": true,
+					"weight": 1.0,
+					"focus": "LookAtTarget",
+					"focusDistance": 10.0,
+					"focusRangeOverride": true,
+					"focusRange": 4.0,
+					"farTransitionOverride": true,
+					"farTransition": 10.0,
+					"nearTransitionOverride": true,
+					"nearTransition": 1.5,
+					"maxBlurOverride": true,
+					"maxBlur": 5.0,
+					"bloomIntensityOverride": true,
+					"bloomIntensity": 0.9,
+					"lensAberrationOverride": true,
+					"lensAberration": 0.0,
+					"lensRadialBlurOverride": true,
+					"lensRadialBlur": 0.0,
+					"lensVignetteOverride": true,
+					"lensVignette": 0.55,
+					"exposureOverride": true,
+					"exposure": 1.0,
+					"saturationOverride": true,
+					"saturation": 1.0
+				}
+			}
+		},
+		{
+			"id": 5400000000000000011,
+			"name": "Phase Fade",
+			"parent": 0,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [0.0, 0.0, 0.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
+				},
+				"Image": {
+					"enabled": true,
+					"texture": "",
+					"color": [0.0, 0.0, 0.0, 0.0],
+					"size": [4000.0, 4000.0],
+					"anchor": "Center",
+					"pivot": [0.5, 0.5],
+					"fill": 1.0,
+					"order": 900,
+					"flipX": false,
+					"flipY": false,
+					"blend": "Normal",
+					"tiled": false,
+					"tileSize": [0.0, 0.0],
+					"tileOffset": [0.0, 0.0],
+					"columns": 1,
+					"rows": 1,
+					"frame": 0,
+					"useRect": false,
+					"rectPosition": [0.0, 0.0],
+					"rectSize": [0.0, 0.0]
+				}
+			}
+		},
+		{
+			"id": 5400000000000000012,
+			"name": "Phase Camera Close",
+			"parent": 0,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [-4.5, 1.6, 2.4],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
+				},
+				"Camera": {
+					"fovY": 45.0,
+					"nearZ": 0.1,
+					"farZ": 1000.0,
+					"priority": -10,
+					"backgroundType": "Skybox",
+					"timeMode": "Game"
+				},
+				"Camera Look At": {
+					"enabled": true,
+					"target": 11760217611290104191,
+					"offset": [0.0, 3.6, 0.0],
+					"screenPosition": [0.0, 0.0],
+					"smoothTime": 0.0
+				},
+				"Camera Volume": {
+					"enabled": true,
+					"weight": 1.0,
+					"focus": "LookAtTarget",
+					"focusDistance": 10.0,
+					"focusRangeOverride": true,
+					"focusRange": 1.5,
+					"farTransitionOverride": true,
+					"farTransition": 4.0,
+					"nearTransitionOverride": true,
+					"nearTransition": 1.5,
+					"maxBlurOverride": true,
+					"maxBlur": 10.0,
+					"bloomIntensityOverride": true,
+					"bloomIntensity": 0.9,
+					"lensAberrationOverride": true,
+					"lensAberration": 0.0,
+					"lensRadialBlurOverride": true,
+					"lensRadialBlur": 0.0,
+					"lensVignetteOverride": true,
+					"lensVignette": 0.7,
+					"exposureOverride": true,
+					"exposure": 1.0,
+					"saturationOverride": true,
+					"saturation": 1.0
+				}
+			}
+		},
+		{
+			"id": 5400000000000000013,
+			"name": "Phase Dim",
+			"parent": 0,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [0.0, 0.0, 0.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
+				},
+				"Image": {
+					"enabled": true,
+					"texture": "",
+					"color": [0.18, 0.02, 0.3, 0.0],
+					"size": [4000.0, 4000.0],
+					"anchor": "Center",
+					"pivot": [0.5, 0.5],
+					"fill": 1.0,
+					"order": 880,
+					"flipX": false,
+					"flipY": false,
+					"blend": "Normal",
+					"tiled": false,
+					"tileSize": [0.0, 0.0],
+					"tileOffset": [0.0, 0.0],
+					"columns": 1,
+					"rows": 1,
+					"frame": 0,
+					"useRect": false,
+					"rectPosition": [0.0, 0.0],
+					"rectSize": [0.0, 0.0]
+				}
+			}
+		},
+		{
+			"id": 5400000000000000014,
+			"name": "Phase Letterbox Top",
+			"parent": 0,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [0.0, 90.0, 0.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
+				},
+				"Image": {
+					"enabled": true,
+					"texture": "",
+					"color": [0.0, 0.0, 0.0, 1.0],
+					"size": [4000.0, 180.0],
+					"anchor": "Top",
+					"pivot": [0.5, 0.5],
+					"fill": 1.0,
+					"order": 890,
+					"flipX": false,
+					"flipY": false,
+					"blend": "Normal",
+					"tiled": false,
+					"tileSize": [0.0, 0.0],
+					"tileOffset": [0.0, 0.0],
+					"columns": 1,
+					"rows": 1,
+					"frame": 0,
+					"useRect": false,
+					"rectPosition": [0.0, 0.0],
+					"rectSize": [0.0, 0.0]
+				}
+			}
+		},
+		{
+			"id": 5400000000000000015,
+			"name": "Phase Letterbox Bottom",
+			"parent": 0,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [0.0, -90.0, 0.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
+				},
+				"Image": {
+					"enabled": true,
+					"texture": "",
+					"color": [0.0, 0.0, 0.0, 1.0],
+					"size": [4000.0, 180.0],
+					"anchor": "Bottom",
+					"pivot": [0.5, 0.5],
+					"fill": 1.0,
+					"order": 890,
+					"flipX": false,
+					"flipY": false,
+					"blend": "Normal",
+					"tiled": false,
+					"tileSize": [0.0, 0.0],
+					"tileOffset": [0.0, 0.0],
+					"columns": 1,
+					"rows": 1,
+					"frame": 0,
+					"useRect": false,
+					"rectPosition": [0.0, 0.0],
+					"rectSize": [0.0, 0.0]
+				}
+			}
+		},
+		{
+			"id": 5400000000000000020,
+			"name": "Finish Camera Player",
+			"parent": 0,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [-7.0, 0.8, -1.5],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
+				},
+				"Camera": {
+					"fovY": 40.0,
+					"nearZ": 0.1,
+					"farZ": 1000.0,
+					"priority": -10,
+					"backgroundType": "Skybox",
+					"timeMode": "Game"
+				},
+				"Camera Look At": {
+					"enabled": true,
+					"target": 18404052429168653556,
+					"offset": [0.0, 0.9, 0.0],
+					"screenPosition": [0.0, 0.0],
+					"smoothTime": 0.0
+				},
+				"Camera Volume": {
+					"enabled": true,
+					"weight": 1.0,
+					"focus": "LookAtTarget",
+					"focusDistance": 10.0,
+					"focusRangeOverride": true,
+					"focusRange": 1.2,
+					"farTransitionOverride": true,
+					"farTransition": 4.0,
+					"nearTransitionOverride": true,
+					"nearTransition": 1.0,
+					"maxBlurOverride": true,
+					"maxBlur": 8.0,
+					"bloomIntensityOverride": true,
+					"bloomIntensity": 1.0,
+					"lensAberrationOverride": true,
+					"lensAberration": 0.0,
+					"lensRadialBlurOverride": true,
+					"lensRadialBlur": 0.0,
+					"lensVignetteOverride": true,
+					"lensVignette": 0.6,
+					"exposureOverride": true,
+					"exposure": 1.0,
+					"saturationOverride": true,
+					"saturation": 1.0
+				}
+			}
+		},
+		{
+			"id": 5400000000000000021,
+			"name": "Finish Camera Boss",
+			"parent": 0,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [-2.0, 1.5, 3.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
+				},
+				"Camera": {
+					"fovY": 45.0,
+					"nearZ": 0.1,
+					"farZ": 1000.0,
+					"priority": -10,
+					"backgroundType": "Skybox",
+					"timeMode": "Game"
+				},
+				"Camera Look At": {
+					"enabled": true,
+					"target": 11760217611290104191,
+					"offset": [0.0, 2.4, 0.0],
+					"screenPosition": [0.0, 0.0],
+					"smoothTime": 0.0
+				},
+				"Camera Volume": {
+					"enabled": true,
+					"weight": 1.0,
+					"focus": "LookAtTarget",
+					"focusDistance": 10.0,
+					"focusRangeOverride": true,
+					"focusRange": 3.0,
+					"farTransitionOverride": true,
+					"farTransition": 8.0,
+					"nearTransitionOverride": true,
+					"nearTransition": 1.5,
+					"maxBlurOverride": true,
+					"maxBlur": 6.0,
+					"bloomIntensityOverride": true,
+					"bloomIntensity": 1.0,
+					"lensAberrationOverride": true,
+					"lensAberration": 0.0,
+					"lensRadialBlurOverride": true,
+					"lensRadialBlur": 0.0,
+					"lensVignetteOverride": true,
+					"lensVignette": 0.55,
+					"exposureOverride": true,
+					"exposure": 1.0,
+					"saturationOverride": true,
+					"saturation": 1.0
+				}
+			}
+		},
+		{
+			"id": 5500000000000000030,
+			"name": "Finish Prompt",
+			"parent": 0,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [0.0, 60.0, 0.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
+				},
+				"Alpha Group": {
+					"enabled": true,
+					"alpha": 0.0
+				},
+				"FinishPrompt": {
+					"Enabled": true,
+					"startScale": 3.2,
+					"slamSeconds": 0.45,
+					"fadeInSeconds": 0.12,
+					"pulseAmount": 0.06,
+					"pulseSeconds": 0.7,
+					"iconBounce": 0.12,
+					"hideSeconds": 0.25,
+					"hideScale": 1.5,
+					"showSound": "resources/sounds/se/finish/se_finish_prompt.wav",
+					"showSoundVolume": 1.0
+				}
+			}
+		},
+		{
+			"id": 5500000000000000031,
+			"name": "Band",
+			"parent": 5500000000000000030,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [0.0, 0.0, 0.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
+				},
+				"Image": {
+					"enabled": true,
+					"texture": "",
+					"color": [0.12, 0.03, 0.2, 0.55],
+					"size": [4000.0, 190.0],
+					"anchor": "Center",
+					"pivot": [0.5, 0.5],
+					"fill": 1.0,
+					"order": 850,
+					"flipX": false,
+					"flipY": false,
+					"blend": "Normal",
+					"tiled": false,
+					"tileSize": [0.0, 0.0],
+					"tileOffset": [0.0, 0.0],
+					"columns": 1,
+					"rows": 1,
+					"frame": 0,
+					"useRect": false,
+					"rectPosition": [0.0, 0.0],
+					"rectSize": [0.0, 0.0]
+				}
+			}
+		},
+		{
+			"id": 5500000000000000032,
+			"name": "Icon",
+			"parent": 5500000000000000030,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [-470.0, 0.0, 0.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
+				},
+				"Image": {
+					"enabled": true,
+					"texture": "resources/textures/finish_icons.png",
+					"color": [1.0, 1.0, 1.0, 1.0],
+					"size": [165.0, 110.0],
+					"anchor": "Center",
+					"pivot": [0.5, 0.5],
+					"fill": 1.0,
+					"order": 862,
+					"flipX": false,
+					"flipY": false,
+					"blend": "Normal",
+					"tiled": false,
+					"tileSize": [0.0, 0.0],
+					"tileOffset": [0.0, 0.0],
+					"columns": 2,
+					"rows": 1,
+					"frame": 0,
+					"useRect": false,
+					"rectPosition": [0.0, 0.0],
+					"rectSize": [0.0, 0.0]
+				}
+			}
+		},
+		{
+			"id": 5500000000000000033,
+			"name": "Text",
+			"parent": 5500000000000000030,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [80.0, 0.0, 0.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
+				},
+				"Text": {
+					"enabled": true,
+					"text": "とどめをさせ！",
+					"font": "resources/fonts/DelaGothicOne-Regular.ttf",
+					"fontSize": 110.0,
+					"color": [1.0, 0.86, 0.3, 1.0],
+					"align": "Center",
+					"anchor": "Center",
+					"pivot": [0.5, 0.5],
+					"lineSpacing": 1.0,
+					"letterSpacing": 4.0,
+					"order": 861,
+					"blend": "Normal",
+					"outlineWidth": 8.0,
+					"outlineColor": [0.23, 0.11, 0.32, 1.0],
+					"shadow": true,
+					"shadowOffset": [7.0, -7.0],
+					"shadowColor": [0.0, 0.0, 0.0, 0.6],
+					"glowWidth": 14.0,
+					"glowColor": [1.0, 0.45, 0.8, 0.7],
+					"shine": true,
+					"shineColor": [1.0, 1.0, 1.0, 0.9],
+					"shineWidth": 28.0,
+					"shineDuration": 0.5,
+					"shineInterval": 1.2,
+					"motion": "None",
+					"motionAmount": 0.0,
+					"motionSpeed": 1.0,
+					"motionSpread": 0.1
+				}
+			}
+		},
+		{
+			"id": 5500000000000000040,
+			"name": "Skip Guide",
+			"parent": 0,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [-250.0, 64.0, 0.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
+				},
+				"Alpha Group": {
+					"enabled": true,
+					"alpha": 0.0
+				},
+				"SkipGuide": {
+					"Enabled": true,
+					"showSeconds": 3.0,
+					"fadeInSeconds": 0.15,
+					"fadeOutSeconds": 0.4,
+					"pressScale": 0.85
+				}
+			}
+		},
+		{
+			"id": 5500000000000000041,
+			"name": "Plate",
+			"parent": 5500000000000000040,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [0.0, 0.0, 0.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
+				},
+				"Image": {
+					"enabled": true,
+					"texture": "",
+					"color": [0.1, 0.03, 0.18, 0.65],
+					"size": [450.0, 88.0],
+					"anchor": "BottomRight",
+					"pivot": [0.5, 0.5],
+					"fill": 1.0,
+					"order": 960,
+					"flipX": false,
+					"flipY": false,
+					"blend": "Normal",
+					"tiled": false,
+					"tileSize": [0.0, 0.0],
+					"tileOffset": [0.0, 0.0],
+					"columns": 1,
+					"rows": 1,
+					"frame": 0,
+					"useRect": false,
+					"rectPosition": [0.0, 0.0],
+					"rectSize": [0.0, 0.0]
+				}
+			}
+		},
+		{
+			"id": 5500000000000000042,
+			"name": "Icon A",
+			"parent": 5500000000000000040,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [-150.0, 0.0, 0.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
+				},
+				"Image": {
+					"enabled": true,
+					"texture": "resources/textures/skip_icons.png",
+					"color": [1.0, 1.0, 1.0, 1.0],
+					"size": [105.0, 70.0],
+					"anchor": "BottomRight",
+					"pivot": [0.5, 0.5],
+					"fill": 1.0,
+					"order": 961,
+					"flipX": false,
+					"flipY": false,
+					"blend": "Normal",
+					"tiled": false,
+					"tileSize": [0.0, 0.0],
+					"tileOffset": [0.0, 0.0],
+					"columns": 4,
+					"rows": 1,
+					"frame": 0,
+					"useRect": false,
+					"rectPosition": [0.0, 0.0],
+					"rectSize": [0.0, 0.0]
+				}
+			}
+		},
+		{
+			"id": 5500000000000000043,
+			"name": "Plus",
+			"parent": 5500000000000000040,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [-80.0, 0.0, 0.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
+				},
+				"Text": {
+					"enabled": true,
+					"text": "+",
+					"font": "resources/fonts/DelaGothicOne-Regular.ttf",
+					"fontSize": 40.0,
+					"color": [1.0, 1.0, 1.0, 1.0],
+					"align": "Center",
+					"anchor": "BottomRight",
+					"pivot": [0.5, 0.5],
+					"lineSpacing": 1.0,
+					"letterSpacing": 2.0,
+					"order": 962,
+					"blend": "Normal",
+					"outlineWidth": 5.0,
+					"outlineColor": [0.23, 0.11, 0.32, 1.0],
+					"shadow": false,
+					"shadowOffset": [3.0, -3.0],
+					"shadowColor": [0.0, 0.0, 0.0, 0.6],
+					"glowWidth": 0.0,
+					"glowColor": [1.0, 1.0, 1.0, 0.0],
+					"shine": false,
+					"shineColor": [1.0, 1.0, 1.0, 0.9],
+					"shineWidth": 24.0,
+					"shineDuration": 0.6,
+					"shineInterval": 2.0,
+					"motion": "None",
+					"motionAmount": 0.0,
+					"motionSpeed": 1.0,
+					"motionSpread": 0.1
+				}
+			}
+		},
+		{
+			"id": 5500000000000000044,
+			"name": "Icon B",
+			"parent": 5500000000000000040,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [-10.0, 0.0, 0.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
+				},
+				"Image": {
+					"enabled": true,
+					"texture": "resources/textures/skip_icons.png",
+					"color": [1.0, 1.0, 1.0, 1.0],
+					"size": [105.0, 70.0],
+					"anchor": "BottomRight",
+					"pivot": [0.5, 0.5],
+					"fill": 1.0,
+					"order": 961,
+					"flipX": false,
+					"flipY": false,
+					"blend": "Normal",
+					"tiled": false,
+					"tileSize": [0.0, 0.0],
+					"tileOffset": [0.0, 0.0],
+					"columns": 4,
+					"rows": 1,
+					"frame": 0,
+					"useRect": false,
+					"rectPosition": [0.0, 0.0],
+					"rectSize": [0.0, 0.0]
+				}
+			}
+		},
+		{
+			"id": 5500000000000000045,
+			"name": "Label",
+			"parent": 5500000000000000040,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [125.0, 0.0, 0.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
+				},
+				"Text": {
+					"enabled": true,
+					"text": "スキップ",
+					"font": "resources/fonts/DelaGothicOne-Regular.ttf",
+					"fontSize": 32.0,
+					"color": [1.0, 1.0, 1.0, 1.0],
+					"align": "Center",
+					"anchor": "BottomRight",
+					"pivot": [0.5, 0.5],
+					"lineSpacing": 1.0,
+					"letterSpacing": 2.0,
+					"order": 962,
+					"blend": "Normal",
+					"outlineWidth": 5.0,
+					"outlineColor": [0.23, 0.11, 0.32, 1.0],
+					"shadow": false,
+					"shadowOffset": [3.0, -3.0],
+					"shadowColor": [0.0, 0.0, 0.0, 0.6],
+					"glowWidth": 0.0,
+					"glowColor": [1.0, 1.0, 1.0, 0.0],
+					"shine": false,
+					"shineColor": [1.0, 1.0, 1.0, 0.9],
+					"shineWidth": 24.0,
+					"shineDuration": 0.6,
+					"shineInterval": 2.0,
+					"motion": "None",
+					"motionAmount": 0.0,
+					"motionSpeed": 1.0,
+					"motionSpread": 0.1
+				}
+			}
+		},
+		{
 			"id": 5300000000000000001,
 			"name": "Battle",
 			"parent": 0,
@@ -838,16 +1546,28 @@
 					"clearJingleVolume": 0.9,
 					"gameOverJingle": "resources/sounds/jingle/jingle_gameover.wav",
 					"gameOverJingleVolume": 0.9,
+					"skipSound": "resources/sounds/ui/ui_skip.wav",
+					"skipSoundVolume": 1.0,
 					"Enabled": true,
 					"player": 18404052429168653556,
 					"boss": 11760217611290104191,
 					"hud": 7341952084416201001,
 					"hudFadeSeconds": 0.5,
 					"introTimeline": "resources/timelines/BossIntro.timeline",
+					"retryTimeline": "resources/timelines/BossRetry.timeline",
+					"phaseUpTimeline": "resources/timelines/BossPhaseUp.timeline",
+					"phaseUpAttack": "Cat Call",
 					"slowTimeScale": 0.3,
 					"slowSeconds": 1.0,
 					"clearDelay": 3.0,
 					"gameOverDelay": 2.5,
+					"skipGuide": 5500000000000000040,
+					"loadingScreen": 5500000000000000050,
+					"finishPrompt": 5500000000000000030,
+					"finishPromptDelay": 2.2,
+					"finishTimeline": "resources/timelines/BossFinish.timeline",
+					"finishPlayerPosition": [-4.0, 0.0, 0.0],
+					"finishPlayerYaw": 90.0,
 					"clearScreen": "Clear",
 					"gameOverScreen": "GameOver"
 				},
@@ -873,7 +1593,9 @@
 			"overrides": [
 				{"id": 7341952084416201002, "components": {"HealthBar": {"target": 11760217611290104191}}},
 				{"id": 7341952084416201006, "components": {"HealthBar": {"target": 18404052429168653556}}},
-				{"id": 7341952084416201010, "components": {"CursorCat": {"player": 18404052429168653556}}}
+				{"id": 7341952084416201010, "components": {"CursorCat": {"player": 18404052429168653556}}},
+				{"id": 7341952084416201051, "components": {"CursorCat": {"player": 18404052429168653556}}},
+				{"id": 7341952084416201047, "components": {"BossMarker": {"boss": 11760217611290104191}}}
 			]
 		},
 		{
@@ -893,6 +1615,196 @@
 					"musicVolume": 0.8,
 					"playOnStart": false,
 					"startFadeSeconds": 1.0
+				}
+			}
+		},
+		{
+			"id": 5500000000000000050,
+			"name": "Loading Screen",
+			"parent": 0,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [0.0, 0.0, 0.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
+				},
+				"Alpha Group": {
+					"enabled": true,
+					"alpha": 0.0
+				},
+				"TipView": {
+					"Enabled": true,
+					"showOnStart": false,
+					"showSeconds": 0.0,
+					"fadeInSeconds": 0.0,
+					"fadeOutSeconds": 0.5
+				}
+			}
+		},
+		{
+			"id": 5500000000000000051,
+			"name": "Backdrop",
+			"parent": 5500000000000000050,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [0.0, 0.0, 0.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
+				},
+				"Image": {
+					"enabled": true,
+					"texture": "",
+					"color": [0.07, 0.03, 0.12, 1.0],
+					"size": [4000.0, 4000.0],
+					"anchor": "Center",
+					"pivot": [0.5, 0.5],
+					"fill": 1.0,
+					"order": 990,
+					"flipX": false,
+					"flipY": false,
+					"blend": "Normal",
+					"tiled": false,
+					"tileSize": [0.0, 0.0],
+					"tileOffset": [0.0, 0.0],
+					"columns": 1,
+					"rows": 1,
+					"frame": 0,
+					"useRect": false,
+					"rectPosition": [0.0, 0.0],
+					"rectSize": [0.0, 0.0]
+				}
+			}
+		},
+		{
+			"id": 5500000000000000052,
+			"name": "Label",
+			"parent": 5500000000000000050,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [0.0, 64.0, 0.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
+				},
+				"Text": {
+					"enabled": true,
+					"text": "TIPS",
+					"font": "resources/fonts/DelaGothicOne-Regular.ttf",
+					"fontSize": 40.0,
+					"color": [1.0, 0.86, 0.36, 1.0],
+					"align": "Center",
+					"anchor": "Center",
+					"pivot": [0.5, 0.5],
+					"lineSpacing": 1.0,
+					"letterSpacing": 0.0,
+					"order": 991,
+					"blend": "Normal",
+					"outlineWidth": 4.0,
+					"outlineColor": [0.23, 0.11, 0.32, 1.0],
+					"shadow": false,
+					"shadowOffset": [3.0, -3.0],
+					"shadowColor": [0.0, 0.0, 0.0, 0.6],
+					"glowWidth": 0.0,
+					"glowColor": [1.0, 1.0, 1.0, 0.0],
+					"shine": false,
+					"shineColor": [1.0, 1.0, 1.0, 0.9],
+					"shineWidth": 24.0,
+					"shineDuration": 0.6,
+					"shineInterval": 2.0,
+					"motion": "None",
+					"motionAmount": 6.0,
+					"motionSpeed": 4.0,
+					"motionSpread": 0.3
+				}
+			}
+		}
+,
+		{
+			"id": 5500000000000000053,
+			"name": "Text",
+			"parent": 5500000000000000050,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [0.0, 0.0, 0.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
+				},
+				"Text": {
+					"enabled": true,
+					"text": "",
+					"font": "resources/fonts/DelaGothicOne-Regular.ttf",
+					"fontSize": 30.0,
+					"color": [1.0, 1.0, 1.0, 1.0],
+					"align": "Center",
+					"anchor": "Center",
+					"pivot": [0.5, 0.5],
+					"lineSpacing": 1.0,
+					"letterSpacing": 0.0,
+					"order": 991,
+					"blend": "Normal",
+					"outlineWidth": 4.0,
+					"outlineColor": [0.23, 0.11, 0.32, 1.0],
+					"shadow": false,
+					"shadowOffset": [3.0, -3.0],
+					"shadowColor": [0.0, 0.0, 0.0, 0.6],
+					"glowWidth": 0.0,
+					"glowColor": [1.0, 1.0, 1.0, 0.0],
+					"shine": false,
+					"shineColor": [1.0, 1.0, 1.0, 0.9],
+					"shineWidth": 24.0,
+					"shineDuration": 0.6,
+					"shineInterval": 2.0,
+					"motion": "None",
+					"motionAmount": 6.0,
+					"motionSpeed": 4.0,
+					"motionSpread": 0.3
+				}
+			}
+		}
+,
+		{
+			"id": 5500000000000000054,
+			"name": "Loading",
+			"parent": 5500000000000000050,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [-150.0, 60.0, 0.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
+				},
+				"Text": {
+					"enabled": true,
+					"text": "ロード中…",
+					"font": "resources/fonts/DelaGothicOne-Regular.ttf",
+					"fontSize": 32.0,
+					"color": [1.0, 1.0, 1.0, 1.0],
+					"align": "Center",
+					"anchor": "BottomRight",
+					"pivot": [0.5, 0.5],
+					"lineSpacing": 1.0,
+					"letterSpacing": 0.0,
+					"order": 991,
+					"blend": "Normal",
+					"outlineWidth": 4.0,
+					"outlineColor": [0.23, 0.11, 0.32, 1.0],
+					"shadow": false,
+					"shadowOffset": [3.0, -3.0],
+					"shadowColor": [0.0, 0.0, 0.0, 0.6],
+					"glowWidth": 0.0,
+					"glowColor": [1.0, 1.0, 1.0, 0.0],
+					"shine": false,
+					"shineColor": [1.0, 1.0, 1.0, 0.9],
+					"shineWidth": 24.0,
+					"shineDuration": 0.6,
+					"shineInterval": 2.0,
+					"motion": "Wave",
+					"motionAmount": 6.0,
+					"motionSpeed": 4.0,
+					"motionSpread": 0.3
 				}
 			}
 		}

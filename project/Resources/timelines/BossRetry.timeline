@@ -1,0 +1,15 @@
+{
+	"settings": {
+		"length": 0.1
+	},
+	"tracks": [
+		{
+			"type": "TimelineEventTrack",
+			"settings": {"name": "ボスを起こしておく（リトライは登場の演出を飛ばす）", "target": "/Boss", "isMuted": false},
+			"clips": [
+				{"start": 0.0, "name": "AnimationLoop", "value": "Idle"},
+				{"start": 0.0, "name": "Face", "value": "Normal"}
+			]
+		}
+	]
+}

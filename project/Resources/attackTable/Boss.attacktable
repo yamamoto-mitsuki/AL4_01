@@ -24,7 +24,7 @@
 		{
 			"name": "Phase 2",
 			"healthThreshold": 0.5,
-			"transitionSeconds": 2.0,
+			"transitionSeconds": 0.0,
 			"minIdleSeconds": 0.3,
 			"idleParts": [
 				{
@@ -474,7 +474,7 @@
 					"name": "Dash",
 					"step": "Run 1",
 					"fields": {
-						"speed": 24.0,
+						"speed": 18.0,
 						"overshoot": 8.0,
 						"maxDistance": 32.0,
 						"stuckSpeedRate": 0.2,
@@ -541,7 +541,7 @@
 					"name": "Dash",
 					"step": "Run 2",
 					"fields": {
-						"speed": 24.0,
+						"speed": 18.0,
 						"overshoot": 8.0,
 						"maxDistance": 32.0,
 						"stuckSpeedRate": 0.2,
@@ -608,7 +608,7 @@
 					"name": "Dash",
 					"step": "Run 3",
 					"fields": {
-						"speed": 24.0,
+						"speed": 18.0,
 						"overshoot": 8.0,
 						"maxDistance": 32.0,
 						"stuckSpeedRate": 0.2,
@@ -756,7 +756,7 @@
 			"weight": 1.5,
 			"minDistance": 5.0,
 			"maxDistance": 0.0,
-			"cooldown": 3.0,
+			"cooldown": 6.0,
 			"phase0": false,
 			"phase1": true,
 			"parts": [
@@ -791,10 +791,10 @@
 					"name": "StarShot",
 					"step": "Cast",
 					"fields": {
-						"volleyCount": 4,
+						"volleyCount": 3,
 						"firstVolleyTime": 0.05,
-						"volleyInterval": 0.45,
-						"bulletsPerVolley": 7,
+						"volleyInterval": 0.9,
+						"bulletsPerVolley": 3,
 						"spreadAngle": 100.0,
 						"volleyShift": 0.5,
 						"bulletSpeed": 9.0,
@@ -803,8 +803,8 @@
 						"muzzleForward": 2.5,
 						"turnSmoothTime": 0.2,
 						"bulletPrefab": "resources/prefabs/StarBullet.prefab",
-						"shotSound": "resources/sounds/se/player/se_shot.wav",
-						"shotSoundVolume": 0.7
+						"shotSound": "resources/sounds/se/boss/se_star_shot.wav",
+						"shotSoundVolume": 0.8
 					}
 				},
 				{
@@ -849,7 +849,7 @@
 				{
 					"name": "Cast",
 					"stage": "Active",
-					"seconds": 1.6,
+					"seconds": 2.0,
 					"next": {
 						"jump": "Next",
 						"step": ""
@@ -879,7 +879,7 @@
 			"weight": 1.0,
 			"minDistance": 0.0,
 			"maxDistance": 0.0,
-			"cooldown": 5.0,
+			"cooldown": 8.0,
 			"phase0": false,
 			"phase1": true,
 			"parts": [
@@ -916,8 +916,8 @@
 					"fields": {
 						"volleyCount": 2,
 						"firstVolleyTime": 0.05,
-						"volleyInterval": 0.5,
-						"bulletsPerVolley": 16,
+						"volleyInterval": 1.0,
+						"bulletsPerVolley": 6,
 						"spreadAngle": 360.0,
 						"volleyShift": 0.5,
 						"bulletSpeed": 7.0,
@@ -926,8 +926,8 @@
 						"muzzleForward": 2.5,
 						"turnSmoothTime": 0.2,
 						"bulletPrefab": "resources/prefabs/StarBullet.prefab",
-						"shotSound": "resources/sounds/se/player/se_shot.wav",
-						"shotSoundVolume": 0.7
+						"shotSound": "resources/sounds/se/boss/se_star_shot.wav",
+						"shotSoundVolume": 0.8
 					}
 				},
 				{
@@ -972,7 +972,123 @@
 				{
 					"name": "Cast",
 					"stage": "Active",
+					"seconds": 1.2,
+					"next": {
+						"jump": "Next",
+						"step": ""
+					},
+					"fail": {
+						"jump": "End",
+						"step": ""
+					}
+				},
+				{
+					"name": "Recovery",
+					"stage": "Recovery",
 					"seconds": 0.8,
+					"next": {
+						"jump": "Next",
+						"step": ""
+					},
+					"fail": {
+						"jump": "End",
+						"step": ""
+					}
+				}
+			]
+		},
+		{
+			"name": "Cat Call",
+			"weight": 0.0,
+			"minDistance": 0.0,
+			"maxDistance": 0.0,
+			"cooldown": 0.0,
+			"phase0": false,
+			"phase1": true,
+			"parts": [
+				{
+					"name": "FaceTarget",
+					"step": "Windup",
+					"fields": {
+						"turnSmoothTime": 0.1
+					}
+				},
+				{
+					"name": "PlayAnimation",
+					"step": "Windup",
+					"fields": {
+						"Clip": "StaffSummon_Windup",
+						"Loop": false,
+						"Fit To Step": true,
+						"Speed": 1.0,
+						"Override Blend Time": false,
+						"Blend Time": 0.1
+					}
+				},
+				{
+					"name": "PlayAttackSound",
+					"step": "Windup",
+					"fields": {
+						"sound": "resources/sounds/se/boss/se_boss_meow.wav",
+						"soundVolume": 1.0
+					}
+				},
+				{
+					"name": "CallCursorCat",
+					"step": "Call",
+					"fields": {}
+				},
+				{
+					"name": "PlayAttackSound",
+					"step": "Call",
+					"fields": {
+						"sound": "resources/sounds/se/cat/se_cursor_cat_meow.wav",
+						"soundVolume": 0.8
+					}
+				},
+				{
+					"name": "PlayAnimation",
+					"step": "Call",
+					"fields": {
+						"Clip": "StaffSummon_Active",
+						"Loop": false,
+						"Fit To Step": true,
+						"Speed": 1.0,
+						"Override Blend Time": false,
+						"Blend Time": 0.1
+					}
+				},
+				{
+					"name": "PlayAnimation",
+					"step": "Recovery",
+					"fields": {
+						"Clip": "StaffSummon_Recovery",
+						"Loop": false,
+						"Fit To Step": true,
+						"Speed": 1.0,
+						"Override Blend Time": false,
+						"Blend Time": 0.1
+					}
+				}
+			],
+			"steps": [
+				{
+					"name": "Windup",
+					"stage": "Windup",
+					"seconds": 0.8,
+					"next": {
+						"jump": "Next",
+						"step": ""
+					},
+					"fail": {
+						"jump": "End",
+						"step": ""
+					}
+				},
+				{
+					"name": "Call",
+					"stage": "Active",
+					"seconds": 0.6,
 					"next": {
 						"jump": "Next",
 						"step": ""

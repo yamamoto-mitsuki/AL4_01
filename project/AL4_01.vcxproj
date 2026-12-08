@@ -19,6 +19,10 @@
     <ClCompile Include="Source\Scripts\Combat\AimTarget.cpp" />
     <ClCompile Include="Source\Scripts\Combat\BulletBlocker.cpp" />
     <ClCompile Include="Source\Scripts\Combat\Effect\ImpactEffect.cpp" />
+    <ClCompile Include="Source\Scripts\Combat\Effect\EventEffect.cpp" />
+    <ClCompile Include="Source\Scripts\UI\FinishPrompt.cpp" />
+    <ClCompile Include="Source\Scripts\UI\SkipGuide.cpp" />
+    <ClCompile Include="Source\Scripts\UI\TipView.cpp" />
     <ClCompile Include="Source\Scripts\Combat\Effect\AttackEffect.cpp" />
     <ClCompile Include="Source\Scripts\Combat\HitBlink.cpp" />
     <ClCompile Include="Source\Scripts\Combat\HomingArc.cpp" />
@@ -30,6 +34,7 @@
     <ClCompile Include="Source\Scripts\Enemy\AttackParts\FaceTarget.cpp" />
     <ClCompile Include="Source\Scripts\Enemy\AttackParts\PawStrike.cpp" />
     <ClCompile Include="Source\Scripts\Enemy\AttackParts\StarShot.cpp" />
+    <ClCompile Include="Source\Scripts\Enemy\AttackParts\CallCursorCat.cpp" />
     <ClCompile Include="Source\Scripts\Enemy\AttackParts\Dash.cpp" />
     <ClCompile Include="Source\Scripts\Enemy\BossCat.cpp" />
     <ClCompile Include="Source\Scripts\Player\AimReticle.cpp" />
@@ -41,17 +46,22 @@
     <ClCompile Include="Source\Scripts\UI\MenuBase.cpp" />
     <ClCompile Include="Source\Scripts\UI\JustCounterView.cpp" />
     <ClCompile Include="Source\Scripts\UI\HealthBar.cpp" />
+    <ClCompile Include="Source\Scripts\UI\BossMarker.cpp" />
     <ClCompile Include="Source\Scripts\UI\CursorCat.cpp" />
+    <ClCompile Include="Source\Scripts\UI\ControlGuide.cpp" />
+    <ClCompile Include="Source\Scripts\UI\ClearView.cpp" />
     <ClCompile Include="Source\Scripts\UI\TitleMenu.cpp" />
+    <ClCompile Include="Source\Scripts\UI\OptionsMenu.cpp" />
+    <ClCompile Include="Source\Scripts\Settings\GameOptions.cpp" />
     <ClCompile Include="Source\Scripts\UI\InGameMenu.cpp" />
     <ClCompile Include="Source\Scripts\UI\PauseInput.cpp" />
     <ClCompile Include="Source\Scripts\UI\ScreenBackdrop.cpp" />
     <ClCompile Include="Source\Scripts\Battle\BattleDirector.cpp" />
-    <ClCompile Include="Source\Scripts\Combat\NonLethal.cpp" />
-    <ClCompile Include="Source\Scripts\Tutorial\TutorialDirector.cpp" />
+    <ClCompile Include="Source\Scripts\Battle\ClearRanking.cpp" />
     <ClCompile Include="Source\Scripts\Audio\GameSound.cpp" />
     <ClCompile Include="Source\Scripts\Audio\BgmPlayer.cpp" />
     <ClCompile Include="Source\Scripts\Settings\MenuSounds.cpp" />
+    <ClCompile Include="Source\Scripts\Settings\GameTips.cpp" />
     <ClCompile Include="Source\Scripts\Enemy\AttackParts\PlayAttackSound.cpp" />
   </ItemGroup>
   <ItemGroup>
@@ -60,6 +70,10 @@
     <ClInclude Include="Source\Scripts\Combat\HitBlink.h" />
     <ClInclude Include="Source\Scripts\Combat\HomingArc.h" />
     <ClInclude Include="Source\Scripts\Combat\Effect\ImpactEffect.h" />
+    <ClInclude Include="Source\Scripts\Combat\Effect\EventEffect.h" />
+    <ClInclude Include="Source\Scripts\UI\FinishPrompt.h" />
+    <ClInclude Include="Source\Scripts\UI\SkipGuide.h" />
+    <ClInclude Include="Source\Scripts\UI\TipView.h" />
     <ClInclude Include="Source\Scripts\Combat\Effect\AttackEffect.h" />
     <ClInclude Include="Source\Scripts\Combat\Projectile.h" />
     <ClInclude Include="Source\Scripts\Combat\StraightMove.h" />
@@ -75,17 +89,23 @@
     <ClInclude Include="Source\Scripts\UI\MenuBase.h" />
     <ClInclude Include="Source\Scripts\UI\JustCounterView.h" />
     <ClInclude Include="Source\Scripts\UI\HealthBar.h" />
+    <ClInclude Include="Source\Scripts\UI\BossMarker.h" />
     <ClInclude Include="Source\Scripts\UI\CursorCat.h" />
+    <ClInclude Include="Source\Scripts\UI\ControlGuide.h" />
+    <ClInclude Include="Source\Scripts\UI\ClearView.h" />
     <ClInclude Include="Source\Scripts\UI\TitleMenu.h" />
+    <ClInclude Include="Source\Scripts\UI\OptionsMenu.h" />
+    <ClInclude Include="Source\Scripts\Settings\GameOptions.h" />
     <ClInclude Include="Source\Scripts\UI\InGameMenu.h" />
     <ClInclude Include="Source\Scripts\UI\PauseInput.h" />
     <ClInclude Include="Source\Scripts\UI\ScreenBackdrop.h" />
     <ClInclude Include="Source\Scripts\Battle\BattleDirector.h" />
-    <ClInclude Include="Source\Scripts\Combat\NonLethal.h" />
-    <ClInclude Include="Source\Scripts\Tutorial\TutorialDirector.h" />
+    <ClInclude Include="Source\Scripts\Battle\BattleCheckpoint.h" />
+    <ClInclude Include="Source\Scripts\Battle\ClearRanking.h" />
     <ClInclude Include="Source\Scripts\Audio\GameSound.h" />
     <ClInclude Include="Source\Scripts\Audio\BgmPlayer.h" />
     <ClInclude Include="Source\Scripts\Settings\MenuSounds.h" />
+    <ClInclude Include="Source\Scripts\Settings\GameTips.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include=".gitignore" />

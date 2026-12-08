@@ -1,6 +1,7 @@
 #include "HealthBar.h"
 
 #include <algorithm>
+#include <cmath>
 
 #include <HTTEngine/Components/Combat/HealthComponent.h>
 #include <HTTEngine/Components/UI/VectorShapeComponent.h>
@@ -13,6 +14,8 @@ namespace {
 // ===== 子の名前 =====
 constexpr const char* kFillName = "Fill";   // 今の HP
 constexpr const char* kTrailName = "Trail"; // 残す分
+constexpr const char* kGlossName = "Gloss"; // Fill の上の光沢（無くてもよい）
+constexpr float kShakeFrequency = 55.0f;    // 揺れの速さ（ラジアン／秒。速く細かく震わせる）
 
 // ===== ゲージの割合を書く =====
 void SetGauge(const GameObject& object, float amount) {
@@ -30,6 +33,8 @@ void SetGauge(const GameObject& object, float amount) {
 void HealthBar::Start() {
 	fill_ = gameObject.FindChild(kFillName);
 	trail_ = gameObject.FindChild(kTrailName);
+	gloss_ = gameObject.FindChild(kGlossName);
+	basePosition_ = transform.translation;
 	if (!fill_ || !trail_) {
 		LogManager::Warning("HealthBar：子の Vector Shape（Fill・Trail）のどちらかが見つかりません");
 	}
@@ -42,6 +47,7 @@ void HealthBar::Start() {
 	trailRatio_ = shownRatio_;
 	SetGauge(fill_, shownRatio_);
 	SetGauge(trail_, trailRatio_);
+	SetGauge(gloss_, shownRatio_);
 }
 
 // ===== 毎フレーム（ダメージを受けた後）=====
@@ -54,11 +60,14 @@ void HealthBar::LateUpdate() {
 	if (ratio < shownRatio_) {
 		trailWait_ = trailDelay_;
 		flashTimer_ = flashSeconds_;
+		shakeTimer_ = shakeSeconds_;
 	}
 	shownRatio_ = ratio;
 
 	UpdateTrail(ratio, deltaTime);
 	UpdateFill(ratio, deltaTime);
+	// 揺れは止めない時間で数える（ヒットストップの間も揺れて見えるように）
+	UpdateShake(Time::GetRealDeltaTime());
 }
 
 
@@ -97,12 +106,28 @@ void HealthBar::UpdateFill(float ratio, float deltaTime) {
 		return;
 	}
 	shape->gaugeAmount = ratio;
+	SetGauge(gloss_, ratio);
 
-	// --- 色：少ない時は Low Color。当たった瞬間は Flash Color から戻す ---
-	const Vector4 baseColor = (ratio <= lowRatio_) ? lowColor_ : normalColor_;
+	// --- 色：少ない時は Low Color（白に寄せて点滅）。当たった瞬間は Flash Color から戻す ---
+	Vector4 baseColor = normalColor_;
+	if (ratio <= lowRatio_ && ratio > 0.0f) {
+		pulseTime_ += deltaTime;
+		const float pulse = 0.5f + 0.5f * std::sin(pulseTime_ * lowPulseSpeed_); // 0〜1
+		baseColor = Lerp(lowColor_, Vector4{1.0f, 1.0f, 1.0f, lowColor_.w}, pulse * lowPulseAmount_);
+	} else if (ratio <= lowRatio_) {
+		baseColor = lowColor_; // 0 になったら点滅しない
+	}
 	flashTimer_ = (std::max)(0.0f, flashTimer_ - deltaTime);
 	const float flash = (flashSeconds_ > 0.0f) ? flashTimer_ / flashSeconds_ : 0.0f; // 1（光った瞬間）→ 0（ふつう）
 	shape->color = Lerp(baseColor, flashColor_, flash);
+}
+
+// ===== 当たった瞬間の揺れ（左右に細かく震え、だんだん小さく）=====
+void HealthBar::UpdateShake(float deltaTime) {
+	shakeTimer_ = (std::max)(0.0f, shakeTimer_ - deltaTime);
+	const float strength = (shakeSeconds_ > 0.0f) ? shakeTimer_ / shakeSeconds_ : 0.0f; // 1（当たった瞬間）→ 0
+	const float offset = std::sin(shakeTimer_ * kShakeFrequency) * shakePixels_ * strength;
+	transform.translation = {basePosition_.x + offset, basePosition_.y + offset * 0.4f, basePosition_.z};
 }
 
 
@@ -119,4 +144,9 @@ void HealthBar::Fields(ComponentUI& ui) {
 	ui.ColorField("Flash Color###flashColor", flashColor_, Tip("光らせる色。Flash Seconds かけて Fill の色へ戻る"));
 	ui.Field("Low Ratio###lowRatio", lowRatio_, Range(0.0f, 1.0f).Tip("HP の割合がこれ以下で「少ない」（Fill を Low Color にする）"));
 	ui.ColorField("Low Color###lowColor", lowColor_, Tip("少ない時の Fill の色。ふつうの色は、子の Fill の Vector Shape の Color"));
+	ui.Field("Low Pulse Speed###lowPulseSpeed", lowPulseSpeed_, AtLeast(0.0f).Tip("少ない時に Fill が点滅する速さ（ラジアン／秒。8 で 1 秒に約 1.3 回。0 で点滅しない）"));
+	ui.Field("Low Pulse Amount###lowPulseAmount", lowPulseAmount_, Range(0.0f, 1.0f).Tip("点滅で Low Color を白に寄せる割合（0 で点滅しない）"));
+	ui.Separator("Shake");
+	ui.Field("Shake Pixels###shakePixels", shakePixels_, AtLeast(0.0f).Tip("当たった瞬間に、バー全体が揺れる幅（ピクセル。0 で揺れない）"));
+	ui.Field("Shake Seconds###shakeSeconds", shakeSeconds_, AtLeast(0.0f).Tip("揺れが収まるまでの秒"));
 }

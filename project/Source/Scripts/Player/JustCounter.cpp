@@ -41,7 +41,16 @@ bool JustCounter::Begin(const JustCandidate& just) {
 		return false; // 撃った本人がもう居ない
 	}
 
-	// --- 始める ---
+	// --- 自動：その場で撃って終わる（スロー・反撃用のカメラ〈グレー〉・輪・頂点で止まる体は使わない）---
+	if (autoCounter_) {
+		UpdateCounterPoint();
+		GameSound::Play(justSound_);
+		LogManager::Log(std::format("ジャスト回避：{} の攻撃をよけた → 自動で反撃", GameObject{target_}.GetName()));
+		Finish(autoJudge_);
+		return true;
+	}
+
+	// --- 手動：始める ---
 	phase_ = JustCounterPhase::Rising;
 	ringElapsed_ = 0.0f;
 	lastJudge_.reset(); // 前の判定の文字を消す
@@ -234,7 +243,10 @@ void JustCounter::Fields(ComponentUI& ui) {
 	ui.Field("Counter Camera###counterCamera", counterCamera_, Tip("反撃用のカメラ（無効にして置く。反撃の間だけ有効にする）"));
 	ui.Field("Counter Point###counterPoint", counterPoint_, Tip("弾と反撃用のカメラが狙う点を書く Entity"));
 	ui.AssetField("Counter Bullet Prefab###counterBulletPrefab", counterBulletPrefab_, AssetType::Prefab, Tip("反撃で撃つ弾の Prefab"));
-	// --- 時間 ---
+	// --- 自動 ---
+	ui.Field("Auto Counter###autoCounter", autoCounter_, Tip("ジャスト回避したら、その場で自動で撃つ（スロー・カメラ・グレー・輪なし）。外すと、頂点で止まって輪に Fire を合わせる手動の反撃"));
+	ui.Field("Auto Judge###autoJudge", autoJudge_, Tip("自動で撃つときの判定（弾の数・倍率・音・文字はこの判定の物）"));
+	// --- 時間（手動の反撃だけ）---
 	ui.Field("Slow Time Scale###slowTimeScale", slowTimeScale_, Range(0.0f, 1.0f).Tip("輪の間のスローの速さ（1 で普通）"));
 	ui.Field("Ring Seconds###ringSeconds", ringSeconds_, AtLeast(0.0f).Tip("輪が出てから押す時までの秒（止めない時間。スローの速さで変わらない）"));
 	// --- 判定 ---

@@ -16,6 +16,7 @@
 
 #include "JustCounter.h"
 #include "Source/Scripts/Audio/GameSound.h"
+#include "Source/Scripts/Combat/Effect/EventEffect.h"
 #include "Source/Scripts/Settings/InputActionNames.h"
 
 SCRIPT(PlayerController, "Player");
@@ -28,6 +29,13 @@ constexpr std::string_view kClipHit = "Hit";             // のけぞり
 constexpr std::string_view kClipDown = "Down";           // 倒れる
 constexpr std::string_view kClipDodgeJump = "DodgeJump"; // 回避
 constexpr std::string_view kClipCounter = "Counter";     // ジャスト反撃（構え → 放つ）
+
+// ===== 演出の Timeline のイベント =====
+constexpr std::string_view kEventAnimation = "Animation";         // Value のアニメを1回流す（"名前" か "名前 速さ"）
+constexpr std::string_view kEventAnimationLoop = "AnimationLoop"; // Value のアニメを繰り返す
+constexpr std::string_view kEventEffect = "Effect";               // Value の Prefab を足元に出す（"パス" か "パス 大きさ"）
+constexpr std::string_view kEventSound = "Sound";                 // Value の音を1回鳴らす
+constexpr float kEventBlendTime = 0.15f;                          // イベントでアニメを変えるときの混ぜる秒
 
 // ===== 入力 =====
 constexpr float kMoveInputDeadzone = 0.1f; // これより小さい入力は「止まっている」扱い（スティックを離したときの小さな揺れ）
@@ -59,6 +67,7 @@ void PlayerController::Update() {
 
 	// --- 共通処理 ---
 	dodgeCooldownTimer_ = (std::max)(0.0f, dodgeCooldownTimer_ - dt); // 回避のクールダウンを減らす
+	dodgeBufferTimer_ = (std::max)(0.0f, dodgeBufferTimer_ - dt);     // 先に押した回避を覚えておく残りの秒を減らす
 
 	// --- 状態ごとの処理 ---
 	const Vector3 moveDirection = CalcMoveDirection();
@@ -94,8 +103,10 @@ void PlayerController::UpdateMove(CharacterControllerComponent& controller, cons
 	DampHorizontalVelocity(controller, moveDirection * moveSpeed_, deltaTime);
 
 	// --- 回避 ---
-	const bool isPressed = GameInput::IsTriggered(InputActionNames::kDodge); // 押した瞬間（Space・A。割り当ては Parameters/Input/InputActions.json）
+	// 押した瞬間（Space・A。割り当ては Parameters/Input/InputActions.json）か、着地の少し前に押して覚えている
+	const bool isPressed = GameInput::IsTriggered(InputActionNames::kDodge) || dodgeBufferTimer_ > 0.0f;
 	if (isPressed && CanDodge()) {
+		dodgeBufferTimer_ = 0.0f; // 使った
 		StartDodge(controller, moveDirection, deltaTime);
 	}
 }
@@ -113,7 +124,7 @@ void PlayerController::StartDodge(CharacterControllerComponent& controller, cons
 	dodgeAirTime_ = 2.0f * upSpeed / gravity;
 	state_ = PlayerState::Dodge; // 回避状態に
 	dodgeElapsedTime_ = 0.0f;    // 経過時間リセット
-	++dodgeCount_;               // 回数（チュートリアルの練習で数える）
+	++dodgeCount_;               // 回数
 	dodgeDirection_ = (LengthSq(moveDirection) > 0.0f) ? Normalize(moveDirection) : GetFacingDirection(); // 入力の向きを反映
 	controller.velocity = dodgeDirection_ * GetCalcDodgeHorizontalSpeed(0.0f, deltaTime) + Vector3{0.0f, upSpeed, 0.0f}; // 上の速さは最初のみ
 	GameSound::Play(dodgeSound_);
@@ -129,14 +140,19 @@ void PlayerController::StartDodge(CharacterControllerComponent& controller, cons
 		JustCounter* counter = GetComponent<JustCounter>();
 		if (counter == nullptr) {
 			LogManager::Warning("ジャスト回避したが、JustCounter が付いていない（プレイヤーの Entity に足してください）");
-		} else if (counter->Begin(just)) {
-			StartCounter(upSpeed / gravity); // 頂点に着くまでの秒（v = gt）
+		} else if (counter->Begin(just) && counter->IsActive()) {
+			StartCounter(upSpeed / gravity); // 手動の反撃だけ、体も反撃に（頂点に着くまでの秒 v = gt）。自動ならもう撃ち終わっているので、普通の回避のまま
 		}
 	}
 }
 
 // ===== 回避（Update）=====
 void PlayerController::UpdateDodge(CharacterControllerComponent& controller, float deltaTime) {
+	// --- 空中で押した回避を覚える（着地した瞬間に出す）---
+	if (GameInput::IsTriggered(InputActionNames::kDodge)) {
+		dodgeBufferTimer_ = dodgeBufferTime_;
+	}
+
 	// --- 着地 ---
 	if (controller.IsGrounded()) {
 		Land();
@@ -263,6 +279,41 @@ void PlayerController::OnHitTaken(const HitInfo& hit) {
 
 
 //=============================================================================
+// 演出（Timeline のイベント・置き直し）
+//=============================================================================
+// ===== イベントの名前で、アニメ・エフェクト・音を出す =====
+// Animation・AnimationLoop：Value は「アニメの名前」か「アニメの名前 速さ」（例："Counter 0.3"）。流した後は歩き・待機のアニメに戻さない
+// Effect：Value は「Prefab のパス」か「パス 大きさ」。足元に出す / Sound：Value は音のパス
+// いつ・どれにするかは .timeline に書く（ここは「言われた物にする」だけ。操作を止めている演出の間に使う）
+void PlayerController::OnTimelineEvent(const TimelineEvent& event) {
+	if (event.name == kEventAnimation || event.name == kEventAnimationLoop) {
+		float speed = 1.0f;
+		const std::string clip(EventEffect::SplitNumber(event.value, speed));
+		if (!AnimationSystem::Play(gameObject.handle, clip, event.name == kEventAnimationLoop, speed, kEventBlendTime)) {
+			LogManager::Warning(std::format("PlayerController：アニメを流せません: {}", event.value));
+			return;
+		}
+		AnimationSystem::Restart(gameObject.handle, kEventBlendTime); // 同じアニメでも最初から
+		isAnimationScripted_ = true;
+		return;
+	}
+	if (event.name == kEventEffect) {
+		EventEffect::Spawn(event.value, GetWorldPosition(transform));
+		return;
+	}
+	if (event.name == kEventSound) {
+		EventEffect::PlayEventSound(event.value);
+	}
+}
+
+// ===== 向きをすぐ変える（Update が毎フレーム facingYaw_ で向きを書くので、Transform だけでなくこちらも変える）=====
+void PlayerController::SetFacingYaw(float yaw) {
+	facingYaw_ = yaw;
+	SetEulerAngles(transform, {0.0f, facingYaw_, 0.0f});
+}
+
+
+//=============================================================================
 // 毎フレーム（状態によらない）
 //=============================================================================
 // ===== 入力をカメラから見た向きに直す =====
@@ -312,8 +363,8 @@ void PlayerController::UpdateFacing(const Vector3& moveDirection, float deltaTim
 // ===== 歩きと待機のアニメーション =====
 void PlayerController::UpdateAnimation(const Vector3& moveDirection) { 
 	// --- 早期リターン ---
-	if (state_ != PlayerState::Move) {
-		return; // 歩き状態のみ
+	if (state_ != PlayerState::Move || isAnimationScripted_) {
+		return; // 歩き状態のみ（演出のイベントでアニメを流した後は、そのまま）
 	}
 	
 	// --- 倒し具合で再生速度を調整 ---
@@ -411,6 +462,9 @@ void PlayerController::DampHorizontalVelocity(CharacterControllerComponent& cont
 //=============================================================================
 // ===== 攻撃が当たらない =====
 bool PlayerController::IsInvincible() const {
+	if (!isControlEnabled_) {
+		return true; // 操作を止めている間（登場・本気になる演出の間）は、飛んでいる弾に当たらない
+	}
 	const bool isDodgeInvincible = dodgeElapsedTime_ < dodgeInvincibleTime_; // 跳んでから Dodge Invincible Time の間
 	switch (state_) {
 	case PlayerState::Dodge:
@@ -477,7 +531,8 @@ void PlayerController::Fields(ComponentUI& ui) {
 	// --- State: Dodge ---
 	ui.Field("Dodge Distance", dodgeDistance_, AtLeast(0.0f).Tip("回避で横に進む距離"));
 	ui.Field("Dodge Height", dodgeHeight_, AtLeast(0.0f).Tip("回避で上に上がる高さ"));
-	ui.Field("Dodge Cooldown", dodgeCooldown_, AtLeast(0.0f).Tip("回避のクールタイム"));
+	ui.Field("Dodge Cooldown", dodgeCooldown_, AtLeast(0.0f).Tip("着地してから次の回避ができるまでの秒（0 で着地した瞬間に使える）"));
+	ui.Field("Dodge Buffer Time", dodgeBufferTime_, AtLeast(0.0f).Tip("着地の前この秒以内に押した回避は、着地した瞬間に出す（少し早く押しても次の回避が出る。0 で覚えない）"));
 	ui.AssetField("Dodge Move Curve", dodgeMoveCurve_, AssetType::Curve, Tip("回避の進み方の.curveの番号"));
 	ui.Field("Dodge Invincible Time", dodgeInvincibleTime_, AtLeast(0.0f).Tip("回避の無敵時間"));
 	// --- State: Counter ---

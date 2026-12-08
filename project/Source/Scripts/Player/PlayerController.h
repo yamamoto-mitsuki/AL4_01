@@ -36,6 +36,7 @@ public:
 	void Start() override;
 	void Update() override;
 	void OnHitTaken(const HitInfo& hitInfo) override; // 攻撃を受けたとき
+	void OnTimelineEvent(const TimelineEvent& event) override; // 演出のイベント（Animation・AnimationLoop・Effect・Sound）
 	void Fields(ComponentUI& ui) override;
 
 	// ===== ゲッター =====
@@ -53,6 +54,7 @@ public:
 
 	// ===== BattleDirector から呼ぶ =====
 	void SetControlEnabled(bool isEnabled) { isControlEnabled_ = isEnabled; } // 操作（歩く・回避・撃つ・照準）を受けるか。勝ち負けが決まったら false
+	void SetFacingYaw(float yaw);                                             // 向きをすぐ変える（演出で置き直したとき。度。0 で ＋Z）
 
 	// ===== JustCounter から呼ぶ =====
 	void ReleaseCounterHold(); // 撃ち終わった：止まるのをやめて落ちる（構えのアニメの続きを流す）
@@ -93,7 +95,8 @@ private:
 	// --- State: Dodge ---
 	float dodgeDistance_ = 4.0f;        // 回避で横に進む距離
 	float dodgeHeight_ = 1.2f;          // 回避で上に上がる高さ
-	float dodgeCooldown_ = 1.0f;        // 回避のクールタイム
+	float dodgeCooldown_ = 0.0f;        // 着地してから次の回避ができるまでの秒（0 で着地した瞬間に使える）
+	float dodgeBufferTime_ = 0.15f;     // 着地の前この秒以内に押した回避は、着地した瞬間に出す
 	uint32_t dodgeMoveCurve_ = 0;       // 回避の進み方の.curveの番号
 	float dodgeInvincibleTime_ = 0.35f; // 回避の無敵時間
 	// --- State: Counter ---
@@ -113,11 +116,13 @@ private:
 	float dodgeElapsedTime_ = 0.0f;               // 回避を始めてからの時間（反撃の間も数える）
 	float dodgeAirTime_ = 0.0f;                   // 平らな地面で着地するまでの時間
 	float dodgeCooldownTimer_ = 0.0f;             // 次の回避ジャンプができるまでの残りの時間
-	int dodgeCount_ = 0;                          // 回避ジャンプした回数（TutorialDirector が読む）
+	float dodgeBufferTimer_ = 0.0f;               // 空中で押した回避を、あと何秒覚えておくか（0 なら覚えていない）
+	int dodgeCount_ = 0;                          // 回避ジャンプした回数
 	CounterPhase counterPhase_ = CounterPhase::Rising; // ジャスト反撃の体の段階（state_ が Counter の間だけ使う）
 	bool savedUseGravity_ = true;                 // 頂点で止まる前の Character Controller の Use Gravity（落ちるときに戻す）
 	float hitElapsedTime_ = 0.0f;                 // のけぞりを始めてからの時間
 	Vector3 knockbackDirection_ = {0.0f, 0.0f, -1.0f}; // のけぞりのときの押される向き
 	PlayerState state_ = PlayerState::Move;       // 状態
 	bool isControlEnabled_ = true;                // 操作を受けるか（false の間は、入力を無いものとして扱う。体の動き・アニメはそのまま）
+	bool isAnimationScripted_ = false;            // 演出の Animation イベントでアニメを流した（歩き・待機のアニメに戻さない）
 };

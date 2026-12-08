@@ -1,7 +1,10 @@
 // ゲームの効果音・BGM を合成して project/Resources/sounds に wav で書き出す
 // 使い方（リポジトリの一番上で）：dotnet run --project Tools/SoundGen
 // 同じ中身なら毎回同じ音になる（ノイズの種を決めてある）。音を直したら、もう一度動かして上書きする
+// 一部だけ作り直す：dotnet run --project Tools/SoundGen -- cursor_cat（パスにその文字を含む効果音だけ。BGM は作らない）
 using SoundGen;
+
+string? onlyFilter = args.Length > 0 ? args[0] : null; // 作り直す物を絞る文字（無ければ全部）
 
 
 //=============================================================================
@@ -32,22 +35,35 @@ string outputRoot = Path.Combine(repositoryRoot, "project", "Resources", "sounds
     ("se/boss/se_boss_meow.wav", Effects.BossMeow, -3.0),
     ("se/boss/se_boss_hurt.wav", Effects.BossHurt, -5.0),
     ("se/boss/se_boss_down.wav", Effects.BossDown, -3.0),
-    ("se/boss/se_boss_hiss.wav", Effects.BossHiss, -8.0),
+    ("se/boss/se_boss_hiss.wav", Effects.BossHiss, -4.0), // 攻撃の前触れなので聞こえるように（-8 だと BGM に埋もれた）
     ("se/boss/se_pounce_leap.wav", Effects.PounceLeap, -5.0),
     ("se/boss/se_pounce_land.wav", Effects.PounceLand, -2.0),
-    ("se/boss/se_tail_sweep.wav", Effects.TailSweep, -5.0),
+    ("se/boss/se_tail_sweep.wav", Effects.TailSweep, -3.0),
+    ("se/boss/se_star_shot.wav", Effects.StarShot, -6.0),
+    ("se/boss/se_boss_heartbeat.wav", Effects.BossHeartbeat, -2.0),
+    ("se/boss/se_boss_power_up.wav", Effects.BossPowerUp, -4.0),
+    // --- 画面の猫 ---
+    ("se/cat/se_cursor_cat_meow.wav", Effects.CursorCatMeow, -6.0),
+    ("se/cat/se_cursor_cat_release.wav", Effects.CursorCatRelease, -10.0),
+    // --- とどめの演出 ---
+    ("se/finish/se_finish_prompt.wav", Effects.FinishPrompt, -2.0),
+    ("se/finish/se_finish_charge.wav", Effects.FinishCharge, -5.0),
+    ("se/finish/se_finish_fire.wav", Effects.FinishFire, -2.0),
+    ("se/finish/se_finish_blast.wav", Effects.FinishBlast, -1.0),
+    ("se/finish/se_finish_win.wav", Effects.FinishWin, -4.0),
     // --- ジングル ---
     ("jingle/jingle_clear.wav", Effects.Clear, -3.0),
     ("jingle/jingle_gameover.wav", Effects.GameOver, -3.0),
-    ("jingle/jingle_tutorial_ok.wav", Effects.TutorialOk, -6.0),
     // --- メニュー（小さく）---
     ("ui/ui_move.wav", Effects.UiMove, -14.0),
     ("ui/ui_decide.wav", Effects.UiDecide, -11.0),
     ("ui/ui_back.wav", Effects.UiBack, -12.0),
     ("ui/ui_open.wav", Effects.UiOpen, -12.0),
+    ("ui/ui_skip.wav", Effects.UiSkip, -10.0),
 ];
 
 foreach (var (path, make, peakDb) in effects) {
+    if (onlyFilter != null && !path.Contains(onlyFilter)) { continue; }
     float[] wave = make();
     Dsp.FadeEdges(wave, 0.0, 0.01);
     Dsp.Normalize(peakDb, wave);
@@ -62,11 +78,11 @@ foreach (var (path, make, peakDb) in effects) {
 //=============================================================================
 (string path, Func<Song> make, double room, double damp, double reverbMix)[] songs = [
     ("bgm/bgm_title_loop.wav", Songs.Title, 0.8, 0.4, 0.35),
-    ("bgm/bgm_tutorial_loop.wav", Songs.Tutorial, 0.55, 0.5, 0.2),
     ("bgm/bgm_battle_loop.wav", Songs.Battle, 0.55, 0.5, 0.2),
 ];
 
 foreach (var (path, make, room, damp, reverbMix) in songs) {
+    if (onlyFilter != null) { break; } // 絞ったときは BGM を作らない（時間がかかるため）
     var (left, right) = make().Render(room, damp, reverbMix);
     Dsp.Normalize(-4.0, left, right);
     string fullPath = Path.Combine(outputRoot, path);

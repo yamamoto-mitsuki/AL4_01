@@ -39,6 +39,7 @@ private:
 	float fadeInSeconds_ = 0.25f;  // ぼかしきる・下の UI が消えきるまでの秒（止めない時間）
 	float fadeOutSeconds_ = 0.15f; // 消すとき、元へ戻りきるまでの秒（UI Screen の Hide Duration に合わせる）
 	float underAlpha_ = 0.0f;      // 出しきった時の下の UI の透明度（0 で見えない・1 で薄くしない）
+	bool fadeOtherScreens_ = false; // 先に出ている画面（ポーズなど）も一緒に薄くする（重ねて開く設定画面で入れる）
 
 	// ===== 実行中だけの値 =====
 	std::vector<FadeTarget> targets_; // 薄くしている UI

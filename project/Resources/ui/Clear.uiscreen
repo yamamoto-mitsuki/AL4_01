@@ -56,38 +56,38 @@
 			"active": true,
 			"components": {
 				"Transform": {
-					"translation": [0.0, 200.0, 0.0],
+					"translation": [0.0, 255.0, 0.0],
 					"rotation": [0.0, 0.0, 0.0],
 					"scale": [1.0, 1.0, 1.0]
 				},
 				"Text": {
 					"enabled": true,
-					"text": "CLEAR",
+					"text": "CLEAR!",
 					"font": "resources/fonts/DelaGothicOne-Regular.ttf",
-					"fontSize": 72.0,
-					"color": [1.0, 0.85, 0.2, 1.0],
+					"fontSize": 100.0,
+					"color": [1.0, 0.86, 0.3, 1.0],
 					"align": "Center",
 					"anchor": "Center",
 					"pivot": [0.5, 0.5],
 					"lineSpacing": 1.0,
-					"letterSpacing": 0.0,
+					"letterSpacing": 6.0,
 					"order": 520,
 					"blend": "Normal",
-					"outlineWidth": 4.0,
-					"outlineColor": [0.0, 0.0, 0.0, 1.0],
-					"shadow": false,
-					"shadowOffset": [3.0, -3.0],
+					"outlineWidth": 7.0,
+					"outlineColor": [0.23, 0.11, 0.32, 1.0],
+					"shadow": true,
+					"shadowOffset": [6.0, -6.0],
 					"shadowColor": [0.0, 0.0, 0.0, 0.6],
-					"glowWidth": 0.0,
-					"glowColor": [1.0, 0.8, 0.3, 0.8],
-					"shine": false,
+					"glowWidth": 10.0,
+					"glowColor": [1.0, 0.55, 0.85, 0.55],
+					"shine": true,
 					"shineColor": [1.0, 1.0, 1.0, 0.9],
 					"shineWidth": 24.0,
 					"shineDuration": 0.6,
 					"shineInterval": 2.0,
-					"motion": "None",
-					"motionAmount": 8.0,
-					"motionSpeed": 2.0,
+					"motion": "Wave",
+					"motionAmount": 6.0,
+					"motionSpeed": 0.8,
 					"motionSpread": 0.1
 				}
 			}
@@ -99,7 +99,7 @@
 			"active": true,
 			"components": {
 				"Transform": {
-					"translation": [0.0, 0.0, 0.0],
+					"translation": [0.0, -180.0, 0.0],
 					"rotation": [0.0, 0.0, 0.0],
 					"scale": [1.0, 1.0, 1.0]
 				}
@@ -792,6 +792,1120 @@
 					"gaugeStartAngle": 0.0,
 					"gaugeSweep": 360.0,
 					"gaugeClockwise": true
+				}
+			}
+		},
+		{
+			"id": 5210000000000000101,
+			"name": "Star L",
+			"parent": 5210000000000000003,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [-285.0, 8.0, 0.0],
+					"rotation": [0.0, 0.0, -15.0],
+					"scale": [1.0, 1.0, 1.0]
+				},
+				"Image": {
+					"enabled": true,
+					"texture": "resources/textures/ui_icons.png",
+					"color": [1.0, 1.0, 1.0, 1.0],
+					"size": [64.0, 64.0],
+					"anchor": "Center",
+					"pivot": [0.5, 0.5],
+					"fill": 1.0,
+					"order": 521,
+					"flipX": false,
+					"flipY": false,
+					"blend": "Normal",
+					"tiled": false,
+					"tileSize": [0.0, 0.0],
+					"tileOffset": [0.0, 0.0],
+					"columns": 4,
+					"rows": 1,
+					"frame": 0,
+					"useRect": false,
+					"rectPosition": [0.0, 0.0],
+					"rectSize": [0.0, 0.0]
+				}
+			}
+		},
+		{
+			"id": 5210000000000000102,
+			"name": "Star R",
+			"parent": 5210000000000000003,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [285.0, 8.0, 0.0],
+					"rotation": [0.0, 0.0, 15.0],
+					"scale": [1.0, 1.0, 1.0]
+				},
+				"Image": {
+					"enabled": true,
+					"texture": "resources/textures/ui_icons.png",
+					"color": [1.0, 1.0, 1.0, 1.0],
+					"size": [64.0, 64.0],
+					"anchor": "Center",
+					"pivot": [0.5, 0.5],
+					"fill": 1.0,
+					"order": 521,
+					"flipX": false,
+					"flipY": false,
+					"blend": "Normal",
+					"tiled": false,
+					"tileSize": [0.0, 0.0],
+					"tileOffset": [0.0, 0.0],
+					"columns": 4,
+					"rows": 1,
+					"frame": 0,
+					"useRect": false,
+					"rectPosition": [0.0, 0.0],
+					"rectSize": [0.0, 0.0]
+				}
+			}
+		},
+		{
+			"id": 5210000000000000103,
+			"name": "Star L2",
+			"parent": 5210000000000000003,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [-335.0, -34.0, 0.0],
+					"rotation": [0.0, 0.0, 10.0],
+					"scale": [1.0, 1.0, 1.0]
+				},
+				"Image": {
+					"enabled": true,
+					"texture": "resources/textures/ui_icons.png",
+					"color": [1.0, 1.0, 1.0, 1.0],
+					"size": [34.0, 34.0],
+					"anchor": "Center",
+					"pivot": [0.5, 0.5],
+					"fill": 1.0,
+					"order": 521,
+					"flipX": false,
+					"flipY": false,
+					"blend": "Normal",
+					"tiled": false,
+					"tileSize": [0.0, 0.0],
+					"tileOffset": [0.0, 0.0],
+					"columns": 4,
+					"rows": 1,
+					"frame": 0,
+					"useRect": false,
+					"rectPosition": [0.0, 0.0],
+					"rectSize": [0.0, 0.0]
+				}
+			}
+		},
+		{
+			"id": 5210000000000000104,
+			"name": "Star R2",
+			"parent": 5210000000000000003,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [335.0, -34.0, 0.0],
+					"rotation": [0.0, 0.0, -10.0],
+					"scale": [1.0, 1.0, 1.0]
+				},
+				"Image": {
+					"enabled": true,
+					"texture": "resources/textures/ui_icons.png",
+					"color": [1.0, 1.0, 1.0, 1.0],
+					"size": [34.0, 34.0],
+					"anchor": "Center",
+					"pivot": [0.5, 0.5],
+					"fill": 1.0,
+					"order": 521,
+					"flipX": false,
+					"flipY": false,
+					"blend": "Normal",
+					"tiled": false,
+					"tileSize": [0.0, 0.0],
+					"tileOffset": [0.0, 0.0],
+					"columns": 4,
+					"rows": 1,
+					"frame": 0,
+					"useRect": false,
+					"rectPosition": [0.0, 0.0],
+					"rectSize": [0.0, 0.0]
+				}
+			}
+		},
+		{
+			"id": 5210000000000000110,
+			"name": "Result",
+			"parent": 5210000000000000001,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [0.0, 20.0, 0.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
+				},
+				"ClearView": {
+					"rowSound": "resources/sounds/ui/ui_move.wav",
+					"rowSoundVolume": 0.5,
+					"tickSound": "resources/sounds/ui/ui_move.wav",
+					"tickSoundVolume": 0.25,
+					"countEndSound": "resources/sounds/ui/ui_decide.wav",
+					"countEndSoundVolume": 0.9,
+					"newRecordSound": "resources/sounds/se/counter/se_counter_just.wav",
+					"newRecordSoundVolume": 0.9,
+					"rankInSound": "resources/sounds/se/counter/se_counter_great.wav",
+					"rankInSoundVolume": 0.8,
+					"Enabled": true,
+					"rowDelay": 0.25,
+					"rowStagger": 0.12,
+					"rowPopSeconds": 0.3,
+					"emptyColor": [1.0, 1.0, 1.0, 0.35],
+					"countDelay": 0.6,
+					"countSeconds": 1.2,
+					"tickInterval": 0.07,
+					"punchScale": 1.35,
+					"punchSeconds": 0.35,
+					"badgePopSeconds": 0.4,
+					"pulseSpeed": 6.0,
+					"badgePulse": 0.06,
+					"highlightColor": [1.0, 0.85, 0.3, 0.95],
+					"highlightText": [1.0, 0.92, 0.45, 1.0]
+				}
+			}
+		},
+		{
+			"id": 5210000000000000120,
+			"name": "Time",
+			"parent": 5210000000000000110,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [-340.0, 0.0, 0.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [0.925, 0.925, 1.0]
+				}
+			}
+		},
+		{
+			"id": 5210000000000000121,
+			"name": "Plate",
+			"parent": 5210000000000000120,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [0.0, 0.0, 0.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
+				},
+				"Vector Shape": {
+					"enabled": true,
+					"shape": "RoundedRectangle",
+					"size": [420.0, 190.0],
+					"anchor": "Center",
+					"pivot": [0.5, 0.5],
+					"order": 505,
+					"blend": "Normal",
+					"cornerRadius": [18.0, 18.0, 18.0, 18.0],
+					"ringThickness": 16.0,
+					"skewAngle": 14.0,
+					"style": "FillAndStroke",
+					"color": [0.16, 0.08, 0.28, 0.92],
+					"strokeWidth": 3.0,
+					"strokeAlign": "Inside",
+					"strokeColor": [1.0, 1.0, 1.0, 0.55],
+					"strokeUsesGradient": false,
+					"gradient": "Linear",
+					"gradientColor": [0.36, 0.18, 0.55, 0.92],
+					"gradientRange": [0.0, 1.0],
+					"gradientAngle": 90.0,
+					"gauge": "None",
+					"gaugeAmount": 1.0,
+					"gaugeDirection": "LeftToRight",
+					"gaugeStartAngle": 0.0,
+					"gaugeSweep": 360.0,
+					"gaugeClockwise": true
+				}
+			}
+		},
+		{
+			"id": 5210000000000000122,
+			"name": "Caption",
+			"parent": 5210000000000000120,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [0.0, 58.0, 0.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
+				},
+				"Text": {
+					"enabled": true,
+					"text": "CLEAR TIME",
+					"font": "resources/fonts/DelaGothicOne-Regular.ttf",
+					"fontSize": 26.0,
+					"color": [1.0, 0.86, 0.3, 1.0],
+					"align": "Center",
+					"anchor": "Center",
+					"pivot": [0.5, 0.5],
+					"lineSpacing": 1.0,
+					"letterSpacing": 4.0,
+					"order": 520,
+					"blend": "Normal",
+					"outlineWidth": 3.0,
+					"outlineColor": [0.23, 0.11, 0.32, 1.0],
+					"shadow": false,
+					"shadowOffset": [3.0, -3.0],
+					"shadowColor": [0.1, 0.04, 0.16, 0.7],
+					"glowWidth": 0.0,
+					"glowColor": [1.0, 0.8, 0.3, 0.8],
+					"shine": false,
+					"shineColor": [1.0, 0.97, 0.8, 0.85],
+					"shineWidth": 20.0,
+					"shineDuration": 0.6,
+					"shineInterval": 3.0,
+					"motion": "None",
+					"motionAmount": 8.0,
+					"motionSpeed": 2.0,
+					"motionSpread": 0.12
+				}
+			}
+		},
+		{
+			"id": 5210000000000000123,
+			"name": "Value",
+			"parent": 5210000000000000120,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [0.0, -12.0, 0.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
+				},
+				"Text": {
+					"enabled": true,
+					"text": "0:00.00",
+					"font": "resources/fonts/DelaGothicOne-Regular.ttf",
+					"fontSize": 68.0,
+					"color": [1.0, 1.0, 1.0, 1.0],
+					"align": "Center",
+					"anchor": "Center",
+					"pivot": [0.5, 0.5],
+					"lineSpacing": 1.0,
+					"letterSpacing": 0.0,
+					"order": 520,
+					"blend": "Normal",
+					"outlineWidth": 5.0,
+					"outlineColor": [0.23, 0.11, 0.32, 1.0],
+					"shadow": true,
+					"shadowOffset": [4.0, -4.0],
+					"shadowColor": [0.1, 0.04, 0.16, 0.7],
+					"glowWidth": 0.0,
+					"glowColor": [1.0, 0.8, 0.3, 0.8],
+					"shine": false,
+					"shineColor": [1.0, 0.97, 0.8, 0.85],
+					"shineWidth": 20.0,
+					"shineDuration": 0.6,
+					"shineInterval": 3.0,
+					"motion": "None",
+					"motionAmount": 8.0,
+					"motionSpeed": 2.0,
+					"motionSpread": 0.12
+				}
+			}
+		},
+		{
+			"id": 5210000000000000124,
+			"name": "Hat",
+			"parent": 5210000000000000120,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [-195.0, 88.0, 0.0],
+					"rotation": [0.0, 0.0, -14.0],
+					"scale": [1.0, 1.0, 1.0]
+				},
+				"Image": {
+					"enabled": true,
+					"texture": "resources/textures/ui_icons.png",
+					"color": [1.0, 1.0, 1.0, 1.0],
+					"size": [70.0, 70.0],
+					"anchor": "Center",
+					"pivot": [0.5, 0.5],
+					"fill": 1.0,
+					"order": 515,
+					"flipX": false,
+					"flipY": false,
+					"blend": "Normal",
+					"tiled": false,
+					"tileSize": [0.0, 0.0],
+					"tileOffset": [0.0, 0.0],
+					"columns": 4,
+					"rows": 1,
+					"frame": 2,
+					"useRect": false,
+					"rectPosition": [0.0, 0.0],
+					"rectSize": [0.0, 0.0]
+				}
+			}
+		},
+		{
+			"id": 5210000000000000125,
+			"name": "Badge",
+			"parent": 5210000000000000120,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [140.0, 100.0, 0.0],
+					"rotation": [0.0, 0.0, -8.0],
+					"scale": [1.0, 1.0, 1.0]
+				},
+				"Vector Shape": {
+					"enabled": true,
+					"shape": "Parallelogram",
+					"size": [230.0, 50.0],
+					"anchor": "Center",
+					"pivot": [0.5, 0.5],
+					"order": 525,
+					"blend": "Normal",
+					"cornerRadius": [10.0, 10.0, 10.0, 10.0],
+					"ringThickness": 16.0,
+					"skewAngle": 16.0,
+					"style": "FillAndStroke",
+					"color": [0.95, 0.35, 0.6, 1.0],
+					"strokeWidth": 4.0,
+					"strokeAlign": "Inside",
+					"strokeColor": [1.0, 1.0, 1.0, 0.9],
+					"strokeUsesGradient": false,
+					"gradient": "Linear",
+					"gradientColor": [1.0, 0.62, 0.35, 1.0],
+					"gradientRange": [0.0, 1.0],
+					"gradientAngle": 0.0,
+					"gauge": "None",
+					"gaugeAmount": 1.0,
+					"gaugeDirection": "LeftToRight",
+					"gaugeStartAngle": 0.0,
+					"gaugeSweep": 360.0,
+					"gaugeClockwise": true
+				}
+			}
+		},
+		{
+			"id": 5210000000000000126,
+			"name": "Label",
+			"parent": 5210000000000000125,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [0.0, 0.0, 0.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
+				},
+				"Text": {
+					"enabled": true,
+					"text": "NEW RECORD!",
+					"font": "resources/fonts/DelaGothicOne-Regular.ttf",
+					"fontSize": 24.0,
+					"color": [1.0, 1.0, 1.0, 1.0],
+					"align": "Center",
+					"anchor": "Center",
+					"pivot": [0.5, 0.5],
+					"lineSpacing": 1.0,
+					"letterSpacing": 0.0,
+					"order": 526,
+					"blend": "Normal",
+					"outlineWidth": 3.0,
+					"outlineColor": [0.23, 0.11, 0.32, 1.0],
+					"shadow": false,
+					"shadowOffset": [3.0, -3.0],
+					"shadowColor": [0.1, 0.04, 0.16, 0.7],
+					"glowWidth": 0.0,
+					"glowColor": [1.0, 0.8, 0.3, 0.8],
+					"shine": true,
+					"shineColor": [1.0, 0.97, 0.8, 0.85],
+					"shineWidth": 20.0,
+					"shineDuration": 0.6,
+					"shineInterval": 1.2,
+					"motion": "None",
+					"motionAmount": 8.0,
+					"motionSpeed": 2.0,
+					"motionSpread": 0.12
+				}
+			}
+		},
+		{
+			"id": 5210000000000000130,
+			"name": "Ranking",
+			"parent": 5210000000000000110,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [340.0, 0.0, 0.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [0.925, 0.925, 1.0]
+				}
+			}
+		},
+		{
+			"id": 5210000000000000131,
+			"name": "Plate",
+			"parent": 5210000000000000130,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [0.0, 0.0, 0.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
+				},
+				"Vector Shape": {
+					"enabled": true,
+					"shape": "RoundedRectangle",
+					"size": [420.0, 250.0],
+					"anchor": "Center",
+					"pivot": [0.5, 0.5],
+					"order": 505,
+					"blend": "Normal",
+					"cornerRadius": [18.0, 18.0, 18.0, 18.0],
+					"ringThickness": 16.0,
+					"skewAngle": 14.0,
+					"style": "FillAndStroke",
+					"color": [0.16, 0.08, 0.28, 0.92],
+					"strokeWidth": 3.0,
+					"strokeAlign": "Inside",
+					"strokeColor": [1.0, 1.0, 1.0, 0.55],
+					"strokeUsesGradient": false,
+					"gradient": "Linear",
+					"gradientColor": [0.36, 0.18, 0.55, 0.92],
+					"gradientRange": [0.0, 1.0],
+					"gradientAngle": 90.0,
+					"gauge": "None",
+					"gaugeAmount": 1.0,
+					"gaugeDirection": "LeftToRight",
+					"gaugeStartAngle": 0.0,
+					"gaugeSweep": 360.0,
+					"gaugeClockwise": true
+				}
+			}
+		},
+		{
+			"id": 5210000000000000132,
+			"name": "Caption",
+			"parent": 5210000000000000130,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [0.0, 95.0, 0.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
+				},
+				"Text": {
+					"enabled": true,
+					"text": "RANKING",
+					"font": "resources/fonts/DelaGothicOne-Regular.ttf",
+					"fontSize": 26.0,
+					"color": [1.0, 0.86, 0.3, 1.0],
+					"align": "Center",
+					"anchor": "Center",
+					"pivot": [0.5, 0.5],
+					"lineSpacing": 1.0,
+					"letterSpacing": 4.0,
+					"order": 520,
+					"blend": "Normal",
+					"outlineWidth": 3.0,
+					"outlineColor": [0.23, 0.11, 0.32, 1.0],
+					"shadow": false,
+					"shadowOffset": [3.0, -3.0],
+					"shadowColor": [0.1, 0.04, 0.16, 0.7],
+					"glowWidth": 0.0,
+					"glowColor": [1.0, 0.8, 0.3, 0.8],
+					"shine": false,
+					"shineColor": [1.0, 0.97, 0.8, 0.85],
+					"shineWidth": 20.0,
+					"shineDuration": 0.6,
+					"shineInterval": 3.0,
+					"motion": "None",
+					"motionAmount": 8.0,
+					"motionSpeed": 2.0,
+					"motionSpread": 0.12
+				}
+			}
+		},
+		{
+			"id": 5210000000000000140,
+			"name": "Rank1",
+			"parent": 5210000000000000130,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [0.0, 40.0, 0.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
+				}
+			}
+		},
+		{
+			"id": 5210000000000000141,
+			"name": "Plate",
+			"parent": 5210000000000000140,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [0.0, 0.0, 0.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
+				},
+				"Vector Shape": {
+					"enabled": true,
+					"shape": "Parallelogram",
+					"size": [360.0, 50.0],
+					"anchor": "Center",
+					"pivot": [0.5, 0.5],
+					"order": 507,
+					"blend": "Normal",
+					"cornerRadius": [10.0, 10.0, 10.0, 10.0],
+					"ringThickness": 16.0,
+					"skewAngle": 10.0,
+					"style": "FillAndStroke",
+					"color": [0.32, 0.17, 0.5, 0.9],
+					"strokeWidth": 3.0,
+					"strokeAlign": "Inside",
+					"strokeColor": [1.0, 1.0, 1.0, 0.3],
+					"strokeUsesGradient": false,
+					"gradient": "None",
+					"gradientColor": [1.0, 1.0, 1.0, 1.0],
+					"gradientRange": [0.0, 1.0],
+					"gradientAngle": 0.0,
+					"gauge": "None",
+					"gaugeAmount": 1.0,
+					"gaugeDirection": "LeftToRight",
+					"gaugeStartAngle": 0.0,
+					"gaugeSweep": 360.0,
+					"gaugeClockwise": true
+				}
+			}
+		},
+		{
+			"id": 5210000000000000142,
+			"name": "Medal",
+			"parent": 5210000000000000140,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [-140.0, 0.0, 0.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
+				},
+				"Vector Shape": {
+					"enabled": true,
+					"shape": "Circle",
+					"size": [40.0, 40.0],
+					"anchor": "Center",
+					"pivot": [0.5, 0.5],
+					"order": 510,
+					"blend": "Normal",
+					"cornerRadius": [10.0, 10.0, 10.0, 10.0],
+					"ringThickness": 16.0,
+					"skewAngle": 14.0,
+					"style": "FillAndStroke",
+					"color": [1.0, 0.82, 0.3, 1.0],
+					"strokeWidth": 3.0,
+					"strokeAlign": "Outside",
+					"strokeColor": [0.23, 0.11, 0.32, 1.0],
+					"strokeUsesGradient": false,
+					"gradient": "None",
+					"gradientColor": [1.0, 1.0, 1.0, 1.0],
+					"gradientRange": [0.0, 1.0],
+					"gradientAngle": 0.0,
+					"gauge": "None",
+					"gaugeAmount": 1.0,
+					"gaugeDirection": "LeftToRight",
+					"gaugeStartAngle": 0.0,
+					"gaugeSweep": 360.0,
+					"gaugeClockwise": true
+				}
+			}
+		},
+		{
+			"id": 5210000000000000143,
+			"name": "Number",
+			"parent": 5210000000000000140,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [-140.0, 1.0, 0.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
+				},
+				"Text": {
+					"enabled": true,
+					"text": "1",
+					"font": "resources/fonts/DelaGothicOne-Regular.ttf",
+					"fontSize": 24.0,
+					"color": [0.23, 0.11, 0.32, 1.0],
+					"align": "Center",
+					"anchor": "Center",
+					"pivot": [0.5, 0.5],
+					"lineSpacing": 1.0,
+					"letterSpacing": 0.0,
+					"order": 512,
+					"blend": "Normal",
+					"outlineWidth": 0.0,
+					"outlineColor": [0.23, 0.11, 0.32, 1.0],
+					"shadow": false,
+					"shadowOffset": [3.0, -3.0],
+					"shadowColor": [0.1, 0.04, 0.16, 0.7],
+					"glowWidth": 0.0,
+					"glowColor": [1.0, 0.8, 0.3, 0.8],
+					"shine": false,
+					"shineColor": [1.0, 0.97, 0.8, 0.85],
+					"shineWidth": 20.0,
+					"shineDuration": 0.6,
+					"shineInterval": 3.0,
+					"motion": "None",
+					"motionAmount": 8.0,
+					"motionSpeed": 2.0,
+					"motionSpread": 0.12
+				}
+			}
+		},
+		{
+			"id": 5210000000000000144,
+			"name": "Time",
+			"parent": 5210000000000000140,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [30.0, 0.0, 0.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
+				},
+				"Text": {
+					"enabled": true,
+					"text": "-:--.--",
+					"font": "resources/fonts/DelaGothicOne-Regular.ttf",
+					"fontSize": 34.0,
+					"color": [1.0, 1.0, 1.0, 1.0],
+					"align": "Center",
+					"anchor": "Center",
+					"pivot": [0.5, 0.5],
+					"lineSpacing": 1.0,
+					"letterSpacing": 0.0,
+					"order": 512,
+					"blend": "Normal",
+					"outlineWidth": 3.0,
+					"outlineColor": [0.23, 0.11, 0.32, 1.0],
+					"shadow": true,
+					"shadowOffset": [3.0, -3.0],
+					"shadowColor": [0.1, 0.04, 0.16, 0.7],
+					"glowWidth": 0.0,
+					"glowColor": [1.0, 0.8, 0.3, 0.8],
+					"shine": false,
+					"shineColor": [1.0, 0.97, 0.8, 0.85],
+					"shineWidth": 20.0,
+					"shineDuration": 0.6,
+					"shineInterval": 3.0,
+					"motion": "None",
+					"motionAmount": 8.0,
+					"motionSpeed": 2.0,
+					"motionSpread": 0.12
+				}
+			}
+		},
+		{
+			"id": 5210000000000000150,
+			"name": "Rank2",
+			"parent": 5210000000000000130,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [0.0, -22.0, 0.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
+				}
+			}
+		},
+		{
+			"id": 5210000000000000151,
+			"name": "Plate",
+			"parent": 5210000000000000150,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [0.0, 0.0, 0.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
+				},
+				"Vector Shape": {
+					"enabled": true,
+					"shape": "Parallelogram",
+					"size": [360.0, 50.0],
+					"anchor": "Center",
+					"pivot": [0.5, 0.5],
+					"order": 507,
+					"blend": "Normal",
+					"cornerRadius": [10.0, 10.0, 10.0, 10.0],
+					"ringThickness": 16.0,
+					"skewAngle": 10.0,
+					"style": "FillAndStroke",
+					"color": [0.32, 0.17, 0.5, 0.9],
+					"strokeWidth": 3.0,
+					"strokeAlign": "Inside",
+					"strokeColor": [1.0, 1.0, 1.0, 0.3],
+					"strokeUsesGradient": false,
+					"gradient": "None",
+					"gradientColor": [1.0, 1.0, 1.0, 1.0],
+					"gradientRange": [0.0, 1.0],
+					"gradientAngle": 0.0,
+					"gauge": "None",
+					"gaugeAmount": 1.0,
+					"gaugeDirection": "LeftToRight",
+					"gaugeStartAngle": 0.0,
+					"gaugeSweep": 360.0,
+					"gaugeClockwise": true
+				}
+			}
+		},
+		{
+			"id": 5210000000000000152,
+			"name": "Medal",
+			"parent": 5210000000000000150,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [-140.0, 0.0, 0.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
+				},
+				"Vector Shape": {
+					"enabled": true,
+					"shape": "Circle",
+					"size": [40.0, 40.0],
+					"anchor": "Center",
+					"pivot": [0.5, 0.5],
+					"order": 510,
+					"blend": "Normal",
+					"cornerRadius": [10.0, 10.0, 10.0, 10.0],
+					"ringThickness": 16.0,
+					"skewAngle": 14.0,
+					"style": "FillAndStroke",
+					"color": [0.82, 0.85, 0.94, 1.0],
+					"strokeWidth": 3.0,
+					"strokeAlign": "Outside",
+					"strokeColor": [0.23, 0.11, 0.32, 1.0],
+					"strokeUsesGradient": false,
+					"gradient": "None",
+					"gradientColor": [1.0, 1.0, 1.0, 1.0],
+					"gradientRange": [0.0, 1.0],
+					"gradientAngle": 0.0,
+					"gauge": "None",
+					"gaugeAmount": 1.0,
+					"gaugeDirection": "LeftToRight",
+					"gaugeStartAngle": 0.0,
+					"gaugeSweep": 360.0,
+					"gaugeClockwise": true
+				}
+			}
+		},
+		{
+			"id": 5210000000000000153,
+			"name": "Number",
+			"parent": 5210000000000000150,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [-140.0, 1.0, 0.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
+				},
+				"Text": {
+					"enabled": true,
+					"text": "2",
+					"font": "resources/fonts/DelaGothicOne-Regular.ttf",
+					"fontSize": 24.0,
+					"color": [0.23, 0.11, 0.32, 1.0],
+					"align": "Center",
+					"anchor": "Center",
+					"pivot": [0.5, 0.5],
+					"lineSpacing": 1.0,
+					"letterSpacing": 0.0,
+					"order": 512,
+					"blend": "Normal",
+					"outlineWidth": 0.0,
+					"outlineColor": [0.23, 0.11, 0.32, 1.0],
+					"shadow": false,
+					"shadowOffset": [3.0, -3.0],
+					"shadowColor": [0.1, 0.04, 0.16, 0.7],
+					"glowWidth": 0.0,
+					"glowColor": [1.0, 0.8, 0.3, 0.8],
+					"shine": false,
+					"shineColor": [1.0, 0.97, 0.8, 0.85],
+					"shineWidth": 20.0,
+					"shineDuration": 0.6,
+					"shineInterval": 3.0,
+					"motion": "None",
+					"motionAmount": 8.0,
+					"motionSpeed": 2.0,
+					"motionSpread": 0.12
+				}
+			}
+		},
+		{
+			"id": 5210000000000000154,
+			"name": "Time",
+			"parent": 5210000000000000150,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [30.0, 0.0, 0.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
+				},
+				"Text": {
+					"enabled": true,
+					"text": "-:--.--",
+					"font": "resources/fonts/DelaGothicOne-Regular.ttf",
+					"fontSize": 34.0,
+					"color": [1.0, 1.0, 1.0, 1.0],
+					"align": "Center",
+					"anchor": "Center",
+					"pivot": [0.5, 0.5],
+					"lineSpacing": 1.0,
+					"letterSpacing": 0.0,
+					"order": 512,
+					"blend": "Normal",
+					"outlineWidth": 3.0,
+					"outlineColor": [0.23, 0.11, 0.32, 1.0],
+					"shadow": true,
+					"shadowOffset": [3.0, -3.0],
+					"shadowColor": [0.1, 0.04, 0.16, 0.7],
+					"glowWidth": 0.0,
+					"glowColor": [1.0, 0.8, 0.3, 0.8],
+					"shine": false,
+					"shineColor": [1.0, 0.97, 0.8, 0.85],
+					"shineWidth": 20.0,
+					"shineDuration": 0.6,
+					"shineInterval": 3.0,
+					"motion": "None",
+					"motionAmount": 8.0,
+					"motionSpeed": 2.0,
+					"motionSpread": 0.12
+				}
+			}
+		},
+		{
+			"id": 5210000000000000160,
+			"name": "Rank3",
+			"parent": 5210000000000000130,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [0.0, -84.0, 0.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
+				}
+			}
+		},
+		{
+			"id": 5210000000000000161,
+			"name": "Plate",
+			"parent": 5210000000000000160,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [0.0, 0.0, 0.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
+				},
+				"Vector Shape": {
+					"enabled": true,
+					"shape": "Parallelogram",
+					"size": [360.0, 50.0],
+					"anchor": "Center",
+					"pivot": [0.5, 0.5],
+					"order": 507,
+					"blend": "Normal",
+					"cornerRadius": [10.0, 10.0, 10.0, 10.0],
+					"ringThickness": 16.0,
+					"skewAngle": 10.0,
+					"style": "FillAndStroke",
+					"color": [0.32, 0.17, 0.5, 0.9],
+					"strokeWidth": 3.0,
+					"strokeAlign": "Inside",
+					"strokeColor": [1.0, 1.0, 1.0, 0.3],
+					"strokeUsesGradient": false,
+					"gradient": "None",
+					"gradientColor": [1.0, 1.0, 1.0, 1.0],
+					"gradientRange": [0.0, 1.0],
+					"gradientAngle": 0.0,
+					"gauge": "None",
+					"gaugeAmount": 1.0,
+					"gaugeDirection": "LeftToRight",
+					"gaugeStartAngle": 0.0,
+					"gaugeSweep": 360.0,
+					"gaugeClockwise": true
+				}
+			}
+		},
+		{
+			"id": 5210000000000000162,
+			"name": "Medal",
+			"parent": 5210000000000000160,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [-140.0, 0.0, 0.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
+				},
+				"Vector Shape": {
+					"enabled": true,
+					"shape": "Circle",
+					"size": [40.0, 40.0],
+					"anchor": "Center",
+					"pivot": [0.5, 0.5],
+					"order": 510,
+					"blend": "Normal",
+					"cornerRadius": [10.0, 10.0, 10.0, 10.0],
+					"ringThickness": 16.0,
+					"skewAngle": 14.0,
+					"style": "FillAndStroke",
+					"color": [0.88, 0.56, 0.32, 1.0],
+					"strokeWidth": 3.0,
+					"strokeAlign": "Outside",
+					"strokeColor": [0.23, 0.11, 0.32, 1.0],
+					"strokeUsesGradient": false,
+					"gradient": "None",
+					"gradientColor": [1.0, 1.0, 1.0, 1.0],
+					"gradientRange": [0.0, 1.0],
+					"gradientAngle": 0.0,
+					"gauge": "None",
+					"gaugeAmount": 1.0,
+					"gaugeDirection": "LeftToRight",
+					"gaugeStartAngle": 0.0,
+					"gaugeSweep": 360.0,
+					"gaugeClockwise": true
+				}
+			}
+		},
+		{
+			"id": 5210000000000000163,
+			"name": "Number",
+			"parent": 5210000000000000160,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [-140.0, 1.0, 0.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
+				},
+				"Text": {
+					"enabled": true,
+					"text": "3",
+					"font": "resources/fonts/DelaGothicOne-Regular.ttf",
+					"fontSize": 24.0,
+					"color": [0.23, 0.11, 0.32, 1.0],
+					"align": "Center",
+					"anchor": "Center",
+					"pivot": [0.5, 0.5],
+					"lineSpacing": 1.0,
+					"letterSpacing": 0.0,
+					"order": 512,
+					"blend": "Normal",
+					"outlineWidth": 0.0,
+					"outlineColor": [0.23, 0.11, 0.32, 1.0],
+					"shadow": false,
+					"shadowOffset": [3.0, -3.0],
+					"shadowColor": [0.1, 0.04, 0.16, 0.7],
+					"glowWidth": 0.0,
+					"glowColor": [1.0, 0.8, 0.3, 0.8],
+					"shine": false,
+					"shineColor": [1.0, 0.97, 0.8, 0.85],
+					"shineWidth": 20.0,
+					"shineDuration": 0.6,
+					"shineInterval": 3.0,
+					"motion": "None",
+					"motionAmount": 8.0,
+					"motionSpeed": 2.0,
+					"motionSpread": 0.12
+				}
+			}
+		},
+		{
+			"id": 5210000000000000164,
+			"name": "Time",
+			"parent": 5210000000000000160,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [30.0, 0.0, 0.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
+				},
+				"Text": {
+					"enabled": true,
+					"text": "-:--.--",
+					"font": "resources/fonts/DelaGothicOne-Regular.ttf",
+					"fontSize": 34.0,
+					"color": [1.0, 1.0, 1.0, 1.0],
+					"align": "Center",
+					"anchor": "Center",
+					"pivot": [0.5, 0.5],
+					"lineSpacing": 1.0,
+					"letterSpacing": 0.0,
+					"order": 512,
+					"blend": "Normal",
+					"outlineWidth": 3.0,
+					"outlineColor": [0.23, 0.11, 0.32, 1.0],
+					"shadow": true,
+					"shadowOffset": [3.0, -3.0],
+					"shadowColor": [0.1, 0.04, 0.16, 0.7],
+					"glowWidth": 0.0,
+					"glowColor": [1.0, 0.8, 0.3, 0.8],
+					"shine": false,
+					"shineColor": [1.0, 0.97, 0.8, 0.85],
+					"shineWidth": 20.0,
+					"shineDuration": 0.6,
+					"shineInterval": 3.0,
+					"motion": "None",
+					"motionAmount": 8.0,
+					"motionSpeed": 2.0,
+					"motionSpread": 0.12
+				}
+			}
+		},
+		{
+			"id": 5210000000000000149,
+			"name": "Crown",
+			"parent": 5210000000000000140,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [-148.0, 28.0, 0.0],
+					"rotation": [0.0, 0.0, -18.0],
+					"scale": [1.0, 1.0, 1.0]
+				},
+				"Image": {
+					"enabled": true,
+					"texture": "resources/textures/ui_icons.png",
+					"color": [1.0, 1.0, 1.0, 1.0],
+					"size": [40.0, 40.0],
+					"anchor": "Center",
+					"pivot": [0.5, 0.5],
+					"fill": 1.0,
+					"order": 514,
+					"flipX": false,
+					"flipY": false,
+					"blend": "Normal",
+					"tiled": false,
+					"tileSize": [0.0, 0.0],
+					"tileOffset": [0.0, 0.0],
+					"columns": 4,
+					"rows": 1,
+					"frame": 3,
+					"useRect": false,
+					"rectPosition": [0.0, 0.0],
+					"rectSize": [0.0, 0.0]
 				}
 			}
 		}

@@ -37,7 +37,11 @@
 					"flashSeconds": 0.15,
 					"flashColor": [1.0, 1.0, 1.0, 1.0],
 					"lowRatio": 0.3,
-					"lowColor": [1.0, 0.3, 0.25, 1.0]
+					"lowColor": [1.0, 0.3, 0.25, 1.0],
+					"lowPulseSpeed": 8.0,
+					"lowPulseAmount": 0.35,
+					"shakePixels": 6.0,
+					"shakeSeconds": 0.25
 				}
 			}
 		},
@@ -62,10 +66,10 @@
 					"blend": "Normal",
 					"cornerRadius": [7.0, 7.0, 7.0, 7.0],
 					"style": "FillAndStroke",
-					"color": [0.05, 0.04, 0.08, 0.75],
+					"color": [0.16, 0.07, 0.26, 0.85],
 					"strokeWidth": 2.0,
 					"strokeAlign": "Inside",
-					"strokeColor": [1.0, 1.0, 1.0, 0.85],
+					"strokeColor": [1.0, 0.86, 0.45, 0.95],
 					"gauge": "None",
 					"gaugeAmount": 1.0,
 					"gaugeDirection": "LeftToRight"
@@ -128,6 +132,8 @@
 					"strokeWidth": 2.0,
 					"strokeAlign": "Inside",
 					"strokeColor": [1.0, 1.0, 1.0, 0.85],
+					"gradient": "Linear",
+					"gradientColor": [1.0, 0.7, 0.85, 1.0],
 					"gauge": "Linear",
 					"gaugeAmount": 1.0,
 					"gaugeDirection": "LeftToRight"
@@ -153,7 +159,11 @@
 					"flashSeconds": 0.15,
 					"flashColor": [1.0, 1.0, 1.0, 1.0],
 					"lowRatio": 0.4,
-					"lowColor": [1.0, 0.3, 0.25, 1.0]
+					"lowColor": [1.0, 0.3, 0.25, 1.0],
+					"lowPulseSpeed": 8.0,
+					"lowPulseAmount": 0.35,
+					"shakePixels": 6.0,
+					"shakeSeconds": 0.25
 				}
 			}
 		},
@@ -178,10 +188,10 @@
 					"blend": "Normal",
 					"cornerRadius": [7.0, 7.0, 7.0, 7.0],
 					"style": "FillAndStroke",
-					"color": [0.05, 0.04, 0.08, 0.75],
+					"color": [0.16, 0.07, 0.26, 0.85],
 					"strokeWidth": 2.0,
 					"strokeAlign": "Inside",
-					"strokeColor": [1.0, 1.0, 1.0, 0.85],
+					"strokeColor": [1.0, 0.86, 0.45, 0.95],
 					"gauge": "None",
 					"gaugeAmount": 1.0,
 					"gaugeDirection": "LeftToRight"
@@ -244,6 +254,8 @@
 					"strokeWidth": 2.0,
 					"strokeAlign": "Inside",
 					"strokeColor": [1.0, 1.0, 1.0, 0.85],
+					"gradient": "Linear",
+					"gradientColor": [0.8, 1.0, 0.55, 1.0],
 					"gauge": "Linear",
 					"gaugeAmount": 1.0,
 					"gaugeDirection": "LeftToRight"
@@ -286,26 +298,1267 @@
 				"CursorCat": {
 					"Enabled": true,
 					"player": 0,
-					"walkSpeed": 210.0,
-					"pounceDistance": 140.0,
-					"crouchSeconds": 0.3,
-					"pounceSpeed": 800.0,
-					"pounceSeconds": 0.3,
+					"walkSpeed": 150.0,
 					"catchRadius": 40.0,
-					"grabSeconds": 5.0,
+					"grabSeconds": 2.0,
 					"grabOffset": [0.0, -12.0],
 					"retreatSpeed": 600.0,
 					"retreatSeconds": 0.4,
 					"restSeconds": 1.5,
 					"screenMargin": 50.0,
 					"walkFrameSeconds": 0.14,
-					"crouchSquash": 0.8,
 					"grabWobbleAngle": 8.0,
 					"grabWobbleSpeed": 14.0,
-					"grabSound": "resources/sounds/se/boss/se_boss_meow.wav",
+					"grabSound": "resources/sounds/se/cat/se_cursor_cat_meow.wav",
 					"grabSoundVolume": 0.8,
-					"releaseSound": "",
+					"releaseSound": "resources/sounds/se/cat/se_cursor_cat_release.wav",
 					"releaseSoundVolume": 1.0
+				}
+			}
+		},
+		{
+			"id": 7341952084416201051,
+			"name": "Cursor Cat 2",
+			"parent": 7341952084416201001,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [0.0, 0.0, 0.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
+				},
+				"Image": {
+					"enabled": false,
+					"texture": "resources/textures/cursor_cat.png",
+					"color": [1.0, 1.0, 1.0, 1.0],
+					"size": [90.0, 90.0],
+					"anchor": "Center",
+					"pivot": [0.5, 0.5],
+					"fill": 1.0,
+					"order": 301,
+					"flipX": false,
+					"flipY": false,
+					"blend": "Normal",
+					"tiled": false,
+					"tileSize": [0.0, 0.0],
+					"tileOffset": [0.0, 0.0],
+					"columns": 4,
+					"rows": 1,
+					"frame": 0,
+					"useRect": false,
+					"rectPosition": [0.0, 0.0],
+					"rectSize": [0.0, 0.0]
+				},
+				"CursorCat": {
+					"Enabled": true,
+					"player": 0,
+					"waitForCall": true,
+					"walkSpeed": 150.0,
+					"catchRadius": 40.0,
+					"grabSeconds": 2.0,
+					"grabOffset": [0.0, -12.0],
+					"retreatSpeed": 600.0,
+					"retreatSeconds": 0.4,
+					"restSeconds": 1.5,
+					"screenMargin": 50.0,
+					"walkFrameSeconds": 0.14,
+					"grabWobbleAngle": 8.0,
+					"grabWobbleSpeed": 14.0,
+					"grabSound": "resources/sounds/se/cat/se_cursor_cat_meow.wav",
+					"grabSoundVolume": 0.8,
+					"releaseSound": "resources/sounds/se/cat/se_cursor_cat_release.wav",
+					"releaseSoundVolume": 1.0
+				}
+			}
+		},
+		{
+			"id": 7341952084416201047,
+			"name": "Boss Marker",
+			"parent": 7341952084416201001,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [0.0, 0.0, 0.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
+				},
+				"Alpha Group": {
+					"enabled": true,
+					"alpha": 0.0
+				},
+				"BossMarker": {
+					"Enabled": true,
+					"boss": 0,
+					"heightOffset": 2.5,
+					"visibleMargin": 40.0,
+					"edgeMargin": 70.0,
+					"tipDistance": 40.0,
+					"bobAmount": 6.0,
+					"bobSpeed": 8.0,
+					"fadeSeconds": 0.15
+				}
+			}
+		},
+		{
+			"id": 7341952084416201048,
+			"name": "Tip",
+			"parent": 7341952084416201047,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [40.0, 0.0, 0.0],
+					"rotation": [0.0, 0.0, 45.0],
+					"scale": [1.0, 1.0, 1.0]
+				},
+				"Vector Shape": {
+					"enabled": true,
+					"shape": "RoundedRectangle",
+					"size": [34.0, 34.0],
+					"anchor": "Center",
+					"pivot": [0.5, 0.5],
+					"order": 250,
+					"blend": "Normal",
+					"cornerRadius": [4.0, 4.0, 4.0, 4.0],
+					"ringThickness": 16.0,
+					"skewAngle": 14.0,
+					"style": "FillAndStroke",
+					"color": [1.0, 0.86, 0.36, 1.0],
+					"strokeWidth": 3.0,
+					"strokeAlign": "Inside",
+					"strokeColor": [0.26, 0.11, 0.3, 1.0],
+					"strokeUsesGradient": false,
+					"gradient": "Linear",
+					"gradientColor": [1.0, 0.86, 0.36, 1.0],
+					"gradientRange": [0.0, 1.0],
+					"gradientAngle": 0.0,
+					"gauge": "None",
+					"gaugeAmount": 1.0,
+					"gaugeDirection": "LeftToRight",
+					"gaugeStartAngle": 0.0,
+					"gaugeSweep": 360.0,
+					"gaugeClockwise": true
+				}
+			}
+		},
+		{
+			"id": 7341952084416201049,
+			"name": "Plate",
+			"parent": 7341952084416201047,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [0.0, 0.0, 0.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
+				},
+				"Vector Shape": {
+					"enabled": true,
+					"shape": "Circle",
+					"size": [78.0, 78.0],
+					"anchor": "Center",
+					"pivot": [0.5, 0.5],
+					"order": 251,
+					"blend": "Normal",
+					"cornerRadius": [10.0, 10.0, 10.0, 10.0],
+					"ringThickness": 16.0,
+					"skewAngle": 14.0,
+					"style": "FillAndStroke",
+					"color": [0.24, 0.12, 0.4, 0.92],
+					"strokeWidth": 4.0,
+					"strokeAlign": "Inside",
+					"strokeColor": [1.0, 0.86, 0.36, 1.0],
+					"strokeUsesGradient": false,
+					"gradient": "Linear",
+					"gradientColor": [0.42, 0.22, 0.62, 0.92],
+					"gradientRange": [0.0, 1.0],
+					"gradientAngle": 0.0,
+					"gauge": "None",
+					"gaugeAmount": 1.0,
+					"gaugeDirection": "LeftToRight",
+					"gaugeStartAngle": 0.0,
+					"gaugeSweep": 360.0,
+					"gaugeClockwise": true
+				}
+			}
+		},
+		{
+			"id": 7341952084416201050,
+			"name": "Icon",
+			"parent": 7341952084416201047,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [0.0, 0.0, 0.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
+				},
+				"Image": {
+					"enabled": true,
+					"texture": "resources/textures/ui_icons.png",
+					"color": [1.0, 1.0, 1.0, 1.0],
+					"size": [58.0, 58.0],
+					"anchor": "Center",
+					"pivot": [0.5, 0.5],
+					"fill": 1.0,
+					"order": 252,
+					"flipX": false,
+					"flipY": false,
+					"blend": "Normal",
+					"tiled": false,
+					"tileSize": [0.0, 0.0],
+					"tileOffset": [0.0, 0.0],
+					"columns": 4,
+					"rows": 1,
+					"frame": 1,
+					"useRect": false,
+					"rectPosition": [0.0, 0.0],
+					"rectSize": [0.0, 0.0]
+				}
+			}
+		},
+		{
+			"id": 7341952084416201011,
+			"name": "Control Guide",
+			"parent": 7341952084416201001,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [0.0, 0.0, 0.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
+				},
+				"ControlGuide": {
+					"Enabled": true,
+					"popSeconds": 0.35,
+					"popStagger": 0.08,
+					"pressScale": 0.82,
+					"pressSink": 4.0,
+					"flashSeconds": 0.25,
+					"pressColor": [1.0, 0.85, 0.3, 0.95],
+					"pressGlow": 10.0
+				}
+			}
+		},
+		{
+			"id": 7341952084416201012,
+			"name": "Fire",
+			"parent": 7341952084416201011,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [-168.0, 112.0, 0.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
+				}
+			}
+		},
+		{
+			"id": 7341952084416201013,
+			"name": "Plate",
+			"parent": 7341952084416201012,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [0.0, 0.0, 0.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
+				},
+				"Vector Shape": {
+					"enabled": true,
+					"shape": "Parallelogram",
+					"size": [250.0, 56.0],
+					"anchor": "BottomRight",
+					"pivot": [0.5, 0.5],
+					"order": 100,
+					"blend": "Normal",
+					"cornerRadius": [10.0, 10.0, 10.0, 10.0],
+					"ringThickness": 16.0,
+					"skewAngle": 14.0,
+					"style": "FillAndStroke",
+					"color": [0.24, 0.12, 0.4, 0.88],
+					"strokeWidth": 3.0,
+					"strokeAlign": "Inside",
+					"strokeColor": [1.0, 1.0, 1.0, 0.45],
+					"strokeUsesGradient": false,
+					"gradient": "Linear",
+					"gradientColor": [0.42, 0.22, 0.62, 0.88],
+					"gradientRange": [0.0, 1.0],
+					"gradientAngle": 0.0,
+					"gauge": "None",
+					"gaugeAmount": 1.0,
+					"gaugeDirection": "LeftToRight",
+					"gaugeStartAngle": 0.0,
+					"gaugeSweep": 360.0,
+					"gaugeClockwise": true
+				}
+			}
+		},
+		{
+			"id": 7341952084416201014,
+			"name": "Icon",
+			"parent": 7341952084416201012,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [-98.0, 4.0, 0.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
+				},
+				"Image": {
+					"enabled": true,
+					"texture": "resources/textures/input_icons.png",
+					"color": [1.0, 1.0, 1.0, 1.0],
+					"size": [102.0, 68.0],
+					"anchor": "BottomRight",
+					"pivot": [0.5, 0.5],
+					"fill": 1.0,
+					"order": 102,
+					"flipX": false,
+					"flipY": false,
+					"blend": "Normal",
+					"tiled": false,
+					"tileSize": [0.0, 0.0],
+					"tileOffset": [0.0, 0.0],
+					"columns": 4,
+					"rows": 1,
+					"frame": 0,
+					"useRect": false,
+					"rectPosition": [0.0, 0.0],
+					"rectSize": [0.0, 0.0]
+				}
+			}
+		},
+		{
+			"id": 7341952084416201015,
+			"name": "Label",
+			"parent": 7341952084416201012,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [24.0, 0.0, 0.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
+				},
+				"Text": {
+					"enabled": true,
+					"text": "発射",
+					"font": "resources/fonts/DelaGothicOne-Regular.ttf",
+					"fontSize": 30.0,
+					"color": [1.0, 1.0, 1.0, 1.0],
+					"align": "Center",
+					"anchor": "BottomRight",
+					"pivot": [0.5, 0.5],
+					"letterSpacing": 4.0,
+					"outlineWidth": 4.0,
+					"outlineColor": [0.23, 0.11, 0.32, 1.0],
+					"shadow": true,
+					"shadowOffset": [3.0, -3.0],
+					"shadowColor": [0.1, 0.04, 0.16, 0.7],
+					"glowWidth": 0.0,
+					"glowColor": [1.0, 0.85, 0.3, 0.85],
+					"shine": true,
+					"shineColor": [1.0, 0.95, 0.7, 0.8],
+					"shineWidth": 14.0,
+					"shineDuration": 0.5,
+					"shineInterval": 4.0,
+					"order": 103
+				}
+			}
+		},
+		{
+			"id": 7341952084416201016,
+			"name": "Dodge",
+			"parent": 7341952084416201011,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [-182.0, 50.0, 0.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
+				}
+			}
+		},
+		{
+			"id": 7341952084416201017,
+			"name": "Plate",
+			"parent": 7341952084416201016,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [0.0, 0.0, 0.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
+				},
+				"Vector Shape": {
+					"enabled": true,
+					"shape": "Parallelogram",
+					"size": [250.0, 56.0],
+					"anchor": "BottomRight",
+					"pivot": [0.5, 0.5],
+					"order": 100,
+					"blend": "Normal",
+					"cornerRadius": [10.0, 10.0, 10.0, 10.0],
+					"ringThickness": 16.0,
+					"skewAngle": 14.0,
+					"style": "FillAndStroke",
+					"color": [0.24, 0.12, 0.4, 0.88],
+					"strokeWidth": 3.0,
+					"strokeAlign": "Inside",
+					"strokeColor": [1.0, 1.0, 1.0, 0.45],
+					"strokeUsesGradient": false,
+					"gradient": "Linear",
+					"gradientColor": [0.42, 0.22, 0.62, 0.88],
+					"gradientRange": [0.0, 1.0],
+					"gradientAngle": 0.0,
+					"gauge": "None",
+					"gaugeAmount": 1.0,
+					"gaugeDirection": "LeftToRight",
+					"gaugeStartAngle": 0.0,
+					"gaugeSweep": 360.0,
+					"gaugeClockwise": true
+				}
+			}
+		},
+		{
+			"id": 7341952084416201018,
+			"name": "Icon",
+			"parent": 7341952084416201016,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [-98.0, 4.0, 0.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
+				},
+				"Image": {
+					"enabled": true,
+					"texture": "resources/textures/input_icons.png",
+					"color": [1.0, 1.0, 1.0, 1.0],
+					"size": [102.0, 68.0],
+					"anchor": "BottomRight",
+					"pivot": [0.5, 0.5],
+					"fill": 1.0,
+					"order": 102,
+					"flipX": false,
+					"flipY": false,
+					"blend": "Normal",
+					"tiled": false,
+					"tileSize": [0.0, 0.0],
+					"tileOffset": [0.0, 0.0],
+					"columns": 4,
+					"rows": 1,
+					"frame": 1,
+					"useRect": false,
+					"rectPosition": [0.0, 0.0],
+					"rectSize": [0.0, 0.0]
+				}
+			}
+		},
+		{
+			"id": 7341952084416201019,
+			"name": "Label",
+			"parent": 7341952084416201016,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [24.0, 0.0, 0.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
+				},
+				"Text": {
+					"enabled": true,
+					"text": "回避",
+					"font": "resources/fonts/DelaGothicOne-Regular.ttf",
+					"fontSize": 30.0,
+					"color": [1.0, 1.0, 1.0, 1.0],
+					"align": "Center",
+					"anchor": "BottomRight",
+					"pivot": [0.5, 0.5],
+					"letterSpacing": 4.0,
+					"outlineWidth": 4.0,
+					"outlineColor": [0.23, 0.11, 0.32, 1.0],
+					"shadow": true,
+					"shadowOffset": [3.0, -3.0],
+					"shadowColor": [0.1, 0.04, 0.16, 0.7],
+					"glowWidth": 0.0,
+					"glowColor": [1.0, 0.85, 0.3, 0.85],
+					"shine": true,
+					"shineColor": [1.0, 0.95, 0.7, 0.8],
+					"shineWidth": 14.0,
+					"shineDuration": 0.5,
+					"shineInterval": 4.3,
+					"order": 103
+				}
+			}
+		},
+		{
+			"id": 7341952084416201020,
+			"name": "Gloss",
+			"parent": 7341952084416201002,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [0.0, 3.0, 0.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
+				},
+				"Vector Shape": {
+					"enabled": true,
+					"shape": "RoundedRectangle",
+					"size": [632.0, 4.0],
+					"anchor": "Top",
+					"pivot": [0.5, 0.5],
+					"order": 103,
+					"blend": "Normal",
+					"cornerRadius": [2.0, 2.0, 2.0, 2.0],
+					"ringThickness": 16.0,
+					"skewAngle": 14.0,
+					"style": "Fill",
+					"color": [1.0, 1.0, 1.0, 0.4],
+					"strokeWidth": 3.0,
+					"strokeAlign": "Inside",
+					"strokeColor": [1.0, 1.0, 1.0, 0.4],
+					"strokeUsesGradient": false,
+					"gradient": "None",
+					"gradientColor": [1.0, 1.0, 1.0, 1.0],
+					"gradientRange": [0.0, 1.0],
+					"gradientAngle": 0.0,
+					"gauge": "Linear",
+					"gaugeAmount": 1.0,
+					"gaugeDirection": "LeftToRight",
+					"gaugeStartAngle": 0.0,
+					"gaugeSweep": 360.0,
+					"gaugeClockwise": true
+				}
+			}
+		},
+		{
+			"id": 7341952084416201021,
+			"name": "Tick",
+			"parent": 7341952084416201002,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [-256.0, 0.0, 0.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
+				},
+				"Vector Shape": {
+					"enabled": true,
+					"shape": "Rectangle",
+					"size": [2.0, 14.0],
+					"anchor": "Top",
+					"pivot": [0.5, 0.5],
+					"order": 104,
+					"blend": "Normal",
+					"cornerRadius": [10.0, 10.0, 10.0, 10.0],
+					"ringThickness": 16.0,
+					"skewAngle": 14.0,
+					"style": "Fill",
+					"color": [0.16, 0.07, 0.26, 0.45],
+					"strokeWidth": 3.0,
+					"strokeAlign": "Inside",
+					"strokeColor": [1.0, 1.0, 1.0, 0.4],
+					"strokeUsesGradient": false,
+					"gradient": "None",
+					"gradientColor": [1.0, 1.0, 1.0, 1.0],
+					"gradientRange": [0.0, 1.0],
+					"gradientAngle": 0.0,
+					"gauge": "None",
+					"gaugeAmount": 1.0,
+					"gaugeDirection": "LeftToRight",
+					"gaugeStartAngle": 0.0,
+					"gaugeSweep": 360.0,
+					"gaugeClockwise": true
+				}
+			}
+		},
+		{
+			"id": 7341952084416201022,
+			"name": "Tick",
+			"parent": 7341952084416201002,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [-192.0, 0.0, 0.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
+				},
+				"Vector Shape": {
+					"enabled": true,
+					"shape": "Rectangle",
+					"size": [2.0, 14.0],
+					"anchor": "Top",
+					"pivot": [0.5, 0.5],
+					"order": 104,
+					"blend": "Normal",
+					"cornerRadius": [10.0, 10.0, 10.0, 10.0],
+					"ringThickness": 16.0,
+					"skewAngle": 14.0,
+					"style": "Fill",
+					"color": [0.16, 0.07, 0.26, 0.45],
+					"strokeWidth": 3.0,
+					"strokeAlign": "Inside",
+					"strokeColor": [1.0, 1.0, 1.0, 0.4],
+					"strokeUsesGradient": false,
+					"gradient": "None",
+					"gradientColor": [1.0, 1.0, 1.0, 1.0],
+					"gradientRange": [0.0, 1.0],
+					"gradientAngle": 0.0,
+					"gauge": "None",
+					"gaugeAmount": 1.0,
+					"gaugeDirection": "LeftToRight",
+					"gaugeStartAngle": 0.0,
+					"gaugeSweep": 360.0,
+					"gaugeClockwise": true
+				}
+			}
+		},
+		{
+			"id": 7341952084416201023,
+			"name": "Tick",
+			"parent": 7341952084416201002,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [-128.0, 0.0, 0.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
+				},
+				"Vector Shape": {
+					"enabled": true,
+					"shape": "Rectangle",
+					"size": [2.0, 14.0],
+					"anchor": "Top",
+					"pivot": [0.5, 0.5],
+					"order": 104,
+					"blend": "Normal",
+					"cornerRadius": [10.0, 10.0, 10.0, 10.0],
+					"ringThickness": 16.0,
+					"skewAngle": 14.0,
+					"style": "Fill",
+					"color": [0.16, 0.07, 0.26, 0.45],
+					"strokeWidth": 3.0,
+					"strokeAlign": "Inside",
+					"strokeColor": [1.0, 1.0, 1.0, 0.4],
+					"strokeUsesGradient": false,
+					"gradient": "None",
+					"gradientColor": [1.0, 1.0, 1.0, 1.0],
+					"gradientRange": [0.0, 1.0],
+					"gradientAngle": 0.0,
+					"gauge": "None",
+					"gaugeAmount": 1.0,
+					"gaugeDirection": "LeftToRight",
+					"gaugeStartAngle": 0.0,
+					"gaugeSweep": 360.0,
+					"gaugeClockwise": true
+				}
+			}
+		},
+		{
+			"id": 7341952084416201024,
+			"name": "Tick",
+			"parent": 7341952084416201002,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [-64.0, 0.0, 0.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
+				},
+				"Vector Shape": {
+					"enabled": true,
+					"shape": "Rectangle",
+					"size": [2.0, 14.0],
+					"anchor": "Top",
+					"pivot": [0.5, 0.5],
+					"order": 104,
+					"blend": "Normal",
+					"cornerRadius": [10.0, 10.0, 10.0, 10.0],
+					"ringThickness": 16.0,
+					"skewAngle": 14.0,
+					"style": "Fill",
+					"color": [0.16, 0.07, 0.26, 0.45],
+					"strokeWidth": 3.0,
+					"strokeAlign": "Inside",
+					"strokeColor": [1.0, 1.0, 1.0, 0.4],
+					"strokeUsesGradient": false,
+					"gradient": "None",
+					"gradientColor": [1.0, 1.0, 1.0, 1.0],
+					"gradientRange": [0.0, 1.0],
+					"gradientAngle": 0.0,
+					"gauge": "None",
+					"gaugeAmount": 1.0,
+					"gaugeDirection": "LeftToRight",
+					"gaugeStartAngle": 0.0,
+					"gaugeSweep": 360.0,
+					"gaugeClockwise": true
+				}
+			}
+		},
+		{
+			"id": 7341952084416201026,
+			"name": "Tick",
+			"parent": 7341952084416201002,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [64.0, 0.0, 0.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
+				},
+				"Vector Shape": {
+					"enabled": true,
+					"shape": "Rectangle",
+					"size": [2.0, 14.0],
+					"anchor": "Top",
+					"pivot": [0.5, 0.5],
+					"order": 104,
+					"blend": "Normal",
+					"cornerRadius": [10.0, 10.0, 10.0, 10.0],
+					"ringThickness": 16.0,
+					"skewAngle": 14.0,
+					"style": "Fill",
+					"color": [0.16, 0.07, 0.26, 0.45],
+					"strokeWidth": 3.0,
+					"strokeAlign": "Inside",
+					"strokeColor": [1.0, 1.0, 1.0, 0.4],
+					"strokeUsesGradient": false,
+					"gradient": "None",
+					"gradientColor": [1.0, 1.0, 1.0, 1.0],
+					"gradientRange": [0.0, 1.0],
+					"gradientAngle": 0.0,
+					"gauge": "None",
+					"gaugeAmount": 1.0,
+					"gaugeDirection": "LeftToRight",
+					"gaugeStartAngle": 0.0,
+					"gaugeSweep": 360.0,
+					"gaugeClockwise": true
+				}
+			}
+		},
+		{
+			"id": 7341952084416201027,
+			"name": "Tick",
+			"parent": 7341952084416201002,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [128.0, 0.0, 0.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
+				},
+				"Vector Shape": {
+					"enabled": true,
+					"shape": "Rectangle",
+					"size": [2.0, 14.0],
+					"anchor": "Top",
+					"pivot": [0.5, 0.5],
+					"order": 104,
+					"blend": "Normal",
+					"cornerRadius": [10.0, 10.0, 10.0, 10.0],
+					"ringThickness": 16.0,
+					"skewAngle": 14.0,
+					"style": "Fill",
+					"color": [0.16, 0.07, 0.26, 0.45],
+					"strokeWidth": 3.0,
+					"strokeAlign": "Inside",
+					"strokeColor": [1.0, 1.0, 1.0, 0.4],
+					"strokeUsesGradient": false,
+					"gradient": "None",
+					"gradientColor": [1.0, 1.0, 1.0, 1.0],
+					"gradientRange": [0.0, 1.0],
+					"gradientAngle": 0.0,
+					"gauge": "None",
+					"gaugeAmount": 1.0,
+					"gaugeDirection": "LeftToRight",
+					"gaugeStartAngle": 0.0,
+					"gaugeSweep": 360.0,
+					"gaugeClockwise": true
+				}
+			}
+		},
+		{
+			"id": 7341952084416201028,
+			"name": "Tick",
+			"parent": 7341952084416201002,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [192.0, 0.0, 0.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
+				},
+				"Vector Shape": {
+					"enabled": true,
+					"shape": "Rectangle",
+					"size": [2.0, 14.0],
+					"anchor": "Top",
+					"pivot": [0.5, 0.5],
+					"order": 104,
+					"blend": "Normal",
+					"cornerRadius": [10.0, 10.0, 10.0, 10.0],
+					"ringThickness": 16.0,
+					"skewAngle": 14.0,
+					"style": "Fill",
+					"color": [0.16, 0.07, 0.26, 0.45],
+					"strokeWidth": 3.0,
+					"strokeAlign": "Inside",
+					"strokeColor": [1.0, 1.0, 1.0, 0.4],
+					"strokeUsesGradient": false,
+					"gradient": "None",
+					"gradientColor": [1.0, 1.0, 1.0, 1.0],
+					"gradientRange": [0.0, 1.0],
+					"gradientAngle": 0.0,
+					"gauge": "None",
+					"gaugeAmount": 1.0,
+					"gaugeDirection": "LeftToRight",
+					"gaugeStartAngle": 0.0,
+					"gaugeSweep": 360.0,
+					"gaugeClockwise": true
+				}
+			}
+		},
+		{
+			"id": 7341952084416201029,
+			"name": "Tick",
+			"parent": 7341952084416201002,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [256.0, 0.0, 0.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
+				},
+				"Vector Shape": {
+					"enabled": true,
+					"shape": "Rectangle",
+					"size": [2.0, 14.0],
+					"anchor": "Top",
+					"pivot": [0.5, 0.5],
+					"order": 104,
+					"blend": "Normal",
+					"cornerRadius": [10.0, 10.0, 10.0, 10.0],
+					"ringThickness": 16.0,
+					"skewAngle": 14.0,
+					"style": "Fill",
+					"color": [0.16, 0.07, 0.26, 0.45],
+					"strokeWidth": 3.0,
+					"strokeAlign": "Inside",
+					"strokeColor": [1.0, 1.0, 1.0, 0.4],
+					"strokeUsesGradient": false,
+					"gradient": "None",
+					"gradientColor": [1.0, 1.0, 1.0, 1.0],
+					"gradientRange": [0.0, 1.0],
+					"gradientAngle": 0.0,
+					"gauge": "None",
+					"gaugeAmount": 1.0,
+					"gaugeDirection": "LeftToRight",
+					"gaugeStartAngle": 0.0,
+					"gaugeSweep": 360.0,
+					"gaugeClockwise": true
+				}
+			}
+		},
+		{
+			"id": 7341952084416201030,
+			"name": "Phase Mark",
+			"parent": 7341952084416201002,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [0.0, 0.0, 0.0],
+					"rotation": [0.0, 0.0, 45.0],
+					"scale": [1.0, 1.0, 1.0]
+				},
+				"Vector Shape": {
+					"enabled": true,
+					"shape": "Rectangle",
+					"size": [12.0, 12.0],
+					"anchor": "Top",
+					"pivot": [0.5, 0.5],
+					"order": 105,
+					"blend": "Normal",
+					"cornerRadius": [2.0, 2.0, 2.0, 2.0],
+					"ringThickness": 16.0,
+					"skewAngle": 14.0,
+					"style": "FillAndStroke",
+					"color": [1.0, 0.86, 0.3, 1.0],
+					"strokeWidth": 2.0,
+					"strokeAlign": "Outside",
+					"strokeColor": [0.23, 0.11, 0.32, 1.0],
+					"strokeUsesGradient": false,
+					"gradient": "None",
+					"gradientColor": [1.0, 1.0, 1.0, 1.0],
+					"gradientRange": [0.0, 1.0],
+					"gradientAngle": 0.0,
+					"gauge": "None",
+					"gaugeAmount": 1.0,
+					"gaugeDirection": "LeftToRight",
+					"gaugeStartAngle": 0.0,
+					"gaugeSweep": 360.0,
+					"gaugeClockwise": true
+				}
+			}
+		},
+		{
+			"id": 7341952084416201031,
+			"name": "Icon",
+			"parent": 7341952084416201002,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [-352.0, -4.0, 0.0],
+					"rotation": [0.0, 0.0, -6.0],
+					"scale": [1.0, 1.0, 1.0]
+				},
+				"Image": {
+					"enabled": true,
+					"texture": "resources/textures/ui_icons.png",
+					"color": [1.0, 1.0, 1.0, 1.0],
+					"size": [68.0, 68.0],
+					"anchor": "Top",
+					"pivot": [0.5, 0.5],
+					"fill": 1.0,
+					"order": 106,
+					"flipX": false,
+					"flipY": false,
+					"blend": "Normal",
+					"tiled": false,
+					"tileSize": [0.0, 0.0],
+					"tileOffset": [0.0, 0.0],
+					"columns": 4,
+					"rows": 1,
+					"frame": 1,
+					"useRect": false,
+					"rectPosition": [0.0, 0.0],
+					"rectSize": [0.0, 0.0]
+				}
+			}
+		},
+		{
+			"id": 7341952084416201032,
+			"name": "Name",
+			"parent": 7341952084416201002,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [-306.0, 26.0, 0.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
+				},
+				"Text": {
+					"enabled": true,
+					"text": "BOSS",
+					"font": "resources/fonts/DelaGothicOne-Regular.ttf",
+					"fontSize": 20.0,
+					"color": [1.0, 0.86, 0.3, 1.0],
+					"align": "Left",
+					"anchor": "Top",
+					"pivot": [0.0, 0.5],
+					"lineSpacing": 1.0,
+					"letterSpacing": 3.0,
+					"order": 106,
+					"blend": "Normal",
+					"outlineWidth": 3.0,
+					"outlineColor": [0.23, 0.11, 0.32, 1.0],
+					"shadow": false,
+					"shadowOffset": [3.0, -3.0],
+					"shadowColor": [0.1, 0.04, 0.16, 0.7],
+					"glowWidth": 0.0,
+					"glowColor": [1.0, 0.8, 0.3, 0.8],
+					"shine": false,
+					"shineColor": [1.0, 0.97, 0.8, 0.85],
+					"shineWidth": 20.0,
+					"shineDuration": 0.6,
+					"shineInterval": 3.0,
+					"motion": "None",
+					"motionAmount": 8.0,
+					"motionSpeed": 2.0,
+					"motionSpread": 0.12
+				}
+			}
+		},
+		{
+			"id": 7341952084416201040,
+			"name": "Gloss",
+			"parent": 7341952084416201006,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [0.0, 2.0, 0.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
+				},
+				"Vector Shape": {
+					"enabled": true,
+					"shape": "RoundedRectangle",
+					"size": [314.0, 3.0],
+					"anchor": "BottomLeft",
+					"pivot": [0.5, 0.5],
+					"order": 103,
+					"blend": "Normal",
+					"cornerRadius": [2.0, 2.0, 2.0, 2.0],
+					"ringThickness": 16.0,
+					"skewAngle": 14.0,
+					"style": "Fill",
+					"color": [1.0, 1.0, 1.0, 0.4],
+					"strokeWidth": 3.0,
+					"strokeAlign": "Inside",
+					"strokeColor": [1.0, 1.0, 1.0, 0.4],
+					"strokeUsesGradient": false,
+					"gradient": "None",
+					"gradientColor": [1.0, 1.0, 1.0, 1.0],
+					"gradientRange": [0.0, 1.0],
+					"gradientAngle": 0.0,
+					"gauge": "Linear",
+					"gaugeAmount": 1.0,
+					"gaugeDirection": "LeftToRight",
+					"gaugeStartAngle": 0.0,
+					"gaugeSweep": 360.0,
+					"gaugeClockwise": true
+				}
+			}
+		},
+		{
+			"id": 7341952084416201041,
+			"name": "Tick",
+			"parent": 7341952084416201006,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [-96.0, 0.0, 0.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
+				},
+				"Vector Shape": {
+					"enabled": true,
+					"shape": "Rectangle",
+					"size": [2.0, 12.0],
+					"anchor": "BottomLeft",
+					"pivot": [0.5, 0.5],
+					"order": 104,
+					"blend": "Normal",
+					"cornerRadius": [10.0, 10.0, 10.0, 10.0],
+					"ringThickness": 16.0,
+					"skewAngle": 14.0,
+					"style": "Fill",
+					"color": [0.16, 0.07, 0.26, 0.45],
+					"strokeWidth": 3.0,
+					"strokeAlign": "Inside",
+					"strokeColor": [1.0, 1.0, 1.0, 0.4],
+					"strokeUsesGradient": false,
+					"gradient": "None",
+					"gradientColor": [1.0, 1.0, 1.0, 1.0],
+					"gradientRange": [0.0, 1.0],
+					"gradientAngle": 0.0,
+					"gauge": "None",
+					"gaugeAmount": 1.0,
+					"gaugeDirection": "LeftToRight",
+					"gaugeStartAngle": 0.0,
+					"gaugeSweep": 360.0,
+					"gaugeClockwise": true
+				}
+			}
+		},
+		{
+			"id": 7341952084416201042,
+			"name": "Tick",
+			"parent": 7341952084416201006,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [-32.0, 0.0, 0.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
+				},
+				"Vector Shape": {
+					"enabled": true,
+					"shape": "Rectangle",
+					"size": [2.0, 12.0],
+					"anchor": "BottomLeft",
+					"pivot": [0.5, 0.5],
+					"order": 104,
+					"blend": "Normal",
+					"cornerRadius": [10.0, 10.0, 10.0, 10.0],
+					"ringThickness": 16.0,
+					"skewAngle": 14.0,
+					"style": "Fill",
+					"color": [0.16, 0.07, 0.26, 0.45],
+					"strokeWidth": 3.0,
+					"strokeAlign": "Inside",
+					"strokeColor": [1.0, 1.0, 1.0, 0.4],
+					"strokeUsesGradient": false,
+					"gradient": "None",
+					"gradientColor": [1.0, 1.0, 1.0, 1.0],
+					"gradientRange": [0.0, 1.0],
+					"gradientAngle": 0.0,
+					"gauge": "None",
+					"gaugeAmount": 1.0,
+					"gaugeDirection": "LeftToRight",
+					"gaugeStartAngle": 0.0,
+					"gaugeSweep": 360.0,
+					"gaugeClockwise": true
+				}
+			}
+		},
+		{
+			"id": 7341952084416201043,
+			"name": "Tick",
+			"parent": 7341952084416201006,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [32.0, 0.0, 0.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
+				},
+				"Vector Shape": {
+					"enabled": true,
+					"shape": "Rectangle",
+					"size": [2.0, 12.0],
+					"anchor": "BottomLeft",
+					"pivot": [0.5, 0.5],
+					"order": 104,
+					"blend": "Normal",
+					"cornerRadius": [10.0, 10.0, 10.0, 10.0],
+					"ringThickness": 16.0,
+					"skewAngle": 14.0,
+					"style": "Fill",
+					"color": [0.16, 0.07, 0.26, 0.45],
+					"strokeWidth": 3.0,
+					"strokeAlign": "Inside",
+					"strokeColor": [1.0, 1.0, 1.0, 0.4],
+					"strokeUsesGradient": false,
+					"gradient": "None",
+					"gradientColor": [1.0, 1.0, 1.0, 1.0],
+					"gradientRange": [0.0, 1.0],
+					"gradientAngle": 0.0,
+					"gauge": "None",
+					"gaugeAmount": 1.0,
+					"gaugeDirection": "LeftToRight",
+					"gaugeStartAngle": 0.0,
+					"gaugeSweep": 360.0,
+					"gaugeClockwise": true
+				}
+			}
+		},
+		{
+			"id": 7341952084416201044,
+			"name": "Tick",
+			"parent": 7341952084416201006,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [96.0, 0.0, 0.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
+				},
+				"Vector Shape": {
+					"enabled": true,
+					"shape": "Rectangle",
+					"size": [2.0, 12.0],
+					"anchor": "BottomLeft",
+					"pivot": [0.5, 0.5],
+					"order": 104,
+					"blend": "Normal",
+					"cornerRadius": [10.0, 10.0, 10.0, 10.0],
+					"ringThickness": 16.0,
+					"skewAngle": 14.0,
+					"style": "Fill",
+					"color": [0.16, 0.07, 0.26, 0.45],
+					"strokeWidth": 3.0,
+					"strokeAlign": "Inside",
+					"strokeColor": [1.0, 1.0, 1.0, 0.4],
+					"strokeUsesGradient": false,
+					"gradient": "None",
+					"gradientColor": [1.0, 1.0, 1.0, 1.0],
+					"gradientRange": [0.0, 1.0],
+					"gradientAngle": 0.0,
+					"gauge": "None",
+					"gaugeAmount": 1.0,
+					"gaugeDirection": "LeftToRight",
+					"gaugeStartAngle": 0.0,
+					"gaugeSweep": 360.0,
+					"gaugeClockwise": true
+				}
+			}
+		},
+		{
+			"id": 7341952084416201045,
+			"name": "Icon",
+			"parent": 7341952084416201006,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [-170.0, 8.0, 0.0],
+					"rotation": [0.0, 0.0, -12.0],
+					"scale": [1.0, 1.0, 1.0]
+				},
+				"Image": {
+					"enabled": true,
+					"texture": "resources/textures/ui_icons.png",
+					"color": [1.0, 1.0, 1.0, 1.0],
+					"size": [64.0, 64.0],
+					"anchor": "BottomLeft",
+					"pivot": [0.5, 0.5],
+					"fill": 1.0,
+					"order": 106,
+					"flipX": false,
+					"flipY": false,
+					"blend": "Normal",
+					"tiled": false,
+					"tileSize": [0.0, 0.0],
+					"tileOffset": [0.0, 0.0],
+					"columns": 4,
+					"rows": 1,
+					"frame": 2,
+					"useRect": false,
+					"rectPosition": [0.0, 0.0],
+					"rectSize": [0.0, 0.0]
+				}
+			}
+		},
+		{
+			"id": 7341952084416201046,
+			"name": "Name",
+			"parent": 7341952084416201006,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [-142.0, 24.0, 0.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
+				},
+				"Text": {
+					"enabled": true,
+					"text": "HP",
+					"font": "resources/fonts/DelaGothicOne-Regular.ttf",
+					"fontSize": 18.0,
+					"color": [0.75, 1.0, 0.75, 1.0],
+					"align": "Left",
+					"anchor": "BottomLeft",
+					"pivot": [0.0, 0.5],
+					"lineSpacing": 1.0,
+					"letterSpacing": 2.0,
+					"order": 106,
+					"blend": "Normal",
+					"outlineWidth": 3.0,
+					"outlineColor": [0.23, 0.11, 0.32, 1.0],
+					"shadow": false,
+					"shadowOffset": [3.0, -3.0],
+					"shadowColor": [0.1, 0.04, 0.16, 0.7],
+					"glowWidth": 0.0,
+					"glowColor": [1.0, 0.8, 0.3, 0.8],
+					"shine": false,
+					"shineColor": [1.0, 0.97, 0.8, 0.85],
+					"shineWidth": 20.0,
+					"shineDuration": 0.6,
+					"shineInterval": 3.0,
+					"motion": "None",
+					"motionAmount": 8.0,
+					"motionSpeed": 2.0,
+					"motionSpread": 0.12
 				}
 			}
 		}

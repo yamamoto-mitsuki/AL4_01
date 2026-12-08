@@ -75,7 +75,11 @@
 					"counterShotSound": "resources/sounds/se/counter/se_counter_shot.wav",
 					"counterShotSoundVolume": 1.0,
 					"Enabled": true,
-					"counterBulletPrefab": "resources/prefabs/CounterBullet.prefab"
+					"counterBulletPrefab": "resources/prefabs/CounterBullet.prefab",
+					"autoCounter": true,
+					"autoJudge": "Just",
+					"justBullets": 6,
+					"justDamageScale": 2.5
 				},
 				"Model Renderer": {
 					"enabled": true,
@@ -128,7 +132,8 @@
 					"Turn Smooth Time": 0.06,
 					"Dodge Distance": 6.0,
 					"Dodge Height": 3.0,
-					"Dodge Cooldown": 1.0,
+					"Dodge Cooldown": 0.0,
+					"Dodge Buffer Time": 0.15,
 					"Dodge Move Curve": "resources/curve/playerJump.curve",
 					"Dodge Invincible Time": 0.35,
 					"Counter Release Time": 0.25,
@@ -137,7 +142,7 @@
 				},
 				"PlayerShooter": {
 					"fireSound": "resources/sounds/se/player/se_shot.wav",
-					"fireSoundVolume": 0.7,
+					"fireSoundVolume": 0.35,
 					"Enabled": true,
 					"bulletPrefab": "resources/prefabs/PlayerBullet.prefab",
 					"fireInterval": 0.15,

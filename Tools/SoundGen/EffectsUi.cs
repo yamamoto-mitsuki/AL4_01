@@ -46,15 +46,6 @@ public static partial class Effects
         return Dsp.WithReverb(buffer, 0.3, 0.5, 0.15);
     }
 
-    // ===== 練習ができた「OK!」：小さな2音 =====
-    public static float[] TutorialOk()
-    {
-        var buffer = new float[Dsp.Samples(1.3)];
-        Dsp.Add(buffer, Instruments.Marimba(Dsp.MidiToHz(Pitch.Parse("C5")), 0.7, 201), 0.0, 1.0);
-        Dsp.Add(buffer, Instruments.Marimba(Dsp.MidiToHz(Pitch.Parse("G5")), 0.7, 202), 0.08, 1.0);
-        return Dsp.WithReverb(buffer, 0.4, 0.5, 0.25);
-    }
-
     // ===== ボスを倒した：駆け上がって明るい和音 =====
     public static float[] Clear()
     {

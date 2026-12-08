@@ -10,14 +10,20 @@ SCRIPT(BgmPlayer, "Audio");
 //=============================================================================
 // ===== 始め =====
 void BgmPlayer::Start() {
+	wasTransitionBusy_ = SceneTransition::IsBusy(); // このシーンの幕が開いている途中なら true（それは「閉じ始めた」ではない）
 	if (playOnStart_) {
 		Play(startFadeSeconds_);
 	}
 }
 
 // ===== 毎フレーム：シーンを替える幕が閉じ始めたら、幕と同じ秒で消す =====
+// IsBusy は幕を閉じる間も開く間も true。開いている途中（このシーンが始まった直後）に消さないよう、
+// 「Busy でなかった → Busy になった」フレームだけを閉じ始めとみなす
 void BgmPlayer::Update() {
-	if (!isFadingOut_ && SceneTransition::IsBusy() && IsPlaying()) {
+	const bool isBusy = SceneTransition::IsBusy();
+	const bool isClosingStarted = isBusy && !wasTransitionBusy_;
+	wasTransitionBusy_ = isBusy;
+	if (isClosingStarted && !isFadingOut_ && IsPlaying()) {
 		FadeOut(SceneTransition::kDefaultFadeTime);
 	}
 }

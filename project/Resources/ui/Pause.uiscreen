@@ -112,7 +112,7 @@
 			"active": true,
 			"components": {
 				"Transform": {
-					"translation": [0.0, 40.0, 0.0],
+					"translation": [0.0, 80.0, 0.0],
 					"rotation": [0.0, 0.0, 0.0],
 					"scale": [1.0, 1.0, 1.0]
 				},
@@ -168,7 +168,63 @@
 			"active": true,
 			"components": {
 				"Transform": {
-					"translation": [0.0, -40.0, 0.0],
+					"translation": [0.0, 0.0, 0.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
+				},
+				"UI State": {
+					"interactable": true,
+					"useMouse": true,
+					"startVisible": true,
+					"timeMode": "Real",
+					"normal": "resources/timelines/MenuItemNormal.timeline",
+					"hover": "resources/timelines/MenuItemSelected.timeline",
+					"pressed": "resources/timelines/MenuItemSelected.timeline",
+					"selected": "resources/timelines/MenuItemSelected.timeline",
+					"disabled": "",
+					"show": "",
+					"hide": "",
+					"clickAction": "None",
+					"screen": ""
+				},
+				"Vector Shape": {
+					"enabled": true,
+					"shape": "Parallelogram",
+					"size": [340.0, 64.0],
+					"anchor": "Center",
+					"pivot": [0.5, 0.5],
+					"order": 510,
+					"blend": "Normal",
+					"cornerRadius": [10.0, 10.0, 10.0, 10.0],
+					"ringThickness": 16.0,
+					"skewAngle": 14.0,
+					"style": "FillAndStroke",
+					"color": [0.24, 0.12, 0.4, 0.88],
+					"strokeWidth": 3.0,
+					"strokeAlign": "Inside",
+					"strokeColor": [1.0, 1.0, 1.0, 0.35],
+					"strokeUsesGradient": false,
+					"gradient": "Linear",
+					"gradientColor": [0.42, 0.22, 0.62, 0.88],
+					"gradientRange": [0.0, 1.0],
+					"gradientAngle": 0.0,
+					"gauge": "None",
+					"gaugeAmount": 1.0,
+					"gaugeDirection": "LeftToRight",
+					"gaugeStartAngle": 0.0,
+					"gaugeSweep": 360.0,
+					"gaugeClockwise": true
+				}
+			}
+		},
+		{
+			"id": 5200000000000000011,
+			"name": "Settings",
+			"parent": 5200000000000000004,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [0.0, -80.0, 0.0],
 					"rotation": [0.0, 0.0, 0.0],
 					"scale": [1.0, 1.0, 1.0]
 				},
@@ -224,7 +280,7 @@
 			"active": true,
 			"components": {
 				"Transform": {
-					"translation": [0.0, -120.0, 0.0],
+					"translation": [0.0, -160.0, 0.0],
 					"rotation": [0.0, 0.0, 0.0],
 					"scale": [1.0, 1.0, 1.0]
 				},
@@ -1103,6 +1159,295 @@
 			"id": 5200000000000006009,
 			"name": "Toe4",
 			"parent": 5200000000000002009,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [12.0, -18.0, 0.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
+				},
+				"Vector Shape": {
+					"enabled": true,
+					"shape": "Circle",
+					"size": [12.0, 12.0],
+					"anchor": "Center",
+					"pivot": [0.5, 0.5],
+					"order": 512,
+					"blend": "Normal",
+					"cornerRadius": [16.0, 16.0, 16.0, 16.0],
+					"ringThickness": 16.0,
+					"skewAngle": 20.0,
+					"style": "FillAndStroke",
+					"color": [1.0, 0.86, 0.36, 1.0],
+					"strokeWidth": 3.0,
+					"strokeAlign": "Outside",
+					"strokeColor": [0.26, 0.11, 0.3, 1.0],
+					"strokeUsesGradient": false,
+					"gradient": "None",
+					"gradientColor": [0.3, 0.6, 1.0, 1.0],
+					"gradientRange": [0.0, 1.0],
+					"gradientAngle": 0.0,
+					"gauge": "None",
+					"gaugeAmount": 1.0,
+					"gaugeDirection": "LeftToRight",
+					"gaugeStartAngle": 0.0,
+					"gaugeSweep": 360.0,
+					"gaugeClockwise": true
+				}
+			}
+		},
+		{
+			"id": 5200000000000000012,
+			"name": "Label",
+			"parent": 5200000000000000011,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [0.0, 0.0, 0.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
+				},
+				"Text": {
+					"enabled": true,
+					"text": "Settings",
+					"font": "resources/fonts/DelaGothicOne-Regular.ttf",
+					"fontSize": 36.0,
+					"color": [1.0, 1.0, 1.0, 1.0],
+					"align": "Center",
+					"anchor": "Center",
+					"pivot": [0.5, 0.5],
+					"lineSpacing": 1.0,
+					"letterSpacing": 0.0,
+					"order": 520,
+					"blend": "Normal",
+					"outlineWidth": 0.0,
+					"outlineColor": [0.0, 0.0, 0.0, 1.0],
+					"shadow": false,
+					"shadowOffset": [3.0, -3.0],
+					"shadowColor": [0.0, 0.0, 0.0, 0.6],
+					"glowWidth": 0.0,
+					"glowColor": [1.0, 0.8, 0.3, 0.8],
+					"shine": false,
+					"shineColor": [1.0, 1.0, 1.0, 0.9],
+					"shineWidth": 24.0,
+					"shineDuration": 0.6,
+					"shineInterval": 2.0,
+					"motion": "None",
+					"motionAmount": 8.0,
+					"motionSpeed": 2.0,
+					"motionSpread": 0.1
+				}
+			}
+		},
+		{
+			"id": 5200000000000001011,
+			"name": "Flash",
+			"parent": 5200000000000000011,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [0.0, 0.0, 0.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
+				},
+				"Vector Shape": {
+					"enabled": true,
+					"shape": "Parallelogram",
+					"size": [340.0, 64.0],
+					"anchor": "Center",
+					"pivot": [0.5, 0.5],
+					"order": 511,
+					"blend": "Normal",
+					"cornerRadius": [10.0, 10.0, 10.0, 10.0],
+					"ringThickness": 16.0,
+					"skewAngle": 14.0,
+					"style": "Fill",
+					"color": [1.0, 1.0, 1.0, 0.0],
+					"strokeWidth": 4.0,
+					"strokeAlign": "Inside",
+					"strokeColor": [0.0, 0.0, 0.0, 1.0],
+					"strokeUsesGradient": false,
+					"gradient": "None",
+					"gradientColor": [0.3, 0.6, 1.0, 1.0],
+					"gradientRange": [0.0, 1.0],
+					"gradientAngle": 0.0,
+					"gauge": "None",
+					"gaugeAmount": 1.0,
+					"gaugeDirection": "LeftToRight",
+					"gaugeStartAngle": 0.0,
+					"gaugeSweep": 360.0,
+					"gaugeClockwise": true
+				}
+			}
+		},
+		{
+			"id": 5200000000000002011,
+			"name": "Paw",
+			"parent": 5200000000000000011,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [-205.0, 0.0, 0.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [0.0, 0.0, 1.0]
+				},
+				"Vector Shape": {
+					"enabled": true,
+					"shape": "Ellipse",
+					"size": [26.0, 30.0],
+					"anchor": "Center",
+					"pivot": [0.5, 0.5],
+					"order": 512,
+					"blend": "Normal",
+					"cornerRadius": [16.0, 16.0, 16.0, 16.0],
+					"ringThickness": 16.0,
+					"skewAngle": 20.0,
+					"style": "FillAndStroke",
+					"color": [1.0, 0.86, 0.36, 1.0],
+					"strokeWidth": 3.0,
+					"strokeAlign": "Outside",
+					"strokeColor": [0.26, 0.11, 0.3, 1.0],
+					"strokeUsesGradient": false,
+					"gradient": "None",
+					"gradientColor": [0.3, 0.6, 1.0, 1.0],
+					"gradientRange": [0.0, 1.0],
+					"gradientAngle": 0.0,
+					"gauge": "None",
+					"gaugeAmount": 1.0,
+					"gaugeDirection": "LeftToRight",
+					"gaugeStartAngle": 0.0,
+					"gaugeSweep": 360.0,
+					"gaugeClockwise": true
+				}
+			}
+		},
+		{
+			"id": 5200000000000003011,
+			"name": "Toe1",
+			"parent": 5200000000000002011,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [12.0, 18.0, 0.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
+				},
+				"Vector Shape": {
+					"enabled": true,
+					"shape": "Circle",
+					"size": [12.0, 12.0],
+					"anchor": "Center",
+					"pivot": [0.5, 0.5],
+					"order": 512,
+					"blend": "Normal",
+					"cornerRadius": [16.0, 16.0, 16.0, 16.0],
+					"ringThickness": 16.0,
+					"skewAngle": 20.0,
+					"style": "FillAndStroke",
+					"color": [1.0, 0.86, 0.36, 1.0],
+					"strokeWidth": 3.0,
+					"strokeAlign": "Outside",
+					"strokeColor": [0.26, 0.11, 0.3, 1.0],
+					"strokeUsesGradient": false,
+					"gradient": "None",
+					"gradientColor": [0.3, 0.6, 1.0, 1.0],
+					"gradientRange": [0.0, 1.0],
+					"gradientAngle": 0.0,
+					"gauge": "None",
+					"gaugeAmount": 1.0,
+					"gaugeDirection": "LeftToRight",
+					"gaugeStartAngle": 0.0,
+					"gaugeSweep": 360.0,
+					"gaugeClockwise": true
+				}
+			}
+		},
+		{
+			"id": 5200000000000004011,
+			"name": "Toe2",
+			"parent": 5200000000000002011,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [20.0, 6.5, 0.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
+				},
+				"Vector Shape": {
+					"enabled": true,
+					"shape": "Circle",
+					"size": [12.0, 12.0],
+					"anchor": "Center",
+					"pivot": [0.5, 0.5],
+					"order": 512,
+					"blend": "Normal",
+					"cornerRadius": [16.0, 16.0, 16.0, 16.0],
+					"ringThickness": 16.0,
+					"skewAngle": 20.0,
+					"style": "FillAndStroke",
+					"color": [1.0, 0.86, 0.36, 1.0],
+					"strokeWidth": 3.0,
+					"strokeAlign": "Outside",
+					"strokeColor": [0.26, 0.11, 0.3, 1.0],
+					"strokeUsesGradient": false,
+					"gradient": "None",
+					"gradientColor": [0.3, 0.6, 1.0, 1.0],
+					"gradientRange": [0.0, 1.0],
+					"gradientAngle": 0.0,
+					"gauge": "None",
+					"gaugeAmount": 1.0,
+					"gaugeDirection": "LeftToRight",
+					"gaugeStartAngle": 0.0,
+					"gaugeSweep": 360.0,
+					"gaugeClockwise": true
+				}
+			}
+		},
+		{
+			"id": 5200000000000005011,
+			"name": "Toe3",
+			"parent": 5200000000000002011,
+			"active": true,
+			"components": {
+				"Transform": {
+					"translation": [20.0, -6.5, 0.0],
+					"rotation": [0.0, 0.0, 0.0],
+					"scale": [1.0, 1.0, 1.0]
+				},
+				"Vector Shape": {
+					"enabled": true,
+					"shape": "Circle",
+					"size": [12.0, 12.0],
+					"anchor": "Center",
+					"pivot": [0.5, 0.5],
+					"order": 512,
+					"blend": "Normal",
+					"cornerRadius": [16.0, 16.0, 16.0, 16.0],
+					"ringThickness": 16.0,
+					"skewAngle": 20.0,
+					"style": "FillAndStroke",
+					"color": [1.0, 0.86, 0.36, 1.0],
+					"strokeWidth": 3.0,
+					"strokeAlign": "Outside",
+					"strokeColor": [0.26, 0.11, 0.3, 1.0],
+					"strokeUsesGradient": false,
+					"gradient": "None",
+					"gradientColor": [0.3, 0.6, 1.0, 1.0],
+					"gradientRange": [0.0, 1.0],
+					"gradientAngle": 0.0,
+					"gauge": "None",
+					"gaugeAmount": 1.0,
+					"gaugeDirection": "LeftToRight",
+					"gaugeStartAngle": 0.0,
+					"gaugeSweep": 360.0,
+					"gaugeClockwise": true
+				}
+			}
+		},
+		{
+			"id": 5200000000000006011,
+			"name": "Toe4",
+			"parent": 5200000000000002011,
 			"active": true,
 			"components": {
 				"Transform": {

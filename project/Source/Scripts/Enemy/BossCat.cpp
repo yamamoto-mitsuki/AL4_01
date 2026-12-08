@@ -1,6 +1,7 @@
 #include "BossCat.h"
 
 #include <format>
+#include <string>
 #include <string_view>
 
 #include <externals/magic_enum/magic_enum.hpp>
@@ -10,6 +11,8 @@
 #include <HTTEngine/Diagnostics/LogManager.h>
 #include <HTTEngine/Systems/Animation/AnimationSystem.h>
 #include <HTTEngine/Systems/Gameplay/AttackTableSystem.h>
+
+#include "Source/Scripts/Combat/Effect/EventEffect.h"
 
 SCRIPT(BossCat, "Enemy");
 
@@ -29,6 +32,7 @@ constexpr std::string_view kEventAnimation = "Animation";         // Value の�
 constexpr std::string_view kEventAnimationLoop = "AnimationLoop"; // Value のアニメを繰り返す（Sleep・Idle など）
 constexpr std::string_view kEventFace = "Face";                   // Value の顔にする（BossFace の名前：Sleep・Surprised・Angry など）
 constexpr std::string_view kEventSound = "Sound";                 // Value の音を1回鳴らす（resources からのパス："resources/sounds/se/boss/〇〇.wav"）
+constexpr std::string_view kEventEffect = "Effect";               // Value の Prefab を足元に出す（「パス」か「パス 大きさ」）
 constexpr float kEventBlendTime = 0.2f;                           // イベントでアニメを変えるときの混ぜる秒
 } // namespace
 
@@ -44,6 +48,9 @@ void BossCat::Update() {
 	const AttackTableStatus status = AttackTableSystem::GetStatus(gameObject.handle);
 	if (!status.isRunning) {
 		return; // まだ動き始めていない（攻撃表が選ばれていない・最初のフレーム）
+	}
+	if (!status.isEnabled) {
+		return; // 攻撃表が止まっている（登場の演出の間）。顔は Timeline の Face イベントに任せる（ここで毎フレーム Normal に戻すと、演出の顔が一瞬しか出ない）
 	}
 	if (status.state != lastState_) {
 		lastState_ = status.state;
@@ -150,12 +157,11 @@ void BossCat::OnTimelineEvent(const TimelineEvent& event) {
 		return;
 	}
 	if (event.name == kEventSound) {
-		const SoundCue cue = {GameSound::Load(event.value), 1.0f};
-		if (cue.sound == 0) {
-			LogManager::Warning(std::format("BossCat：音を読めません: {}", event.value));
-			return;
-		}
-		GameSound::Play(cue);
+		EventEffect::PlayEventSound(event.value);
+		return;
+	}
+	if (event.name == kEventEffect) {
+		EventEffect::Spawn(event.value, GetWorldPosition(gameObject.transform)); // 足元に出す（Value は「パス」か「パス 大きさ」）
 	}
 }
 

@@ -14,7 +14,7 @@ enum class MenuSound {
 
 
 /// <summary>
-/// メニューの音。どの画面（タイトル・ポーズ・結果・チュートリアルの終わり）でも同じ音にするため、
+/// メニューの音。どの画面（タイトル・ポーズ・結果）でも同じ音にするため、
 /// 画面ごとの Inspector ではなく、Settings のウィンドウ（Parameters/MenuSounds/）の1か所で決める
 /// </summary>
 class MenuSounds {

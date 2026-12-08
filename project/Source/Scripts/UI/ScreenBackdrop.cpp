@@ -92,7 +92,12 @@ void ScreenBackdrop::CollectTargets() {
 	EntityManager::GetRoots(roots);
 	for (const Handle<Entity> root : roots) {
 		// --- 自分・ほかの画面（出ている物も、消している途中の物も）・UI の無い物は触らない ---
-		if (root == gameObject.handle || UIScreen::IsInsideOpenScreen(root) || EntityManager::Get<UIScreenComponent>(root) != nullptr) {
+		// Fade Other Screens なら、ほかの画面の一番上の Entity も薄くする（ポーズの上に設定画面を重ねたとき、ポーズの項目が透けて二重に見えないように）
+		if (root == gameObject.handle) {
+			continue;
+		}
+		const bool isScreenRoot = EntityManager::Get<UIScreenComponent>(root) != nullptr;
+		if ((UIScreen::IsInsideOpenScreen(root) || isScreenRoot) && !(fadeOtherScreens_ && isScreenRoot)) {
 			continue;
 		}
 		if (!HasUI(root)) {
@@ -153,4 +158,5 @@ void ScreenBackdrop::Fields(ComponentUI& ui) {
 	ui.Field("Fade In Seconds###fadeInSeconds", fadeInSeconds_, AtLeast(0.0f).Tip("ぼかしきる・下の UI が消えきるまでの秒（止めない時間）"));
 	ui.Field("Fade Out Seconds###fadeOutSeconds", fadeOutSeconds_, AtLeast(0.0f).Tip("消すとき、元へ戻りきるまでの秒（UI Screen の Hide Duration に合わせる）"));
 	ui.Field("Under Alpha###underAlpha", underAlpha_, Range(0.0f, 1.0f).Tip("出しきった時の下の UI（HUD・照準など）の透明度（0 で見えない・1 で薄くしない）"));
+	ui.Field("Fade Other Screens###fadeOtherScreens", fadeOtherScreens_, Tip("先に出ている画面（ポーズなど）も、下の UI と一緒に薄くする。ほかの画面の上に重ねて開く画面（設定画面）に入れる"));
 }
