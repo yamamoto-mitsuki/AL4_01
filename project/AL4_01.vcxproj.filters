@@ -23,6 +23,7 @@
     <ClCompile Include="Source\Scripts\Enemy\AttackParts\GroundAttackPart.cpp" />
     <ClCompile Include="Source\Scripts\Enemy\AttackParts\Chase.cpp" />
     <ClCompile Include="Source\Scripts\Enemy\AttackParts\FaceTarget.cpp" />
+    <ClCompile Include="Source\Scripts\Enemy\AttackParts\PawStrike.cpp" />
     <ClCompile Include="Source\Scripts\Enemy\AttackParts\Pounce.cpp" />
     <ClCompile Include="Source\Scripts\Enemy\BossCat.cpp" />
     <ClCompile Include="Source\Scripts\Combat\HitBlink.cpp">

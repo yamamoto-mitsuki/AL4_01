@@ -26,6 +26,7 @@
     <ClCompile Include="Source\Scripts\Enemy\AttackParts\GroundAttackPart.cpp" />
     <ClCompile Include="Source\Scripts\Enemy\AttackParts\Pounce.cpp" />
     <ClCompile Include="Source\Scripts\Enemy\AttackParts\FaceTarget.cpp" />
+    <ClCompile Include="Source\Scripts\Enemy\AttackParts\PawStrike.cpp" />
     <ClCompile Include="Source\Scripts\Enemy\BossCat.cpp" />
     <ClCompile Include="Source\Scripts\Player\AimReticle.cpp" />
     <ClCompile Include="Source\Scripts\Player\JustCounter.cpp" />

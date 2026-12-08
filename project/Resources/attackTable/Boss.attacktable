@@ -294,6 +294,117 @@
 					}
 				}
 			]
+		},
+		{
+			"name": "Paw Triple",
+			"weight": 1.0,
+			"minDistance": 0.0,
+			"maxDistance": 7.0,
+			"cooldown": 3.0,
+			"phase0": true,
+			"parts": [
+				{
+					"name": "PawStrike",
+					"step": "",
+					"fields": {
+						"hitCount": 3,
+						"firstHitTime": 0.85,
+						"hitInterval": 0.5,
+						"warningSeconds": 0.6,
+						"activeSeconds": 0.1,
+						"reach": 7.5,
+						"turnSmoothTime": 0.08,
+						"markPrefab": "resources/prefabs/PawImpact.prefab",
+						"hitSound": "resources/sounds/se/boss/se_pounce_land.wav",
+						"hitSoundVolume": 0.5
+					}
+				},
+				{
+					"name": "PlayAnimation",
+					"step": "Windup",
+					"fields": {
+						"Clip": "PawTriple_Windup",
+						"Loop": false,
+						"Fit To Step": true,
+						"Speed": 1.0,
+						"Override Blend Time": false,
+						"Blend Time": 0.1
+					}
+				},
+				{
+					"name": "PlayAnimation",
+					"step": "Active",
+					"fields": {
+						"Clip": "PawTriple_Active",
+						"Loop": false,
+						"Fit To Step": true,
+						"Speed": 1.0,
+						"Override Blend Time": false,
+						"Blend Time": 0.1
+					}
+				},
+				{
+					"name": "PlayAnimation",
+					"step": "Recovery",
+					"fields": {
+						"Clip": "PawTriple_Recovery",
+						"Loop": false,
+						"Fit To Step": true,
+						"Speed": 1.0,
+						"Override Blend Time": false,
+						"Blend Time": 0.1
+					}
+				},
+				{
+					"name": "PlayAttackSound",
+					"step": "Windup",
+					"fields": {
+						"sound": "resources/sounds/se/boss/se_boss_hiss.wav",
+						"soundVolume": 1.0
+					}
+				}
+			],
+			"steps": [
+				{
+					"name": "Windup",
+					"stage": "Windup",
+					"seconds": 0.6,
+					"next": {
+						"jump": "Next",
+						"step": ""
+					},
+					"fail": {
+						"jump": "End",
+						"step": ""
+					}
+				},
+				{
+					"name": "Active",
+					"stage": "Active",
+					"seconds": 1.5,
+					"next": {
+						"jump": "Next",
+						"step": ""
+					},
+					"fail": {
+						"jump": "End",
+						"step": ""
+					}
+				},
+				{
+					"name": "Recovery",
+					"stage": "Recovery",
+					"seconds": 0.9,
+					"next": {
+						"jump": "Next",
+						"step": ""
+					},
+					"fail": {
+						"jump": "End",
+						"step": ""
+					}
+				}
+			]
 		}
 	]
 }
